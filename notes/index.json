@@ -1,0 +1,10 @@
+[
+  {
+    "slug": "bitrise-go-oauth-rewrite",
+    "title": "Rewriting a Legacy Bash CI Step in Go with Entra ID OAuth & PR Gates",
+    "date": "2026-04-12",
+    "readingTime": "4 min read",
+    "tags": ["Go", "CI/CD", "Azure DevOps", "Security"],
+    "summary": "Lessons from modernizing a Bash Bitrise status script into a tested Go step: eliminating PAT exposure, adding Entra ID Service Principal OAuth, exponential-backoff retries, and PR status gates."
+  }
+]

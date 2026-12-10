@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://pkalaga.github.io/sitemap.xml

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#16161e"/>
+  <rect x="48" y="48" width="1104" height="534" rx="18" fill="#1f2335" stroke="#3b4261" stroke-width="2"/>
+  <circle cx="92" cy="92" r="9" fill="#f7768e"/>
+  <circle cx="122" cy="92" r="9" fill="#e0af68"/>
+  <circle cx="152" cy="92" r="9" fill="#9ece6a"/>
+  <text x="190" y="98" font-family="monospace" font-size="20" fill="#9aa5ce">pkalaga@github.io — resume &amp; engineering notes</text>
+  <line x1="48" y1="132" x2="1152" y2="132" stroke="#292e42" stroke-width="2"/>
+  <text x="96" y="218" font-family="monospace" font-size="26" fill="#9ece6a">❯ whoami --resume</text>
+  <text x="96" y="308" font-family="monospace" font-size="68" font-weight="700" fill="#e2e8ff">Prashanth Kalaga</text>
+  <text x="96" y="374" font-family="monospace" font-size="30" fill="#7aa2f7">Senior Software Engineer · Microsoft · 14+ yrs</text>
+  <text x="96" y="444" font-family="sans-serif" font-size="27" fill="#c0caf5">Architecture · Full-Stack Systems · UI Platforms · CI/CD · Learnings</text>
+  <text x="96" y="530" font-family="monospace" font-size="24" fill="#bb9af7">https://pkalaga.github.io</text>
+  <text x="860" y="530" font-family="monospace" font-size="24" fill="#7dcfff">github.com/pKalaga</text>
+</svg>
