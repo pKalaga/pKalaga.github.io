@@ -277,7 +277,7 @@
       appendLine('<a href="resume/">Open the interactive resume</a>');
     },
     print() {
-      appendLine('<a href="resume/platform-ai.pdf">Open the Platform &amp; AI resume PDF</a>');
+      appendLine('<a href="resume/platform-ai.pdf" download="Prashanth_Kalaga_Resume_V2.pdf">Download latest resume (PDF)</a>');
     },
     notes() {
       if (!notesIndex.length) {
