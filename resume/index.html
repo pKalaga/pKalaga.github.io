@@ -1,314 +1,356 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en" data-theme="dark">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#1a1b26">
-  <meta name="description" content="Senior software engineer working on platform engineering and applied AI.">
-  <title>Prashanth Kalaga — Resume</title>
-  <link rel="canonical" href="https://pkalaga.github.io/resume/">
-  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
-  <link rel="stylesheet" href="../styles.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#0b0c10" />
+  <meta name="description" content="Prashanth Kalaga — Senior Software Engineer working on platform, cloud, and distributed systems engineering." />
+  <title>Prashanth Kalaga — Platform &amp; Cloud Engineering Resume</title>
+  <link rel="canonical" href="https://pkalaga.github.io/resume/" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="stylesheet" href="../styles.css" />
   <script src="../theme.js"></script>
-  <style>
-    .resume-page {
-      --card: var(--bg-card);
-      --ink: var(--text-strong);
-      --muted: var(--text-muted);
-      --line: var(--border);
-      --accent: var(--blue);
-      --accent-wash: var(--bg-card-hover);
-      --mono: var(--font-mono);
-      --sans: var(--font-sans);
-    }
-    summary { cursor: pointer; }
-    .wrap { inline-size: min(calc(100% - 2.5rem), 1030px); margin-inline: auto; }
-    .progress { position: fixed; inset: 0 0 auto; z-index: 101; block-size: .2rem; background: var(--accent); transform: scaleX(0); transform-origin: left; pointer-events: none; }
-    @supports (animation-timeline: scroll()) {
-      .progress { animation: read-progress linear both; animation-timeline: scroll(root block); }
-    }
-    @keyframes read-progress { to { transform: scaleX(1); } }
-    @keyframes enter { from { opacity: 0; transform: translateY(.55rem); } }
-    .resume-nav { display: flex; flex-wrap: wrap; gap: .45rem 1rem; margin: 0 0 1.35rem; font: .84rem/1.45 var(--mono); }
-    .hero { padding-block: clamp(2.4rem, 7vw, 6rem) 2rem; }
-    .hero-content { display: grid; gap: 1.7rem; align-items: end; }
-    .tag { margin: 0 0 .65rem; color: var(--accent); font: .76rem/1.4 var(--mono); letter-spacing: .06em; }
-    .tag::before { content: "● "; }
-    .subtitle { max-inline-size: 44ch; margin: .9rem 0; font: 600 clamp(1rem, 2.4vw, 1.35rem)/1.4 var(--sans); }
-    .contacts { display: flex; flex-wrap: wrap; gap: .25rem 1rem; margin: 0; padding: 0; list-style: none; font: .82rem/1.7 var(--sans); overflow-wrap: anywhere; }
-    .location { margin: .6rem 0 0; color: var(--muted); font: .8rem/1.5 var(--mono); }
-    .trace { background: var(--card); border: 1px solid var(--line); border-radius: .7rem; padding: .65rem .9rem; font: .8rem/1.55 var(--mono); }
-    .trace summary { color: var(--accent); padding-block: .2rem; }
-    .trace ol { padding-inline-start: 1.7rem; margin: .6rem 0 .25rem; }
-    .trace[open] li { animation: enter .25s ease-out both; }
-    .trace li:nth-child(2) { animation-delay: .07s; }
-    .trace li:nth-child(3) { animation-delay: .14s; }
-    .trace a { display: inline-block; margin-block-start: .25rem; }
-    .signals { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem; margin-block: 0 2.6rem; }
-    .signal { display: flex; flex-direction: column; justify-content: center; min-block-size: 5.1rem; padding: .7rem .8rem; background: var(--card); border: 1px solid var(--line); border-radius: .7rem; color: var(--ink); text-decoration: none; transition: background .18s, transform .18s; }
-    .signal:hover, .signal:focus-visible { background: var(--accent-wash); transform: translateY(-2px); }
-    .signal strong { color: var(--accent); font: 700 clamp(.9rem, 2vw, 1.3rem)/1.35 var(--mono); }
-    .signal span { margin-block-start: .2rem; color: var(--muted); font: .75rem/1.5 var(--sans); }
-    .layout { display: grid; gap: 1.4rem; }
-    .index { display: none; }
-    h2 { margin: 0 0 1rem; font: 650 clamp(1.4rem, 3vw, 1.8rem)/1.2 var(--sans); color: var(--ink); }
-    h3 { font: 720 1.05rem/1.4 var(--sans); margin: 0; color: var(--ink); }
-    h4 { font-size: 1rem; font-weight: 650; margin: 0; color: var(--ink); }
-    .job { margin-block-end: 1.45rem; padding: clamp(.9rem, 3vw, 1.45rem); background: var(--card); border: 1px solid var(--line); border-radius: .85rem; }
-    .job-header, .project-header { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: .15rem .8rem; }
-    .job-header { border-block-end: 1px solid var(--line); padding-block-end: .55rem; }
-    .job-header h3 { flex-basis: 100%; }
-    .role { margin: 0; }
-    .meta, .tools { color: var(--muted); font: .76rem/1.55 var(--sans); }
-    .tools { margin: .15rem 0 .45rem; }
-    .project { margin-block-start: 1.15rem; padding-block-start: .3rem; }
-    .project:target, .job:target { outline: 2px solid var(--accent); outline-offset: .35rem; border-radius: .3rem; }
-    ul.achievements { padding-inline-start: 1.18rem; margin-block: .4rem .65rem; }
-    .achievements li + li { margin-block-start: .38rem; }
-    .achievements li::marker { color: var(--accent); }
-    .fact-section { margin-block: 2rem; }
-    .skills { display: grid; grid-template-columns: minmax(0, 1fr); gap: .25rem 1rem; margin: 0; }
-    .skills dt { font: 650 .84rem/1.65 var(--sans); }
-    .skills dd { margin: 0 0 .55rem; }
-    .resume-footer { border-block-start: 1px solid var(--line); margin-block-start: 2rem; padding-block: 1rem 2rem; display: flex; gap: .5rem 1rem; flex-wrap: wrap; font: .8rem/1.6 var(--mono); }
-    @media (min-width: 48rem) {
-      .hero-content { grid-template-columns: minmax(0, 1.9fr) minmax(14rem, 1fr); }
-      .signals { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-      .skills { grid-template-columns: minmax(10rem, .65fr) minmax(0, 2fr); }
-    }
-    @media (min-width: 66rem) {
-      .layout { grid-template-columns: 12rem minmax(0, 1fr); }
-      .index { display: block; position: sticky; inset-block-start: 4.5rem; align-self: start; padding: .4rem .9rem .5rem 0; border-inline-end: 1px solid var(--line); font: .82rem/1.6 var(--sans); }
-      .index a { display: block; padding-block: .19rem; }
-    }
-    @media (max-width: 24rem) {
-      .wrap { inline-size: calc(100% - 1.3rem); }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { animation: none !important; transition: none !important; }
-      .progress { display: none; }
-      .signal:hover, .signal:focus-visible { transform: none; }
-    }
-    @media print {
-      .resume-page { color-scheme: light; --card: #fff; --ink: #111; --muted: #333; --accent: #111; --line: #aaa; }
-      .skip-link, .progress, .trace, .signals, .index, .resume-footer, .resume-nav, .resume-downloads { display: none; }
-      .wrap { width: 100%; }
-      .layout, .hero-content { display: block; }
-      .hero { padding-block: 0 .85rem; }
-      .hero-name { font-size: 22pt; }
-      h2, h3, h4, .job-header, .project-header, .tools { break-after: avoid; }
-      body { font-size: 10pt; }
-      .job { margin-block: 0 .75rem; padding: 0; border: 0; }
-      .project:target, .job:target { outline: 0; }
-      .achievements li { break-inside: avoid; }
-      a { text-decoration: none; }
-    }
-  </style>
 </head>
-<body id="top" class="resume-page">
+<body id="top">
   <a class="skip-link" href="#content">Skip to resume</a>
-  <div class="progress" aria-hidden="true"></div>
-  <header class="topbar no-print">
+  <div class="ambient" aria-hidden="true"></div>
+  <div class="scroll-progress" aria-hidden="true"></div>
+
+  <header class="topbar no-print" role="banner">
     <div class="topbar-inner">
-      <a class="session-badge" href="../">
-        <span class="status-dot" aria-hidden="true"></span>
-        Prashanth Kalaga
+      <a class="brand" href="../">
+        <span class="brand-mark" aria-hidden="true">PK</span>
+        <span>Prashanth Kalaga</span>
       </a>
+
       <nav class="site-nav" aria-label="Primary navigation">
         <a href="../#work">Work</a>
+        <a href="../#projects">Projects</a>
         <a href="../#notes">Notes</a>
         <a href="./" aria-current="page">Resume</a>
       </nav>
+
       <div class="topbar-actions">
-        <button class="icon-btn" type="button" data-theme-toggle aria-pressed="true" hidden>Dark theme</button>
+        <button class="icon-btn" type="button" data-theme-toggle aria-pressed="true" aria-label="Switch to light theme" hidden>
+          <svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/>
+          </svg>
+          <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/>
+          </svg>
+        </button>
       </div>
     </div>
   </header>
-  <header class="hero">
-    <div class="wrap hero-content">
-      <div>
-        <p class="tag">Interactive resume</p>
-        <h1 class="hero-name">Prashanth Kalaga</h1>
-        <p class="subtitle">Senior Software Engineer | Platform Engineering &amp; Applied AI</p>
-        <ul class="contacts"><li><a href="https://www.linkedin.com/in/prashanth-kalaga-8b046636/">LinkedIn</a></li><li><a href="https://github.com/pKalaga">GitHub</a></li></ul>
-        <p class="location">Hyderabad, India</p>
-        <div class="hero-cta resume-downloads">
+
+  <main id="content" class="container" tabindex="-1">
+    <!-- Clean Editorial Hero -->
+    <header class="resume-hero">
+      <div class="resume-hero-grid">
+        <p class="eyebrow hero-enter" style="--enter-delay: 0ms;">
+          <span class="eyebrow-dot" aria-hidden="true"></span>
+          Resume · Hyderabad, India
+        </p>
+
+        <h1 class="hero-name hero-enter" style="--enter-delay: 65ms;">Prashanth Kalaga</h1>
+
+        <p class="resume-subtitle hero-enter" style="--enter-delay: 130ms;">
+          Senior Software Engineer — Platform, Cloud &amp; Distributed Systems
+        </p>
+
+        <div class="resume-links-row hero-enter no-print" style="--enter-delay: 195ms;">
           <a class="btn btn-primary" href="platform-ai.pdf" download="Prashanth_Kalaga_Resume_V2.pdf">Download latest resume (PDF)</a>
           <a class="btn btn-secondary" href="ai-agents.pdf">AI Agents PDF</a>
+          <div class="quiet-links">
+            <a href="https://github.com/pKalaga" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            <a href="https://www.linkedin.com/in/prashanth-kalaga-8b046636/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+            <button type="button" data-print-trigger>Print</button>
+          </div>
         </div>
       </div>
-      <details class="trace">
-        <summary>Explore how nonblocking startup works</summary>
-        <ol>
-          <li>Load what the page needs first.</li>
-          <li>Start fetching optional code in parallel.</li>
-          <li>Keep rendering without waiting for optional code.</li>
-        </ol>
-        <a href="#engineering-practices">See the performance work</a>
-      </details>
-    </div>
-  </header>
-  <main class="wrap" id="content" tabindex="-1">
-    <nav class="resume-nav" aria-label="Resume sections">
-      <a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#education">Education</a>
-    </nav>
-    <div class="signals" aria-label="Selected results">
-      <a class="signal" href="#ai-product-engineering"><strong>MCP tools shipped</strong><span>SharePoint and Copilot</span></a>
-      <a class="signal" href="#forms-for-lists"><strong>Forms for Lists</strong><span>From design to launch</span></a>
-      <a class="signal" href="#engineering-practices"><strong>Faster Lists</strong><span>Rendering and bundle loading</span></a>
-      <a class="signal" href="#celigo"><strong>Millions daily</strong><span>Records processed by a sync engine</span></a>
-    </div>
-    <div class="layout">
-      <nav class="index" aria-label="Microsoft work">
-        <p class="tag">Microsoft work</p>
-        <a href="#ai-product-engineering">AI Product Engineering</a>
-        <a href="#ai-developer-productivity">AI Developer Productivity</a>
-        <a href="#list-item-attachments">List Item Attachments</a>
-        <a href="#forms-for-lists">Forms for Lists</a>
-        <a href="#engineering-practices">Engineering Practices</a>
-        <a href="#mentoring">Mentoring</a>
+
+      <!-- Open At-a-Glance Impact Strip -->
+      <div class="impact-strip hero-enter no-print" style="--enter-delay: 260ms;" aria-label="Selected highlights">
+        <a class="impact-item" href="#celigo">
+          <span class="impact-value">Millions daily</span>
+          <span class="impact-label">Decoupled sync engine with backpressure &amp; DLQs</span>
+        </a>
+        <a class="impact-item" href="#engineering-practices">
+          <span class="impact-value">Multi-tenant APIs</span>
+          <span class="impact-label">Versioned REST/events, throttling &amp; tenant quotas</span>
+        </a>
+        <a class="impact-item" href="#list-item-attachments">
+          <span class="impact-value">Shared data services</span>
+          <span class="impact-label">Batched storage reads &amp; least-privilege Forms</span>
+        </a>
+        <a class="impact-item" href="#ai-product-engineering">
+          <span class="impact-value">Enterprise MCP</span>
+          <span class="impact-label">Permission-scoped SharePoint AI platform tools</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Main Two-Column Resume Body -->
+    <div class="resume-grid">
+      <nav class="resume-rail no-print" aria-label="Resume sections">
+        <p class="rail-heading">On this page</p>
+        <a href="#experience" class="is-current">Experience</a>
+        <a href="#microsoft-india" class="rail-sub">Microsoft India</a>
+        <a href="#blue-yonder-formerly-jda-software" class="rail-sub">Blue Yonder</a>
+        <a href="#celigo" class="rail-sub">Celigo</a>
+        <a href="#oracle-india" class="rail-sub">Oracle India</a>
+        <span class="rail-divider" aria-hidden="true"></span>
+        <a href="#skills">Technical Skills</a>
+        <a href="#education">Education</a>
+        <div class="rail-progress" aria-hidden="true">
+          <div class="rail-progress-meta">
+            <span>Reading</span>
+            <span data-rail-percent>0%</span>
+          </div>
+          <div class="rail-progress-bar">
+            <span class="rail-progress-fill"></span>
+          </div>
+        </div>
       </nav>
-      <div>
-        <section aria-labelledby="experience">
-        <h2 id="experience">Experience</h2>
-        <article class="job" id="microsoft-india" aria-labelledby="microsoft-india-title">
-        <header class="job-header">
-        <h3 id="microsoft-india-title">Microsoft India</h3>
-        <p class="role">Senior Software Engineer - SharePoint &amp; Microsoft Lists</p>
-        <span class="meta">Hyderabad, India · Feb 2018 – Present</span>
-        </header>
-        <section class="project" id="ai-product-engineering" aria-labelledby="ai-product-engineering-title">
-        <header class="project-header">
-        <h4 id="ai-product-engineering-title">AI Product Engineering</h4>
-        </header>
-        <p class="tools">Tools: SharePoint Copilot, Model Context Protocol (MCP), programmatic tool calling, hybrid retrieval</p>
-        <ul class="achievements">
-        <li>Shipped <strong>SharePoint MCP tools</strong> and built reusable capabilities across Copilot and MCP for list attachments, view formatting, and form authoring.</li>
-        <li>Built list generation and Q&amp;A in Lists Copilot. Answers cited source rows and used only records the user could access.</li>
-        </ul>
+
+      <div class="resume-main">
+        <section class="resume-section" aria-labelledby="experience">
+          <h2 id="experience" class="resume-section-title" data-reveal>Experience</h2>
+
+          <div class="timeline">
+            <!-- Microsoft India -->
+            <article class="timeline-item" id="microsoft-india" aria-labelledby="microsoft-india-title">
+              <header class="job-head" data-reveal>
+                <h3 id="microsoft-india-title" class="job-company">Microsoft India</h3>
+                <span class="job-dates">Feb 2018 – Present · Hyderabad, India</span>
+                <p class="job-role">Senior Software Engineer — SharePoint &amp; Microsoft Lists</p>
+              </header>
+
+              <div class="initiative-stack">
+                <section class="initiative" id="engineering-practices" aria-labelledby="engineering-practices-title" data-reveal>
+                  <header class="initiative-head">
+                    <h4 id="engineering-practices-title" class="initiative-title">Platform Engineering, APIs &amp; Observability</h4>
+                  </header>
+                  <p class="tool-line">Versioned REST &amp; event APIs · Tenant quotas &amp; throttling · Kusto telemetry · Webpack &amp; modular UI</p>
+                  <ul class="achievements">
+                    <li><em>API versioning &amp; multi-tenancy:</em> Designed versioned REST and event APIs with throttling and tenant quotas. Led contract reviews with partner teams.</li>
+                    <li><em>Observability &amp; reliability:</em> Diagnosed production failures and latency regressions. Added telemetry that distinguished failed attachment requests from missing optional file details.</li>
+                    <li><em>Page-load optimization:</em> Helped the team reduce slow Lists renders. Split formatting, calendar, and Kanban code into separate bundles, measured the effect on load time, and fetched optional code without blocking startup.</li>
+                    <li><em>Evals &amp; cross-language parity:</em> Found inconsistent tool inputs across prompt phrasings for attachment Q&amp;A, formatting, and form authoring. Used the findings to refine prompts, error messages, and runtime behavior. Added TypeScript/C# parity tests for attachment retrieval.</li>
+                  </ul>
+                </section>
+
+                <section class="initiative" id="list-item-attachments" aria-labelledby="list-item-attachments-title" data-reveal>
+                  <header class="initiative-head">
+                    <h4 id="list-item-attachments-title" class="initiative-title">Shared Data Services &amp; Batched Storage Reads</h4>
+                  </header>
+                  <p class="tool-line">Shared data services · Batched REST reads</p>
+                  <ul class="achievements">
+                    <li>Increased the number of list items whose attachments could be fetched in one call by batching reads. Built a shared service for existing upload workflows and new list features.</li>
+                    <li>Enabled agents to answer questions from attachments and link to source files. Users could approve saving generated files to a list item.</li>
+                  </ul>
+                </section>
+
+                <section class="initiative" id="forms-for-lists" aria-labelledby="forms-for-lists-title" data-reveal>
+                  <header class="initiative-head">
+                    <h4 id="forms-for-lists-title" class="initiative-title">Forms for Lists</h4>
+                    <span class="initiative-period">2023 – 2024</span>
+                  </header>
+                  <p class="tool-line">C# · .NET Core · React · TypeScript · SharePoint sharing · Outlook &amp; Teams notifications</p>
+                  <ul class="achievements">
+                    <li>Led the design and launch of Forms for Lists. Designed a respondent role that let users submit and edit their own responses without broader list access.</li>
+                    <li>Linked responses to their source forms and notified form owners through Outlook and Teams.</li>
+                  </ul>
+                </section>
+
+                <section class="initiative" id="ai-product-engineering" aria-labelledby="ai-product-engineering-title" data-reveal>
+                  <header class="initiative-head">
+                    <h4 id="ai-product-engineering-title" class="initiative-title">Enterprise AI Platform &amp; MCP Tooling</h4>
+                  </header>
+                  <p class="tool-line">SharePoint Copilot · Model Context Protocol (MCP) · Programmatic tool calling · Hybrid retrieval</p>
+                  <ul class="achievements">
+                    <li>Shipped <strong>SharePoint MCP tools</strong> and built reusable capabilities across Copilot and MCP for list attachments, view formatting, and form authoring.</li>
+                    <li>Built list generation and Q&amp;A in Lists Copilot. Answers cited source rows and used only records the user could access.</li>
+                  </ul>
+                </section>
+
+                <section class="initiative" id="ai-developer-productivity" aria-labelledby="ai-developer-productivity-title" data-reveal>
+                  <header class="initiative-head">
+                    <h4 id="ai-developer-productivity-title" class="initiative-title">Developer Productivity &amp; CI Guardrails</h4>
+                  </header>
+                  <p class="tool-line">Coding-agent harnesses · Lint and pre-commit checks · Pre-push review</p>
+                  <ul class="achievements">
+                    <li>Moved lint checks, repository guidance, and review before the push so coding agents could fix issues before opening a pull request.</li>
+                  </ul>
+                </section>
+
+                <section class="initiative" id="mentoring" aria-labelledby="mentoring-title" data-reveal>
+                  <header class="initiative-head">
+                    <h4 id="mentoring-title" class="initiative-title">Mentoring</h4>
+                  </header>
+                  <ul class="achievements" style="margin-top: 0.55rem;">
+                    <li>Coached engineers on system design, reliability, and incident response.</li>
+                  </ul>
+                </section>
+              </div>
+            </article>
+
+            <!-- Blue Yonder -->
+            <article class="timeline-item" id="blue-yonder-formerly-jda-software" aria-labelledby="blue-yonder-formerly-jda-software-title" data-reveal>
+              <header class="job-head">
+                <h3 id="blue-yonder-formerly-jda-software-title" class="job-company">Blue Yonder (formerly JDA Software)</h3>
+                <span class="job-dates">Nov 2017 – Feb 2018 · Hyderabad, India</span>
+                <p class="job-role">Software Engineer — Retail.me</p>
+              </header>
+              <p class="tool-line job-tools-top">Google Cloud · BigQuery · Python · SQL</p>
+              <ul class="achievements">
+                <li>Profiled queries and added service alerts for retail inventory planning workloads.</li>
+              </ul>
+            </article>
+
+            <!-- Celigo -->
+            <article class="timeline-item" id="celigo" aria-labelledby="celigo-title" data-reveal>
+              <header class="job-head">
+                <h3 id="celigo-title" class="job-company">Celigo</h3>
+                <span class="job-dates">Jan 2015 – Oct 2017 · Hyderabad, India</span>
+                <p class="job-role">Software Development Engineer — Integrator.io</p>
+              </header>
+              <p class="tool-line job-tools-top">Node.js · MongoDB · Kafka · RabbitMQ · Redis</p>
+              <ul class="achievements">
+                <li>Designed a sync engine processing <strong>millions of records daily</strong>. Separated ingestion, transformation, and delivery so they could run independently.</li>
+                <li>Implemented idempotency and ordering for event processing, with retries, circuit breakers, and dead-letter queues for downstream failures.</li>
+                <li>Built integrations for Salesforce, NetSuite, and Zendesk, handling API authentication and mapping records across different data models.</li>
+                <li>Coordinated concurrent workers to slow ingestion under load and recover from interrupted work.</li>
+              </ul>
+            </article>
+
+            <!-- Oracle India -->
+            <article class="timeline-item" id="oracle-india" aria-labelledby="oracle-india-title" data-reveal>
+              <header class="job-head">
+                <h3 id="oracle-india-title" class="job-company">Oracle India</h3>
+                <span class="job-dates">Jun 2012 – Dec 2014 · Hyderabad, India</span>
+                <p class="job-role">Member of Technical Staff — Unified Inventory Management</p>
+              </header>
+              <p class="tool-line job-tools-top">Java · Oracle WebLogic · SQL</p>
+              <ul class="achievements">
+                <li>Built inventory services with relational data models and transactional consistency.</li>
+                <li>Designed versioned APIs and reusable plugins for third-party network equipment.</li>
+              </ul>
+
+              <div class="initiative-stack">
+                <section class="initiative" id="software-engineering-internship" aria-labelledby="software-engineering-internship-title">
+                  <header class="initiative-head">
+                    <h4 id="software-engineering-internship-title" class="initiative-title">Software Engineering Internship</h4>
+                    <span class="initiative-period">Jul – Dec 2011</span>
+                  </header>
+                  <p class="tool-line">Integration testing · Deployment automation</p>
+                  <ul class="achievements">
+                    <li>Cut a multi-hour manual deployment process to minutes by automating deployments and adding integration tests.</li>
+                  </ul>
+                </section>
+              </div>
+            </article>
+          </div>
         </section>
-        <section class="project" id="ai-developer-productivity" aria-labelledby="ai-developer-productivity-title">
-        <header class="project-header">
-        <h4 id="ai-developer-productivity-title">AI Developer Productivity</h4>
-        </header>
-        <p class="tools">Tools: Coding-agent harnesses, lint and pre-commit checks, pre-push review</p>
-        <ul class="achievements">
-        <li>Moved lint checks, repository guidance, and review before the push so coding agents could fix issues before opening a pull request.</li>
-        </ul>
+
+        <!-- Technical Skills -->
+        <section class="resume-section" aria-labelledby="skills">
+          <h2 id="skills" class="resume-section-title" data-reveal>Technical Skills</h2>
+          <dl class="skills-matrix">
+            <div class="skill-group" data-reveal>
+              <dt>Platform and cloud</dt>
+              <dd>
+                <span class="skill-chip">Distributed systems</span>
+                <span class="skill-chip">Multi-tenant APIs</span>
+                <span class="skill-chip">Throttling &amp; quotas</span>
+                <span class="skill-chip">Event-driven processing</span>
+                <span class="skill-chip">Observability &amp; Kusto</span>
+                <span class="skill-chip">Google Cloud</span>
+                <span class="skill-chip">BigQuery</span>
+                <span class="skill-chip">Kafka</span>
+                <span class="skill-chip">RabbitMQ</span>
+                <span class="skill-chip">MongoDB</span>
+                <span class="skill-chip">Redis</span>
+              </dd>
+            </div>
+            <div class="skill-group" data-reveal>
+              <dt>Languages and frameworks</dt>
+              <dd>
+                <span class="skill-chip">Go</span>
+                <span class="skill-chip">C#</span>
+                <span class="skill-chip">.NET Core</span>
+                <span class="skill-chip">TypeScript</span>
+                <span class="skill-chip">JavaScript</span>
+                <span class="skill-chip">Python</span>
+                <span class="skill-chip">Java</span>
+                <span class="skill-chip">SQL</span>
+                <span class="skill-chip">Node.js</span>
+                <span class="skill-chip">React</span>
+              </dd>
+            </div>
+            <div class="skill-group" data-reveal>
+              <dt>Applied AI and developer tooling</dt>
+              <dd>
+                <span class="skill-chip">MCP</span>
+                <span class="skill-chip">Agent tool calling</span>
+                <span class="skill-chip">Hybrid retrieval</span>
+                <span class="skill-chip">LLM evals</span>
+                <span class="skill-chip">Lint &amp; pre-commit checks</span>
+                <span class="skill-chip">Pre-push review</span>
+                <span class="skill-chip">Repository agent skills</span>
+              </dd>
+            </div>
+          </dl>
         </section>
-        <section class="project" id="list-item-attachments" aria-labelledby="list-item-attachments-title">
-        <header class="project-header">
-        <h4 id="list-item-attachments-title">List Item Attachments</h4>
-        </header>
-        <p class="tools">Tools: Shared data services, batched REST reads</p>
-        <ul class="achievements">
-        <li>Increased the number of list items whose attachments could be fetched in one call by batching reads. Built a shared service for existing upload workflows and new list features.</li>
-        <li>Enabled agents to answer questions from attachments and link to source files. Users could approve saving generated files to a list item.</li>
-        </ul>
-        </section>
-        <section class="project" id="forms-for-lists" aria-labelledby="forms-for-lists-title">
-        <header class="project-header">
-        <h4 id="forms-for-lists-title">Forms for Lists</h4>
-        <span class="meta">2023 – 2024</span>
-        </header>
-        <p class="tools">Tools: React, TypeScript, C#, .NET Core, SharePoint sharing, Outlook and Teams notifications</p>
-        <ul class="achievements">
-        <li>Led the design and launch of Forms for Lists. Designed a respondent role that let users submit and edit their own responses without broader list access.</li>
-        <li>Linked responses to their source forms and notified form owners through Outlook and Teams.</li>
-        </ul>
-        </section>
-        <section class="project" id="engineering-practices" aria-labelledby="engineering-practices-title">
-        <header class="project-header">
-        <h4 id="engineering-practices-title">Engineering Practices</h4>
-        </header>
-        <p class="tools">Tools: Modular UI, Webpack, performance telemetry, Kusto</p>
-        <ul class="achievements">
-        <li><em>Page-load optimization:</em> Helped the team reduce slow Lists renders. Split formatting, calendar, and Kanban code into separate bundles, measured the effect on load time, and fetched optional code without blocking startup.</li>
-        <li><em>Evals and testing:</em> Found inconsistent tool inputs across prompt phrasings for attachment Q&amp;A, formatting, and form authoring. Used the findings to refine prompts, error messages, and runtime behavior. Added TypeScript/C# parity tests for attachment retrieval.</li>
-        <li><em>API versioning:</em> Designed versioned REST and event APIs with throttling and tenant quotas. Led contract reviews with partner teams.</li>
-        <li><em>Observability:</em> Diagnosed production failures and latency regressions. Added telemetry that distinguished failed attachment requests from missing optional file details.</li>
-        </ul>
-        </section>
-        <section class="project" id="mentoring" aria-labelledby="mentoring-title">
-        <header class="project-header">
-        <h4 id="mentoring-title">Mentoring</h4>
-        </header>
-        <ul class="achievements">
-        <li>Coached engineers on system design, reliability, and incident response.</li>
-        </ul>
-        </section>
-        </article>
-        <article class="job" id="blue-yonder-formerly-jda-software" aria-labelledby="blue-yonder-formerly-jda-software-title">
-        <header class="job-header">
-        <h3 id="blue-yonder-formerly-jda-software-title">Blue Yonder (formerly JDA Software)</h3>
-        <p class="role">Software Engineer - Retail.me</p>
-        <span class="meta">Hyderabad, India · Nov 2017 – Feb 2018</span>
-        </header>
-        <p class="tools">Tools: Google Cloud, BigQuery, Python, SQL</p>
-        <ul class="achievements">
-        <li>Profiled queries and added service alerts for retail inventory planning workloads.</li>
-        </ul>
-        </article>
-        <article class="job" id="celigo" aria-labelledby="celigo-title">
-        <header class="job-header">
-        <h3 id="celigo-title">Celigo</h3>
-        <p class="role">Software Development Engineer - Integrator.io</p>
-        <span class="meta">Hyderabad, India · Jan 2015 – Oct 2017</span>
-        </header>
-        <p class="tools">Tools: Node.js, MongoDB, Kafka, RabbitMQ, Redis</p>
-        <ul class="achievements">
-        <li>Designed a sync engine processing <strong>millions of records daily</strong>. Separated ingestion, transformation, and delivery so they could run independently.</li>
-        <li>Implemented idempotency and ordering for event processing, with retries, circuit breakers, and dead-letter queues for downstream failures.</li>
-        <li>Built integrations for Salesforce, NetSuite, and Zendesk, handling API authentication and mapping records across different data models.</li>
-        <li>Coordinated concurrent workers to slow ingestion under load and recover from interrupted work.</li>
-        </ul>
-        </article>
-        <article class="job" id="oracle-india" aria-labelledby="oracle-india-title">
-        <header class="job-header">
-        <h3 id="oracle-india-title">Oracle India</h3>
-        <p class="role">Member of Technical Staff - Unified Inventory Management</p>
-        <span class="meta">Hyderabad, India · Jun 2012 – Dec 2014</span>
-        </header>
-        <p class="tools">Tools: Java, Oracle WebLogic, SQL</p>
-        <ul class="achievements">
-        <li>Built inventory services with relational data models and transactional consistency.</li>
-        <li>Designed versioned APIs and reusable plugins for third-party network equipment.</li>
-        </ul>
-        <section class="project" id="software-engineering-internship" aria-labelledby="software-engineering-internship-title">
-        <header class="project-header">
-        <h4 id="software-engineering-internship-title">Software Engineering Internship</h4>
-        <span class="meta">Jul – Dec 2011</span>
-        </header>
-        <p class="tools">Tools: Integration testing, deployment automation</p>
-        <ul class="achievements">
-        <li>Cut a multi-hour manual deployment process to minutes by automating deployments and adding integration tests.</li>
-        </ul>
-        </section>
-        </article>
-        </section>
-        <section class="fact-section" aria-labelledby="skills">
-        <h2 id="skills">Technical Skills</h2>
-        <dl class="skills">
-        <dt>Platform and cloud</dt><dd>Distributed systems, REST APIs, event-driven processing, Google Cloud, BigQuery, Kafka, RabbitMQ, MongoDB, Redis.</dd>
-        <dt>Languages and frameworks</dt><dd>TypeScript, JavaScript, Python, C#, Java, SQL, React, .NET Core, Node.js.</dd>
-        <dt>Applied AI and developer tooling</dt><dd>MCP, agent tool calling, hybrid retrieval, LLM evals, lint and pre-commit checks, pre-push review, repository-specific agent skills.</dd>
-        </dl>
-        </section>
-        <section class="fact-section" aria-labelledby="education">
-        <h2 id="education">Education</h2>
-        <h3>Birla Institute of Technology and Science, Pilani</h3>
-        <p class="meta">Goa, India · 2008 – 2012</p>
-        <p>M.Sc. (Technology) in Information Systems (B.E. equivalent); CGPA: 7.96 / 10.0</p>
-        <p><em>Selected coursework:</em> Distributed Systems, Computer Networking.</p>
+
+        <!-- Education -->
+        <section class="resume-section" aria-labelledby="education">
+          <h2 id="education" class="resume-section-title" data-reveal>Education</h2>
+          <div class="edu-card" data-reveal="scale">
+            <div class="edu-head">
+              <h3 class="edu-school">Birla Institute of Technology and Science, Pilani</h3>
+              <span class="job-dates">2008 – 2012 · Goa, India</span>
+            </div>
+            <p>M.Sc. (Technology) in Information Systems (B.E. equivalent) · CGPA: 7.96 / 10.0</p>
+            <p>Selected coursework: Distributed Systems, Computer Networking.</p>
+          </div>
         </section>
       </div>
     </div>
   </main>
-  <footer class="wrap resume-footer">
-    <a href="../">Back to portfolio</a>
-    <a href="https://github.com/pKalaga/pKalaga/tree/main/resume">Resume files on GitHub</a>
-    <a href="#top">Back to top ↑</a>
+
+  <footer class="footer no-print" role="contentinfo">
+    <div class="footer-inner">
+      <div class="footer-links">
+        <a href="../">← Back to portfolio</a>
+        <a href="platform-ai.pdf" download="Prashanth_Kalaga_Resume_V2.pdf">Latest PDF (V2)</a>
+        <a href="https://github.com/pKalaga/pKalaga/tree/main/resume" target="_blank" rel="noopener noreferrer">Resume files on GitHub ↗</a>
+        <a href="#top">Back to top ↑</a>
+      </div>
+      <div class="footer-shortcuts">
+        <span><kbd>t</kbd> theme</span>
+      </div>
+    </div>
   </footer>
+
+  <button class="scroll-top-btn no-print" type="button" aria-label="Scroll back to top" title="Back to top">
+    <svg class="scroll-top-ring" viewBox="0 0 44 44" aria-hidden="true">
+      <circle class="scroll-top-ring-bg" cx="22" cy="22" r="20" />
+      <circle class="scroll-top-ring-fill" cx="22" cy="22" r="20" />
+    </svg>
+    <svg class="scroll-top-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 19V5" />
+      <path d="M5 12l7-7 7 7" />
+    </svg>
+  </button>
+
+  <script src="../motion.js" defer></script>
 </body>
 </html>

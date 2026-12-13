@@ -1,15 +1,29 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
-  <rect width="1200" height="630" fill="#16161e"/>
-  <rect x="48" y="48" width="1104" height="534" rx="18" fill="#1f2335" stroke="#3b4261" stroke-width="2"/>
-  <circle cx="92" cy="92" r="9" fill="#f7768e"/>
-  <circle cx="122" cy="92" r="9" fill="#e0af68"/>
-  <circle cx="152" cy="92" r="9" fill="#9ece6a"/>
-  <text x="190" y="98" font-family="monospace" font-size="20" fill="#9aa5ce">pkalaga@github.io — resume &amp; engineering notes</text>
-  <line x1="48" y1="132" x2="1152" y2="132" stroke="#292e42" stroke-width="2"/>
-  <text x="96" y="218" font-family="monospace" font-size="26" fill="#9ece6a">❯ whoami</text>
-  <text x="96" y="308" font-family="monospace" font-size="68" font-weight="700" fill="#e2e8ff">Prashanth Kalaga</text>
-  <text x="96" y="374" font-family="monospace" font-size="30" fill="#7aa2f7">Senior Software Engineer at Microsoft</text>
-  <text x="96" y="444" font-family="sans-serif" font-size="27" fill="#c0caf5">Platform engineering · Applied AI · Distributed systems</text>
-  <text x="96" y="530" font-family="monospace" font-size="24" fill="#bb9af7">https://pkalaga.github.io</text>
-  <text x="860" y="530" font-family="monospace" font-size="24" fill="#7dcfff">github.com/pKalaga</text>
+  <defs>
+    <radialGradient id="g1" cx="18%" cy="15%" r="60%">
+      <stop offset="0%" stop-color="#6cb4ff" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#0b0c10" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="g2" cx="85%" cy="22%" r="52%">
+      <stop offset="0%" stop-color="#5eead4" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#0b0c10" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bar" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#6cb4ff"/>
+      <stop offset="100%" stop-color="#5eead4"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="#0b0c10"/>
+  <rect width="1200" height="630" fill="url(#g1)"/>
+  <rect width="1200" height="630" fill="url(#g2)"/>
+  <rect x="0" y="0" width="1200" height="4" fill="url(#bar)"/>
+  <rect x="76" y="84" width="44" height="44" rx="11" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.18)" stroke-width="1.5"/>
+  <text x="98" y="113" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="16" font-weight="700" fill="#f4f6fa">PK</text>
+  <text x="140" y="112" font-family="ui-monospace, Menlo, monospace" font-size="18" letter-spacing="2" fill="#8d96aa">SENIOR SOFTWARE ENGINEER · MICROSOFT · HYDERABAD</text>
+  <text x="76" y="256" font-family="system-ui, -apple-system, sans-serif" font-size="84" font-weight="700" letter-spacing="-3" fill="#f4f6fa">Prashanth Kalaga</text>
+  <text x="76" y="330" font-family="system-ui, -apple-system, sans-serif" font-size="34" font-weight="500" fill="#c2c8d6">Platform, Cloud &amp; Distributed Systems</text>
+  <text x="76" y="394" font-family="system-ui, -apple-system, sans-serif" font-size="24" fill="#8d96aa">Multi-Tenant Cloud APIs · Distributed Systems · Reliability · Enterprise MCP</text>
+  <line x1="76" y1="490" x2="1124" y2="490" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+  <text x="76" y="544" font-family="ui-monospace, Menlo, monospace" font-size="22" fill="#6cb4ff">https://pkalaga.github.io</text>
+  <text x="860" y="544" font-family="ui-monospace, Menlo, monospace" font-size="22" fill="#8d96aa">github.com/pKalaga</text>
 </svg>

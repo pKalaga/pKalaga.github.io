@@ -3,26 +3,25 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b0c10" />
   <title>404 — Prashanth Kalaga</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="stylesheet" href="/styles.css" />
   <script src="/theme.js"></script>
 </head>
 <body>
-  <main class="container" style="padding-top: 15vh; max-width: 680px;">
-    <div class="terminal-window">
-      <div class="window-bar">
-        <span class="dot dot-red"></span>
-        <span class="dot dot-yellow"></span>
-        <span class="dot dot-green"></span>
-        <span class="window-title">404 — not found</span>
-      </div>
-      <div class="term-output" style="min-height: auto; padding: 1.5rem;">
-        <div class="term-line"><span class="p-dir">~</span> <span class="p-sym">❯</span> cat requested-page</div>
-        <div class="term-line"><span class="accent-amber">error:</span> exit code 404 — path does not exist.</div>
-        <div class="term-line" style="margin-top: 1rem;">
-          <a href="/" class="btn btn-primary">Back to portfolio</a>
-        </div>
+  <div class="ambient" aria-hidden="true"></div>
+  <main class="notfound-wrap">
+    <div class="notfound-box">
+      <p class="eyebrow">Page not found</p>
+      <h1 class="notfound-code">404</h1>
+      <p class="card-lead">That path does not exist on this site.</p>
+      <div class="btn-row" style="margin-top: 0.5rem;">
+        <a href="/" class="btn btn-primary">Back to portfolio</a>
+        <a href="/resume/" class="btn btn-secondary">Open resume</a>
       </div>
     </div>
   </main>

@@ -3,20 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Prashanth Kalaga | Platform Engineering &amp; Applied AI</title>
-  <meta name="description" content="Prashanth Kalaga, Senior Software Engineer at Microsoft. Platform engineering, applied AI, open-source work, and engineering notes." />
+  <title>Prashanth Kalaga — Platform &amp; Cloud Engineering</title>
+  <meta name="description" content="Prashanth Kalaga, Senior Software Engineer at Microsoft. Platform and cloud engineering, distributed systems, open-source primitives, and engineering notes." />
   <meta name="author" content="Prashanth Kalaga" />
-  <meta name="theme-color" content="#1a1b26" />
+  <meta name="theme-color" content="#0b0c10" />
   <link rel="canonical" href="https://pkalaga.github.io/" />
 
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://pkalaga.github.io/" />
-  <meta property="og:title" content="Prashanth Kalaga — Senior Software Engineer | Resume &amp; Notes" />
-  <meta property="og:description" content="Platform engineering and applied AI. Explore my work, interactive resume, and engineering notes." />
+  <meta property="og:title" content="Prashanth Kalaga — Platform &amp; Cloud Engineering" />
+  <meta property="og:description" content="Senior Software Engineer at Microsoft. Multi-tenant cloud services, distributed systems, interactive resume, and open-source systems tooling." />
   <meta property="og:image" content="https://pkalaga.github.io/og-card.svg" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Prashanth Kalaga — Senior Software Engineer" />
-  <meta name="twitter:description" content="Platform engineering and applied AI. Explore my work, interactive resume, and engineering notes." />
+  <meta name="twitter:title" content="Prashanth Kalaga — Platform &amp; Cloud Engineering" />
+  <meta name="twitter:description" content="Multi-tenant cloud platforms, distributed data systems, interactive resume, and engineering notes." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="stylesheet" href="styles.css" />
@@ -32,29 +36,40 @@
     "jobTitle": "Senior Software Engineer",
     "worksFor": { "@type": "Organization", "name": "Microsoft" },
     "address": { "@type": "PostalAddress", "addressCountry": "IN" },
-    "knowsAbout": ["Platform Engineering", "Applied AI", "Model Context Protocol", "Web Performance", "Distributed Systems", "Developer Tooling"]
+    "knowsAbout": ["Platform Engineering", "Cloud Engineering", "Distributed Systems", "Multi-Tenant APIs", "Event-Driven Architecture", "Observability", "Model Context Protocol"]
   }
   </script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
+  <div class="ambient" aria-hidden="true"></div>
+  <div class="scroll-progress" aria-hidden="true"></div>
 
-  <!-- tmux-inspired sticky status navigation -->
   <header class="topbar no-print" role="banner">
     <div class="topbar-inner">
-      <a class="session-badge" href="./" aria-current="page">
-        <span class="status-dot" aria-hidden="true"></span>
-        Prashanth Kalaga
+      <a class="brand" href="./" aria-current="page">
+        <span class="brand-mark" aria-hidden="true">PK</span>
+        <span>Prashanth Kalaga</span>
       </a>
 
       <nav class="site-nav" aria-label="Primary navigation">
         <a href="#work">Work</a>
+        <a href="#projects">Projects</a>
         <a href="#notes">Notes</a>
         <a href="resume/">Resume</a>
       </nav>
 
       <div class="topbar-actions">
-        <button class="icon-btn" type="button" data-theme-toggle aria-pressed="true" hidden>Dark theme</button>
+        <button class="icon-btn" type="button" data-open-shell aria-label="Open interactive command shell" title="Open command shell (/)">&gt;_</button>
+        <button class="icon-btn" type="button" data-theme-toggle aria-pressed="true" aria-label="Switch to light theme" hidden>
+          <svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/>
+          </svg>
+          <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/>
+          </svg>
+        </button>
       </div>
     </div>
   </header>
@@ -62,196 +77,333 @@
   <main id="main" class="container" tabindex="-1">
     <!-- Hero -->
     <section id="top" class="hero">
-      <div class="prompt-line eyebrow no-print">
-        <span class="p-sym" aria-hidden="true">❯</span><span>Platform engineering &amp; applied AI</span>
+      <p class="eyebrow hero-enter" style="--enter-delay: 0ms;">
+        <span class="eyebrow-dot" aria-hidden="true"></span>
+        Senior Software Engineer · Microsoft · Hyderabad
+      </p>
+
+      <h1 class="hero-name hero-enter" style="--enter-delay: 70ms;">Prashanth Kalaga</h1>
+
+      <p class="hero-tagline hero-enter" style="--enter-delay: 140ms;">
+        Designing multi-tenant cloud platforms, distributed data systems, and permission-safe AI services.
+      </p>
+
+      <p class="hero-summary hero-enter" style="--enter-delay: 200ms;">
+        I build the shared services, versioned APIs, and event-driven pipelines that large cloud products depend on—from multi-tenant throttling and batched storage reads to permission-scoped Model Context Protocol (MCP) tools.
+      </p>
+
+      <div class="btn-row hero-actions hero-enter no-print" style="--enter-delay: 260ms;">
+        <a class="btn btn-primary" href="resume/">Explore interactive resume <span aria-hidden="true">→</span></a>
+        <a class="btn btn-secondary" href="resume/platform-ai.pdf" download="Prashanth_Kalaga_Resume_V2.pdf">Download latest resume (PDF)</a>
       </div>
 
-      <div class="hero-grid">
-        <div class="hero-main">
-          <h1 class="hero-name">Prashanth Kalaga</h1>
-          <p class="hero-role">
-            Senior Software Engineer at Microsoft · Hyderabad, India
+      <div id="resume" class="hero-facts hero-enter" style="--enter-delay: 320ms;">
+        <div>
+          <p class="fact-label">Current focus</p>
+          <p class="fact-value">Multi-tenant cloud services, distributed data systems, and SharePoint MCP platform</p>
+        </div>
+        <div>
+          <p class="fact-label">Resume editions</p>
+          <p class="fact-value">
+            <a href="resume/">Interactive</a>
+            <span class="sep" aria-hidden="true">·</span>
+            <a href="resume/platform-ai.pdf" download="Prashanth_Kalaga_Resume_V2.pdf">Platform &amp; AI PDF (V2)</a>
+            <span class="sep" aria-hidden="true">·</span>
+            <a href="resume/ai-agents.pdf">AI Agents PDF</a>
           </p>
-          <p class="hero-summary">
-            I build tools that let AI agents work with enterprise data without bypassing user permissions. I also work on the systems those tools depend on: web performance, API design, and reliable data processing.
+        </div>
+        <div>
+          <p class="fact-label">Profiles</p>
+          <p class="fact-value">
+            <a href="https://github.com/pKalaga" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            <span class="sep" aria-hidden="true">·</span>
+            <a href="https://www.linkedin.com/in/prashanth-kalaga-8b046636/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
           </p>
+        </div>
+      </div>
 
-          <div class="hero-cta no-print">
-            <a class="btn btn-primary" href="resume/">Open interactive resume</a>
-            <a class="btn btn-secondary" href="resume/platform-ai.pdf" download="Prashanth_Kalaga_Resume_V2.pdf">Download latest resume (PDF)</a>
+      <a class="scroll-cue hero-enter no-print" href="#work" style="--enter-delay: 390ms;">
+        <span class="scroll-cue-track" aria-hidden="true"><span class="scroll-cue-dot"></span></span>
+        <span>Scroll to explore</span>
+      </a>
+    </section>
+
+    <!-- Verified Systems & Stack Marquee -->
+    <div class="marquee-band no-print" aria-label="Core technologies and systems" data-reveal>
+      <div class="marquee-viewport">
+        <div class="marquee-track">
+          <div class="marquee-group">
+            <span class="marquee-pill">Distributed Systems</span>
+            <span class="marquee-pill">Multi-Tenant APIs</span>
+            <span class="marquee-pill">Event-Driven Pipelines</span>
+            <span class="marquee-pill">Kafka</span>
+            <span class="marquee-pill">RabbitMQ</span>
+            <span class="marquee-pill">Redis</span>
+            <span class="marquee-pill">MongoDB</span>
+            <span class="marquee-pill">Google Cloud &amp; BigQuery</span>
+            <span class="marquee-pill">Go</span>
+            <span class="marquee-pill">C# &amp; .NET Core</span>
+            <span class="marquee-pill">TypeScript</span>
+            <span class="marquee-pill">Node.js</span>
+            <span class="marquee-pill">Python</span>
+            <span class="marquee-pill">Model Context Protocol (MCP)</span>
+            <span class="marquee-pill">Observability &amp; Kusto</span>
+            <span class="marquee-pill">Web Performance</span>
+          </div>
+          <div class="marquee-group" aria-hidden="true">
+            <span class="marquee-pill">Distributed Systems</span>
+            <span class="marquee-pill">Multi-Tenant APIs</span>
+            <span class="marquee-pill">Event-Driven Pipelines</span>
+            <span class="marquee-pill">Kafka</span>
+            <span class="marquee-pill">RabbitMQ</span>
+            <span class="marquee-pill">Redis</span>
+            <span class="marquee-pill">MongoDB</span>
+            <span class="marquee-pill">Google Cloud &amp; BigQuery</span>
+            <span class="marquee-pill">Go</span>
+            <span class="marquee-pill">C# &amp; .NET Core</span>
+            <span class="marquee-pill">TypeScript</span>
+            <span class="marquee-pill">Node.js</span>
+            <span class="marquee-pill">Python</span>
+            <span class="marquee-pill">Model Context Protocol (MCP)</span>
+            <span class="marquee-pill">Observability &amp; Kusto</span>
+            <span class="marquee-pill">Web Performance</span>
           </div>
         </div>
-
-        <aside id="resume" class="spec-card no-print" aria-labelledby="resume-formats">
-          <div class="window-bar">
-            <span class="dot dot-red"></span>
-            <span class="dot dot-yellow"></span>
-            <span class="dot dot-green"></span>
-            <h2 id="resume-formats" class="window-title">Resume formats</h2>
-          </div>
-          <dl class="spec-list">
-            <div class="spec-row"><dt>Platform &amp; AI</dt><dd><a href="resume/">Interactive</a> · <a href="resume/platform-ai.pdf" download="Prashanth_Kalaga_Resume_V2.pdf">Latest PDF (V2)</a></dd></div>
-            <div class="spec-row"><dt>AI Agents</dt><dd><a href="resume/ai-agents.pdf">PDF</a></dd></div>
-          </dl>
-        </aside>
       </div>
-    </section>
+    </div>
 
+    <!-- 01 Selected Engineering Work (Sticky Stacking Showcase) -->
     <section id="work" class="section" aria-labelledby="work-title">
-      <div class="section-header">
-        <h2 id="work-title" class="section-title">Selected engineering work</h2>
-        <p class="section-subtitle">From tools agents can use to systems that move millions of records.</p>
+      <div class="section-rule" data-reveal="line" aria-hidden="true"></div>
+      <div class="section-head" data-reveal>
+        <div>
+          <span class="section-index">01</span>
+          <h2 id="work-title" class="section-title">Selected platform &amp; cloud work</h2>
+        </div>
+        <p class="section-subtitle">Multi-tenant APIs, high-volume sync pipelines, shared storage services, and enterprise AI platforms.</p>
       </div>
-      <div class="work-grid highlights">
-        <article class="card">
-          <span class="eyebrow">Microsoft · Applied AI</span>
-          <h3 class="card-title">SharePoint Copilot and MCP</h3>
-          <p class="card-lead">Shipped Model Context Protocol (MCP) tools and built list Q&amp;A that uses only records the user can access. Added an approval step before agents change attachments.</p>
-          <a class="text-link" href="resume/#ai-product-engineering">AI product engineering in the resume</a>
-        </article>
-        <article class="card">
-          <span class="eyebrow">Microsoft · Platform engineering</span>
-          <h3 class="card-title">Forms and performance in Microsoft Lists</h3>
-          <p class="card-lead">Led the design and launch of Forms for Lists so people could submit and edit responses without broader list access. Helped speed up Lists by loading optional code without blocking startup.</p>
-          <a class="text-link" href="resume/#forms-for-lists">Forms for Lists in the resume</a>
-        </article>
-        <article class="card">
-          <span class="eyebrow">Celigo · Distributed systems</span>
-          <h3 class="card-title">Data synchronization at scale</h3>
-          <p class="card-lead">Designed a sync engine processing millions of records daily. Separated ingestion, transformation, and delivery so they could run independently.</p>
-          <a class="text-link" href="resume/#celigo">Celigo experience in the resume</a>
-        </article>
-        <article class="card">
-          <span class="eyebrow">Microsoft · Developer tooling</span>
-          <h3 class="card-title">Faster feedback for coding agents</h3>
-          <p class="card-lead">Moved lint checks and review earlier so coding agents can address issues before opening a pull request. Built tooling to evaluate agent responses and tool execution.</p>
-          <a class="text-link" href="resume/#ai-developer-productivity">Developer productivity in the resume</a>
-        </article>
+
+      <div class="work-stack">
+        <div class="stack-item" style="--stack-index: 0;" data-reveal>
+          <article class="stack-card" data-spotlight>
+            <div class="stack-card-grid">
+              <div>
+                <div class="stack-card-eyebrow">
+                  <span class="stack-num">01</span>
+                  <span class="card-meta">Microsoft · Platform &amp; Cloud</span>
+                </div>
+                <h3 class="stack-card-title">Multi-tenant APIs, quotas &amp; shared data services</h3>
+              </div>
+              <div class="stack-card-body">
+                <p class="stack-card-lead">Designed versioned REST and event APIs with throttling and tenant quotas, led partner contract reviews, and built a shared batched attachment service serving existing upload workflows and new cloud capabilities.</p>
+                <div class="stack-tags">
+                  <span class="pill">Versioned REST &amp; Events</span>
+                  <span class="pill">Throttling &amp; Tenant Quotas</span>
+                  <span class="pill">Batched Storage Reads</span>
+                  <span class="pill">Kusto Observability</span>
+                </div>
+                <div class="card-footer">
+                  <a class="arrow-link" href="resume/#engineering-practices">Platform engineering in the resume <span class="arrow" aria-hidden="true">→</span></a>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="stack-item" style="--stack-index: 1;" data-reveal>
+          <article class="stack-card" data-spotlight>
+            <div class="stack-card-grid">
+              <div>
+                <div class="stack-card-eyebrow">
+                  <span class="stack-num">02</span>
+                  <span class="card-meta">Celigo · Distributed Systems</span>
+                </div>
+                <h3 class="stack-card-title">Event-driven data synchronization at scale</h3>
+              </div>
+              <div class="stack-card-body">
+                <p class="stack-card-lead">Designed a decoupled sync engine processing millions of records daily across independent ingestion, transformation, and delivery workers—with idempotency, ordering, circuit breakers, backpressure, and dead-letter queues.</p>
+                <div class="stack-tags">
+                  <span class="pill">Node.js</span>
+                  <span class="pill">Kafka &amp; RabbitMQ</span>
+                  <span class="pill">MongoDB &amp; Redis</span>
+                  <span class="pill">Idempotency &amp; Backpressure</span>
+                </div>
+                <div class="card-footer">
+                  <a class="arrow-link" href="resume/#celigo">Celigo architecture in the resume <span class="arrow" aria-hidden="true">→</span></a>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="stack-item" style="--stack-index: 2;" data-reveal>
+          <article class="stack-card" data-spotlight>
+            <div class="stack-card-grid">
+              <div>
+                <div class="stack-card-eyebrow">
+                  <span class="stack-num">03</span>
+                  <span class="card-meta">Microsoft · Product Platform</span>
+                </div>
+                <h3 class="stack-card-title">Least-privilege Forms &amp; Lists performance</h3>
+              </div>
+              <div class="stack-card-body">
+                <p class="stack-card-lead">Led the architecture and launch of Forms for Lists with a respondent role scoped to own-response submission and editing without broader list access. Reduced slow startup renders through nonblocking bundle splitting and load telemetry.</p>
+                <div class="stack-tags">
+                  <span class="pill">C# &amp; .NET Core</span>
+                  <span class="pill">React &amp; TypeScript</span>
+                  <span class="pill">Role-Scoped Access</span>
+                  <span class="pill">Bundle Splitting</span>
+                </div>
+                <div class="card-footer">
+                  <a class="arrow-link" href="resume/#forms-for-lists">Forms for Lists in the resume <span class="arrow" aria-hidden="true">→</span></a>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="stack-item" style="--stack-index: 3;" data-reveal>
+          <article class="stack-card" data-spotlight>
+            <div class="stack-card-grid">
+              <div>
+                <div class="stack-card-eyebrow">
+                  <span class="stack-num">04</span>
+                  <span class="card-meta">Microsoft · Applied AI Platform</span>
+                </div>
+                <h3 class="stack-card-title">Enterprise MCP platform &amp; agent guardrails</h3>
+              </div>
+              <div class="stack-card-body">
+                <p class="stack-card-lead">Shipped permission-scoped SharePoint Model Context Protocol (MCP) tools, user-grounded list Q&amp;A, approval gates for agent attachment writes, and pre-push coding-agent harnesses backed by TypeScript/C# parity tests and evals.</p>
+                <div class="stack-tags">
+                  <span class="pill">Model Context Protocol</span>
+                  <span class="pill">Hybrid Retrieval</span>
+                  <span class="pill">Pre-Push Harnesses</span>
+                  <span class="pill">Cross-Language Parity</span>
+                </div>
+                <div class="card-footer">
+                  <a class="arrow-link" href="resume/#ai-product-engineering">AI platform work in the resume <span class="arrow" aria-hidden="true">→</span></a>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
 
+    <!-- 02 Open-Source Projects -->
     <section id="projects" class="section" aria-labelledby="projects-title">
-      <div class="section-header">
-        <h2 id="projects-title" class="section-title">Open-source projects</h2>
-        <p class="section-subtitle">Public code for CI tooling, SharePoint formatting, and accessible UI.</p>
+      <div class="section-rule" data-reveal="line" aria-hidden="true"></div>
+      <div class="section-head" data-reveal>
+        <div>
+          <span class="section-index">02</span>
+          <h2 id="projects-title" class="section-title">Open-source &amp; systems lab</h2>
+        </div>
+        <p class="section-subtitle">Distributed-systems primitives, deterministic engineering CLIs, and merged upstream work.</p>
       </div>
 
-      <div class="work-grid">
-        <article class="card card-featured">
+      <div class="card-grid">
+        <article class="card card-featured" data-reveal="scale" data-spotlight>
           <div class="card-top">
-            <div class="card-meta">
-              <span class="badge badge-cyan">Go</span>
-              <span class="badge badge-blue">CI/CD</span>
-              <span class="badge badge-purple">Entra ID OAuth</span>
-              <span class="badge badge-green">24 Unit Tests</span>
-            </div>
-            <span class="card-date">2026</span>
+            <span class="card-meta">Go · Python · Distributed Systems · GitHub Actions CI</span>
+            <span class="card-meta">2026</span>
           </div>
 
           <h3 class="card-title">
-            <a href="https://github.com/pKalaga/bitrise-azure-devops-status" target="_blank" rel="noopener noreferrer">
-              bitrise-azure-devops-status ↗
+            <a href="https://github.com/pKalaga/tinkerbox" target="_blank" rel="noopener noreferrer">
+              tinkerbox — Distributed Systems &amp; Resilience Lab ↗
             </a>
           </h3>
           <p class="card-lead">
-            Production Go rewrite of a Bitrise CI step posting automated commit and pull-request status checks to Azure DevOps.
+            Self-contained, runnable Go and Python implementations of core cloud and storage primitives, verified with deterministic fault-injection tests and interactive visual labs.
           </p>
 
-          <div class="case-grid">
-            <div class="case-block">
-              <h4 class="case-label">Problem</h4>
-              <p>Legacy Bash script embedded PATs in request URLs, risked credential leakage in CI logs, lacked retry resilience, and targeted older Azure DevOps API v5.1 without PR gate support.</p>
+          <div class="case-columns">
+            <div class="case-col">
+              <h4 class="case-label">Storage &amp; WAL</h4>
+              <p>Zero-dependency Go and Python <strong>Mini-Redis KV store</strong> with a single-writer actor loop, CRC32 binary write-ahead log (WAL), torn-tail crash recovery, hybrid TTL expiration, atomic compaction, and a RESP2 TCP server.</p>
             </div>
-            <div class="case-block">
-              <h4 class="case-label">What changed</h4>
+            <div class="case-col">
+              <h4 class="case-label">Resilience &amp; Rate Limiting</h4>
               <ul>
-                <li>Rewrote in Go using Bitrise <code>stepconf</code> for strict validation and automatic secret masking.</li>
-                <li>Added <strong>Microsoft Entra ID OAuth Service Principal</strong> auth with auto-detection alongside legacy PATs on Azure DevOps API v7.1.</li>
-                <li>Implemented automated <strong>PR status gates</strong> (<code>BITRISE_PULL_REQUEST</code>) and exponential-backoff retries on 429/5xx.</li>
+                <li><strong>Composable Resilience Kit</strong> (Go &amp; Python): Circuit Breaker, Bulkhead, and Idempotency Store.</li>
+                <li><strong>Token Bucket Rate Limiter</strong>: Thread-safe monotonic clock with burst control and retry-after headers.</li>
+                <li><strong>LLM CLI Proxy (<code>snip</code>)</strong>: Go log-folding proxy prioritizing errors for agent workflows.</li>
               </ul>
             </div>
-            <div class="case-block">
+            <div class="case-col">
               <h4 class="case-label">Verification</h4>
-              <p>24 unit tests cover authentication, status mapping, and retries, with mock HTTP responses.</p>
+              <p>Injectable clocks, deterministic fault-injection suites, automated CI verification across all snippet directories, and runnable browser labs for every systems primitive.</p>
             </div>
           </div>
 
-          <div class="card-links no-print">
-            <a href="https://github.com/pKalaga/bitrise-azure-devops-status" target="_blank" rel="noopener noreferrer" class="text-link">repository ↗</a>
-            <a href="https://github.com/pKalaga/bitrise-azure-devops-status#readme" target="_blank" rel="noopener noreferrer" class="text-link">docs &amp; architecture ↗</a>
-            <a href="#notes" class="text-link" data-open-note="bitrise-go-oauth-rewrite">read engineering note →</a>
+          <div class="card-footer no-print">
+            <a href="https://github.com/pKalaga/tinkerbox" target="_blank" rel="noopener noreferrer" class="arrow-link">Repository <span class="arrow" aria-hidden="true">↗</span></a>
+            <a href="https://github.com/pKalaga/tinkerbox/tree/main/snippets/systems/mini-redis" target="_blank" rel="noopener noreferrer" class="arrow-link">Mini-Redis WAL <span class="arrow" aria-hidden="true">↗</span></a>
+            <a href="https://github.com/pKalaga/tinkerbox/tree/main/snippets/architecture/resilience-kit" target="_blank" rel="noopener noreferrer" class="arrow-link">Resilience Kit <span class="arrow" aria-hidden="true">↗</span></a>
           </div>
         </article>
 
-        <article class="card">
+        <article class="card" data-reveal="scale" data-spotlight>
           <div class="card-top">
-            <div class="card-meta">
-              <span class="badge badge-blue">TypeScript</span>
-              <span class="badge badge-amber">Developer Tooling</span>
-              <span class="badge badge-green">Merged Upstream</span>
-            </div>
-            <span class="card-date">2020</span>
+            <span class="card-meta">Go · Python · Zero dependencies · MIT</span>
+            <span class="card-meta">2026</span>
           </div>
           <h3 class="card-title">
-            <a href="https://github.com/pnp/List-Formatting/pull/263" target="_blank" rel="noopener noreferrer">
-              HTML-to-Formatter Generator (PnP) ↗
+            <a href="https://github.com/pKalaga/EngineeringJudgement" target="_blank" rel="noopener noreferrer">
+              EngineeringJudgement — Deterministic CLIs ↗
             </a>
           </h3>
           <p class="card-lead">
-            Developer tool contributed to Microsoft 365 PnP converting HTML &amp; CSS templates directly into SharePoint JSON formatters.
+            Nine offline engineering analyzers implemented in both Go and Python 3 with byte-identical JSON output for dependency change-impact graphs, failure timelines, state specs, and regression strength.
           </p>
-          <div class="card-links no-print">
-            <a href="https://github.com/pnp/List-Formatting/pull/263" target="_blank" rel="noopener noreferrer" class="text-link">PR #263 ↗</a>
-            <a href="https://github.com/pKalaga/sp-dev-list-formatting" target="_blank" rel="noopener noreferrer" class="text-link">fork ↗</a>
+          <div class="card-footer no-print">
+            <a href="https://github.com/pKalaga/EngineeringJudgement" target="_blank" rel="noopener noreferrer" class="arrow-link">Repository <span class="arrow" aria-hidden="true">↗</span></a>
+            <a href="https://github.com/pKalaga/EngineeringJudgement/tree/main/tools" target="_blank" rel="noopener noreferrer" class="arrow-link">Go &amp; Python CLIs <span class="arrow" aria-hidden="true">↗</span></a>
           </div>
         </article>
 
-        <article class="card">
+        <article class="card" data-reveal="scale" data-spotlight>
           <div class="card-top">
-            <div class="card-meta">
-              <span class="badge badge-blue">TypeScript</span>
-              <span class="badge badge-cyan">React</span>
-              <span class="badge badge-purple">ARIA / A11y</span>
-            </div>
-            <span class="card-date">2019–2023</span>
+            <span class="card-meta">TypeScript · React · Merged upstream</span>
+            <span class="card-meta">2019–2023</span>
           </div>
           <h3 class="card-title">
             <a href="https://github.com/microsoft/fluentui" target="_blank" rel="noopener noreferrer">
-              Microsoft Fluent UI Contributions ↗
+              Microsoft Fluent UI &amp; PnP Contributions ↗
             </a>
           </h3>
           <p class="card-lead">
-            Merged extensible rendering APIs (<code>SwatchColorPicker</code>) and ARIA keyboard-navigation fixes (<code>Dropdown</code>) into Microsoft’s open-source React library.
+            Merged extensible component rendering APIs (<code>SwatchColorPicker</code>) and ARIA keyboard-focus fixes (<code>Dropdown</code>) into Microsoft Fluent UI, plus an HTML-to-JSON formatter generator contributed to Microsoft 365 PnP.
           </p>
-          <div class="card-links no-print">
-            <a href="https://github.com/microsoft/fluentui/pull/28064" target="_blank" rel="noopener noreferrer" class="text-link">PR #28064 ↗</a>
-            <a href="https://github.com/microsoft/fluentui/pull/10866" target="_blank" rel="noopener noreferrer" class="text-link">PR #10866 ↗</a>
+          <div class="card-footer no-print">
+            <a href="https://github.com/microsoft/fluentui/pull/28064" target="_blank" rel="noopener noreferrer" class="arrow-link">Fluent UI #28064 <span class="arrow" aria-hidden="true">↗</span></a>
+            <a href="https://github.com/microsoft/fluentui/pull/10866" target="_blank" rel="noopener noreferrer" class="arrow-link">Fluent UI #10866 <span class="arrow" aria-hidden="true">↗</span></a>
+            <a href="https://github.com/pnp/List-Formatting/pull/263" target="_blank" rel="noopener noreferrer" class="arrow-link">PnP #263 <span class="arrow" aria-hidden="true">↗</span></a>
           </div>
         </article>
       </div>
     </section>
 
-    <!-- Engineering Notes & Learnings (Zero-Build Markdown Publishing) -->
-    <section id="notes" class="section no-print">
-      <div class="section-header">
-        <h2 class="section-title">Engineering notes</h2>
-        <p class="section-subtitle">
-          What changed, why I chose that approach, and how I checked it.
-        </p>
+    <!-- 03 Engineering Notes -->
+    <section id="notes" class="section no-print" aria-labelledby="notes-title">
+      <div class="section-rule" data-reveal="line" aria-hidden="true"></div>
+      <div class="section-head" data-reveal>
+        <div>
+          <span class="section-index">03</span>
+          <h2 id="notes-title" class="section-title">Engineering notes</h2>
+        </div>
+        <p class="section-subtitle">What changed, why I chose that approach, and how I checked it.</p>
       </div>
 
-      <div class="notes-layout">
+      <div data-reveal>
         <div id="notes-list" class="notes-list" aria-label="Published engineering notes">
           <p class="dim mono">Loading notes…</p>
         </div>
 
         <article id="note-reader" class="note-reader hidden" aria-live="polite">
-          <div class="window-bar">
-            <span class="dot dot-red"></span>
-            <span class="dot dot-yellow"></span>
-            <span class="dot dot-green"></span>
-            <span id="reader-filename" class="window-title">note.md</span>
-            <button type="button" id="close-note-btn" class="close-note-btn">✕ close</button>
+          <div class="reader-bar">
+            <span id="reader-filename">note.md</span>
+            <button type="button" id="close-note-btn" class="close-note-btn">Close</button>
           </div>
           <div id="reader-meta" class="reader-meta"></div>
           <div id="reader-body" class="reader-body"></div>
@@ -259,114 +411,116 @@
       </div>
     </section>
 
-    <!-- Open-Source Contributions Log -->
-    <section id="oss" class="section">
-      <div class="section-header">
-        <h2 class="section-title">Contribution log</h2>
+    <!-- 04 Contribution Log -->
+    <section id="oss" class="section" aria-labelledby="oss-title">
+      <div class="section-rule" data-reveal="line" aria-hidden="true"></div>
+      <div class="section-head" data-reveal>
+        <div>
+          <span class="section-index">04</span>
+          <h2 id="oss-title" class="section-title">Contribution log</h2>
+        </div>
         <p class="section-subtitle">Merged pull requests in Microsoft and community repositories.</p>
       </div>
 
-      <div class="log-panel">
-        <ul class="git-log">
-          <li class="log-entry">
-            <span class="log-date">2023-06</span>
-            <span class="log-repo">microsoft/fluentui</span>
-            <a class="log-pr" href="https://github.com/microsoft/fluentui/pull/28064" target="_blank" rel="noopener noreferrer">#28064 ↗</a>
-            <span class="log-msg"><strong>[SwatchColorPicker]</strong> Add cell-content render prop preserving native button click/focus/hover behavior</span>
-          </li>
-          <li class="log-entry">
-            <span class="log-date">2023-04</span>
-            <span class="log-repo">SharePoint/sp-dev-docs</span>
-            <a class="log-pr" href="https://github.com/SharePoint/sp-dev-docs/pull/8872" target="_blank" rel="noopener noreferrer">#8872 ↗</a>
-            <span class="log-msg">Document <code>img src</code> customization guidelines and HTML Field Security references</span>
-          </li>
-          <li class="log-entry">
-            <span class="log-date">2023-02</span>
-            <span class="log-repo">SharePoint/sp-dev-docs</span>
-            <a class="log-pr" href="https://github.com/SharePoint/sp-dev-docs/pull/8747" target="_blank" rel="noopener noreferrer">#8747 ↗</a>
-            <span class="log-msg">Clarify which view columns are needed for list formatting</span>
-          </li>
-          <li class="log-entry">
-            <span class="log-date">2020-11</span>
-            <span class="log-repo">pnp/List-Formatting</span>
-            <a class="log-pr" href="https://github.com/pnp/List-Formatting/pull/263" target="_blank" rel="noopener noreferrer">#263 ↗</a>
-            <span class="log-msg">Contribute <strong>HTML-to-Formatter Generator</strong> tool converting HTML/CSS snippets into JSON formatters</span>
-          </li>
-          <li class="log-entry">
-            <span class="log-date">2019-10</span>
-            <span class="log-repo">microsoft/fluentui</span>
-            <a class="log-pr" href="https://github.com/microsoft/fluentui/pull/10866" target="_blank" rel="noopener noreferrer">#10866 ↗</a>
-            <span class="log-msg"><strong>Dropdown:</strong> Preserve ARIA keyboard-focus selection without auto-selecting on mouse click</span>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- Interactive Terminal -->
-    <section id="terminal" class="section no-print">
-      <div class="section-header">
-        <h2 class="section-title">Interactive terminal</h2>
-        <p class="section-subtitle">Explore the site with commands or buttons. Use <kbd>Tab</kbd> to complete a command and <kbd>↑</kbd>/<kbd>↓</kbd> for history.</p>
-      </div>
-
-      <div class="terminal-window" id="terminal-window">
-        <div class="window-bar">
-          <span class="dot dot-red"></span>
-          <span class="dot dot-yellow"></span>
-          <span class="dot dot-green"></span>
-          <span class="window-title">zsh — pkalaga@github.io: ~</span>
-          <span class="window-hint">type "help"</span>
-        </div>
-
-        <div class="quick-chips" role="toolbar" aria-label="Quick terminal commands">
-          <button type="button" class="chip" data-cmd="whoami">whoami</button>
-          <button type="button" class="chip" data-cmd="resume">resume</button>
-          <button type="button" class="chip" data-cmd="notes">notes</button>
-          <button type="button" class="chip" data-cmd="projects">projects</button>
-          <button type="button" class="chip" data-cmd="oss">oss</button>
-          <button type="button" class="chip" data-cmd="stack">stack</button>
-          <button type="button" class="chip" data-cmd="print">print</button>
-          <button type="button" class="chip" data-cmd="theme">theme</button>
-          <button type="button" class="chip" data-cmd="clear">clear</button>
-        </div>
-
-        <div id="term-output" class="term-output" role="log" aria-live="polite">
-          <div class="term-line dim">Explore my work, resume, and engineering notes.</div>
-          <div class="term-line dim">Type <span class="accent-cyan">help</span>, <span class="accent-cyan">resume</span>, or <span class="accent-cyan">notes</span> (or click any chip above).</div>
-        </div>
-
-        <form id="term-form" class="term-input-row" autocomplete="off">
-          <label for="term-input" class="sr-only">Terminal command input</label>
-          <span class="term-prompt" aria-hidden="true"><span class="p-dir">~</span> <span class="p-sym">❯</span></span>
-          <input id="term-input" type="text" class="term-input" placeholder="try: whoami, resume, notes, read bitrise-go-oauth-rewrite, print, help" spellcheck="false" autocapitalize="off" autocomplete="off" />
-        </form>
-      </div>
+      <ul class="ledger">
+        <li class="ledger-row" data-reveal>
+          <span class="ledger-date">2023-06</span>
+          <span class="ledger-repo">microsoft/fluentui</span>
+          <a class="ledger-pr" href="https://github.com/microsoft/fluentui/pull/28064" target="_blank" rel="noopener noreferrer">#28064 ↗</a>
+          <span class="ledger-msg"><strong>[SwatchColorPicker]</strong> Add cell-content render prop preserving native button click, focus, and hover behavior</span>
+        </li>
+        <li class="ledger-row" data-reveal>
+          <span class="ledger-date">2023-04</span>
+          <span class="ledger-repo">SharePoint/sp-dev-docs</span>
+          <a class="ledger-pr" href="https://github.com/SharePoint/sp-dev-docs/pull/8872" target="_blank" rel="noopener noreferrer">#8872 ↗</a>
+          <span class="ledger-msg">Document <code>img src</code> customization guidelines and HTML Field Security references</span>
+        </li>
+        <li class="ledger-row" data-reveal>
+          <span class="ledger-date">2023-02</span>
+          <span class="ledger-repo">SharePoint/sp-dev-docs</span>
+          <a class="ledger-pr" href="https://github.com/SharePoint/sp-dev-docs/pull/8747" target="_blank" rel="noopener noreferrer">#8747 ↗</a>
+          <span class="ledger-msg">Clarify which view columns are needed for list formatting</span>
+        </li>
+        <li class="ledger-row" data-reveal>
+          <span class="ledger-date">2020-11</span>
+          <span class="ledger-repo">pnp/List-Formatting</span>
+          <a class="ledger-pr" href="https://github.com/pnp/List-Formatting/pull/263" target="_blank" rel="noopener noreferrer">#263 ↗</a>
+          <span class="ledger-msg">Contribute <strong>HTML-to-Formatter Generator</strong> tool converting HTML and CSS snippets into JSON formatters</span>
+        </li>
+        <li class="ledger-row" data-reveal>
+          <span class="ledger-date">2019-10</span>
+          <span class="ledger-repo">microsoft/fluentui</span>
+          <a class="ledger-pr" href="https://github.com/microsoft/fluentui/pull/10866" target="_blank" rel="noopener noreferrer">#10866 ↗</a>
+          <span class="ledger-msg"><strong>Dropdown:</strong> Preserve ARIA keyboard-focus selection without auto-selecting on mouse click</span>
+        </li>
+      </ul>
     </section>
   </main>
 
+  <!-- On-Demand Command Shell Drawer -->
+  <div id="terminal" class="shell-backdrop no-print" hidden>
+    <div class="shell-dialog" role="dialog" aria-modal="true" aria-labelledby="shell-title">
+      <div class="shell-header">
+        <span id="shell-title">pkalaga@github.io — interactive shell</span>
+        <button type="button" id="close-shell-btn" class="close-note-btn">Esc · Close</button>
+      </div>
+
+      <div class="shell-chips" role="toolbar" aria-label="Quick terminal commands">
+        <button type="button" class="chip" data-cmd="whoami">whoami</button>
+        <button type="button" class="chip" data-cmd="resume">resume</button>
+        <button type="button" class="chip" data-cmd="notes">notes</button>
+        <button type="button" class="chip" data-cmd="projects">projects</button>
+        <button type="button" class="chip" data-cmd="oss">oss</button>
+        <button type="button" class="chip" data-cmd="stack">stack</button>
+        <button type="button" class="chip" data-cmd="print">print</button>
+        <button type="button" class="chip" data-cmd="theme">theme</button>
+        <button type="button" class="chip" data-cmd="clear">clear</button>
+      </div>
+
+      <div id="term-output" class="term-output" role="log" aria-live="polite">
+        <div class="term-line dim">Explore work, resume links, and engineering notes.</div>
+        <div class="term-line dim">Type <span class="accent-cyan">help</span>, <span class="accent-cyan">resume</span>, or <span class="accent-cyan">notes</span>, or click a command above.</div>
+      </div>
+
+      <form id="term-form" class="term-input-row" autocomplete="off">
+        <label for="term-input" class="sr-only">Terminal command input</label>
+        <span class="term-prompt" aria-hidden="true">❯</span>
+        <input id="term-input" type="text" class="term-input" placeholder="help, whoami, projects, resume, notes, print" spellcheck="false" autocapitalize="off" autocomplete="off" />
+      </form>
+    </div>
+  </div>
+
   <footer class="footer no-print" role="contentinfo">
     <div class="footer-inner">
-      <div class="footer-left">
-        <span class="accent-green">●</span>
+      <div class="footer-links">
         <span>Prashanth Kalaga</span>
-        <span class="dim">·</span>
+        <a href="resume/">Resume</a>
+        <a href="resume/platform-ai.pdf" download="Prashanth_Kalaga_Resume_V2.pdf">Latest PDF</a>
         <a href="https://github.com/pKalaga" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-        <span class="dim">·</span>
-        <a href="https://www.linkedin.com/in/prashanth-kalaga-8b046636/">LinkedIn</a>
-        <span class="dim">·</span>
-        <a href="https://github.com/pKalaga/pKalaga.github.io" target="_blank" rel="noopener noreferrer">Site source ↗</a>
-        <span class="dim">·</span>
-        <a href="#terminal">Terminal</a>
+        <a href="https://www.linkedin.com/in/prashanth-kalaga-8b046636/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+        <a href="https://github.com/pKalaga/pKalaga.github.io" target="_blank" rel="noopener noreferrer">Source ↗</a>
+        <button type="button" class="footer-btn" data-open-shell>Terminal</button>
       </div>
-      <div class="footer-right">
+      <div class="footer-shortcuts">
         <span><kbd>/</kbd> shell</span>
-        <span><kbd>p</kbd> resume PDF</span>
+        <span><kbd>p</kbd> PDF</span>
         <span><kbd>t</kbd> theme</span>
-        <span><kbd>1</kbd>–<kbd>5</kbd> jump</span>
       </div>
     </div>
   </footer>
 
+  <button class="scroll-top-btn no-print" type="button" aria-label="Scroll back to top" title="Back to top">
+    <svg class="scroll-top-ring" viewBox="0 0 44 44" aria-hidden="true">
+      <circle class="scroll-top-ring-bg" cx="22" cy="22" r="20" />
+      <circle class="scroll-top-ring-fill" cx="22" cy="22" r="20" />
+    </svg>
+    <svg class="scroll-top-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 19V5" />
+      <path d="M5 12l7-7 7 7" />
+    </svg>
+  </button>
+
+  <script src="motion.js" defer></script>
   <script src="app.js" defer></script>
 </body>
 </html>

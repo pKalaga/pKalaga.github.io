@@ -1,4 +1,6 @@
 (() => {
+  const shellBackdrop = document.getElementById('terminal');
+  const closeShellBtn = document.getElementById('close-shell-btn');
   const termForm = document.getElementById('term-form');
   const termInput = document.getElementById('term-input');
   const termOutput = document.getElementById('term-output');
@@ -11,6 +13,7 @@
   const closeNoteBtn = document.getElementById('close-note-btn');
 
   let notesIndex = [];
+  let lastFocusedEl = null;
 
   // -------------------------------------------------------------------------
   // Lightweight Safe Markdown Renderer (zero dependencies)
@@ -28,7 +31,10 @@
     out = out.replace(/`([^`]+)`/g, '<code>$1</code>');
     out = out.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
     out = out.replace(/\*([^*]+)\*/g, '<em>$1</em>');
-    out = out.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1 ↗</a>');
+    out = out.replace(
+      /\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,
+      '<a href="$2" target="_blank" rel="noopener noreferrer">$1 ↗</a>'
+    );
     return out;
   }
 
@@ -40,7 +46,6 @@
     while (i < lines.length) {
       const line = lines[i];
 
-      // Fenced code blocks
       if (line.trim().startsWith('```')) {
         const codeLines = [];
         i += 1;
@@ -53,7 +58,6 @@
         continue;
       }
 
-      // Skip top-level H1 (already shown in reader header)
       if (/^#\s+/.test(line)) {
         i += 1;
         continue;
@@ -71,7 +75,6 @@
         continue;
       }
 
-      // Blockquote
       if (/^>\s?/.test(line)) {
         const q = [];
         while (i < lines.length && /^>\s?/.test(lines[i])) {
@@ -82,9 +85,9 @@
         continue;
       }
 
-      // Markdown tables
       if (line.includes('|') && i + 1 < lines.length && /^\s*\|?[\s:-]+\|/.test(lines[i + 1])) {
-        const parseRow = (row) => row.trim().replace(/^\|/, '').replace(/\|$/, '').split('|').map((c) => c.trim());
+        const parseRow = (row) =>
+          row.trim().replace(/^\|/, '').replace(/\|$/, '').split('|').map((c) => c.trim());
         const headers = parseRow(line);
         i += 2;
         const rows = [];
@@ -93,12 +96,13 @@
           i += 1;
         }
         const thead = `<thead><tr>${headers.map((h) => `<th>${formatInline(h)}</th>`).join('')}</tr></thead>`;
-        const tbody = `<tbody>${rows.map((r) => `<tr>${r.map((c) => `<td>${formatInline(c)}</td>`).join('')}</tr>`).join('')}</tbody>`;
+        const tbody = `<tbody>${rows
+          .map((r) => `<tr>${r.map((c) => `<td>${formatInline(c)}</td>`).join('')}</tr>`)
+          .join('')}</tbody>`;
         html.push(`<table>${thead}${tbody}</table>`);
         continue;
       }
 
-      // Unordered list
       if (/^\s*[-*]\s+/.test(line)) {
         const items = [];
         while (i < lines.length && /^\s*[-*]\s+/.test(lines[i])) {
@@ -114,7 +118,6 @@
         continue;
       }
 
-      // Paragraph
       const para = [];
       while (
         i < lines.length &&
@@ -143,7 +146,6 @@
       notesIndex = await res.json();
       renderNotesList();
 
-      // Open note if URL hash specifies #note=<slug>
       const hashMatch = window.location.hash.match(/^#note=([a-z0-9-]+)$/i);
       if (hashMatch) {
         openNote(hashMatch[1], false);
@@ -161,23 +163,23 @@
 
     notesListEl.innerHTML = notesIndex
       .map((note) => {
-        const tags = (note.tags || []).map((t) => `<span class="badge badge-blue">${escapeHtml(t)}</span>`).join('');
+        const tags = (note.tags || []).map((t) => `<span class="pill">${escapeHtml(t)}</span>`).join('');
         const isActive = note.slug === activeSlug ? ' active' : '';
         return `
-          <article class="note-item${isActive}" data-slug="${escapeHtml(note.slug)}" tabindex="0" role="button">
-            <div class="note-item-top">
-              <span class="note-date">${escapeHtml(note.date)} · ${escapeHtml(note.readingTime || '3 min read')}</span>
-              <span class="accent-cyan">Read note →</span>
+          <article class="note-row${isActive}" data-slug="${escapeHtml(note.slug)}" tabindex="0" role="button">
+            <span class="note-date">${escapeHtml(note.date)} · ${escapeHtml(note.readingTime || '3 min read')}</span>
+            <div class="note-main">
+              <h3 class="note-title">${escapeHtml(note.title)}</h3>
+              <p class="note-summary">${escapeHtml(note.summary)}</p>
+              <div class="note-tags">${tags}</div>
             </div>
-            <h3 class="note-title">${escapeHtml(note.title)}</h3>
-            <p class="note-summary">${escapeHtml(note.summary)}</p>
-            <div class="note-tags">${tags}</div>
+            <span class="note-cta">Read →</span>
           </article>
         `;
       })
       .join('');
 
-    notesListEl.querySelectorAll('.note-item').forEach((el) => {
+    notesListEl.querySelectorAll('.note-row').forEach((el) => {
       const trigger = () => openNote(el.getAttribute('data-slug'), true);
       el.addEventListener('click', trigger);
       el.addEventListener('keydown', (e) => {
@@ -240,7 +242,57 @@
   loadNotesIndex();
 
   // -------------------------------------------------------------------------
-  // Interactive Terminal
+  // Interactive Command Shell Drawer
+  // -------------------------------------------------------------------------
+  function isShellOpen() {
+    return shellBackdrop && !shellBackdrop.hidden && shellBackdrop.classList.contains('is-open');
+  }
+
+  function openShell() {
+    if (!shellBackdrop) return;
+    lastFocusedEl = document.activeElement;
+    shellBackdrop.hidden = false;
+    window.requestAnimationFrame(() => {
+      shellBackdrop.classList.add('is-open');
+      termInput?.focus();
+    });
+  }
+
+  function closeShell() {
+    if (!shellBackdrop || shellBackdrop.hidden) return;
+    shellBackdrop.classList.remove('is-open');
+    window.setTimeout(() => {
+      if (!shellBackdrop.classList.contains('is-open')) {
+        shellBackdrop.hidden = true;
+      }
+    }, 220);
+    if (window.location.hash === '#terminal') {
+      history.replaceState(null, '', window.location.pathname);
+    }
+    if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
+      lastFocusedEl.focus();
+    }
+  }
+
+  document.querySelectorAll('[data-open-shell]').forEach((btn) => {
+    btn.addEventListener('click', openShell);
+  });
+
+  closeShellBtn?.addEventListener('click', closeShell);
+
+  shellBackdrop?.addEventListener('click', (e) => {
+    if (e.target === shellBackdrop) closeShell();
+  });
+
+  if (window.location.hash === '#terminal') {
+    openShell();
+  }
+  window.addEventListener('hashchange', () => {
+    if (window.location.hash === '#terminal') openShell();
+  });
+
+  // -------------------------------------------------------------------------
+  // Terminal Commands
   // -------------------------------------------------------------------------
   const COMMAND_NAMES = ['help', 'whoami', 'resume', 'notes', 'read', 'projects', 'oss', 'stack', 'print', 'links', 'theme', 'clear'];
   const cmdHistory = [];
@@ -263,7 +315,7 @@
       appendLine('  <span class="accent-cyan">read &lt;slug&gt;</span>  — open a markdown engineering note');
       appendLine('  <span class="accent-cyan">projects</span>     — featured engineering work');
       appendLine('  <span class="accent-cyan">oss</span>          — merged upstream open-source PRs');
-      appendLine('  <span class="accent-cyan">stack</span>        — languages, UI, CI/CD &amp; architecture stack');
+      appendLine('  <span class="accent-cyan">stack</span>        — platform, cloud, distributed systems &amp; languages');
       appendLine('  <span class="accent-cyan">links</span>        — GitHub &amp; repository links');
       appendLine('  <span class="accent-cyan">theme</span>        — toggle dark / light theme');
       appendLine('  <span class="accent-cyan">clear</span>        — clear terminal output');
@@ -271,10 +323,10 @@
     whoami() {
       appendLine('<span class="accent-blue">Prashanth Kalaga</span> — Senior Software Engineer @ Microsoft');
       appendLine('Location   : Hyderabad, India');
-      appendLine('Focus      : Platform engineering and applied AI');
+      appendLine('Focus      : Platform, cloud &amp; distributed systems engineering');
     },
     resume() {
-      appendLine('<a href="resume/">Open the interactive resume</a>');
+      appendLine('<a href="resume/">Open the interactive resume →</a>');
     },
     print() {
       appendLine('<a href="resume/platform-ai.pdf" download="Prashanth_Kalaga_Resume_V2.pdf">Download latest resume (PDF)</a>');
@@ -301,13 +353,16 @@
         return;
       }
       appendLine(`Opening <span class="accent-cyan">notes/posts/${escapeHtml(slug)}.md</span>…`);
+      closeShell();
       openNote(slug, true);
     },
     projects() {
-      appendLine('<span class="accent-amber">1. bitrise-azure-devops-status</span> <span class="dim">(Go · Entra ID OAuth · 24 tests)</span>');
-      appendLine('   → <a href="https://github.com/pKalaga/bitrise-azure-devops-status" target="_blank" rel="noopener noreferrer">github.com/pKalaga/bitrise-azure-devops-status ↗</a>');
-      appendLine('<span class="accent-amber">2. HTML-to-Formatter Generator</span> <span class="dim">(TypeScript · PnP PR #263)</span>');
-      appendLine('   → <a href="https://github.com/pnp/List-Formatting/pull/263" target="_blank" rel="noopener noreferrer">github.com/pnp/List-Formatting/pull/263 ↗</a>');
+      appendLine('<span class="accent-amber">1. tinkerbox</span> <span class="dim">(Go &amp; Python · Mini-Redis WAL, Resilience Kit, Token Bucket)</span>');
+      appendLine('   → <a href="https://github.com/pKalaga/tinkerbox" target="_blank" rel="noopener noreferrer">github.com/pKalaga/tinkerbox ↗</a>');
+      appendLine('<span class="accent-amber">2. EngineeringJudgement</span> <span class="dim">(Go &amp; Python · 9 deterministic engineering CLIs)</span>');
+      appendLine('   → <a href="https://github.com/pKalaga/EngineeringJudgement" target="_blank" rel="noopener noreferrer">github.com/pKalaga/EngineeringJudgement ↗</a>');
+      appendLine('<span class="accent-amber">3. Upstream OSS</span> <span class="dim">(microsoft/fluentui #28064, #10866 · pnp/List-Formatting #263)</span>');
+      appendLine('   → <a href="https://github.com/microsoft/fluentui/pull/28064" target="_blank" rel="noopener noreferrer">github.com/microsoft/fluentui/pull/28064 ↗</a>');
     },
     oss() {
       appendLine('<span class="accent-green">MERGED</span>  microsoft/fluentui       <a href="https://github.com/microsoft/fluentui/pull/28064" target="_blank" rel="noopener noreferrer">#28064 ↗</a>  SwatchColorPicker cell-content render prop');
@@ -317,10 +372,10 @@
       appendLine('<span class="accent-green">MERGED</span>  microsoft/fluentui       <a href="https://github.com/microsoft/fluentui/pull/10866" target="_blank" rel="noopener noreferrer">#10866 ↗</a>  Dropdown ARIA keyboard-nav fix');
     },
     stack() {
-      appendLine('<span class="accent-amber">APPLIED AI</span> : MCP, agent tool calling, hybrid retrieval, evaluation');
-      appendLine('<span class="accent-amber">WEB</span>        : TypeScript, React, C#, .NET, Node.js');
-      appendLine('<span class="accent-amber">SYSTEMS</span>    : REST APIs, Kafka, RabbitMQ, MongoDB, Redis');
-      appendLine('<span class="accent-amber">TOOLING</span>    : Python, Go, Azure DevOps, Bitrise');
+      appendLine('<span class="accent-amber">PLATFORM</span>   : Multi-tenant REST/event APIs, throttling, quotas, Kusto observability');
+      appendLine('<span class="accent-amber">SYSTEMS</span>    : Kafka, RabbitMQ, Redis, MongoDB, Google Cloud, BigQuery');
+      appendLine('<span class="accent-amber">LANGUAGES</span>  : Go, C#/.NET Core, TypeScript, Node.js, Python, Java, SQL');
+      appendLine('<span class="accent-amber">AI &amp; TOOLS</span> : Model Context Protocol (MCP), hybrid retrieval, LLM evals');
     },
     links() {
       appendLine('GitHub : <a href="https://github.com/pKalaga" target="_blank" rel="noopener noreferrer">https://github.com/pKalaga ↗</a>');
@@ -350,24 +405,24 @@
     const key = cmd.toLowerCase();
 
     if (key !== 'clear') {
-      appendLine(`<span class="p-dir">~</span> <span class="p-sym">❯</span> ${escapeHtml(trimmed)}`, 'term-cmd-echo');
+      appendLine(`<span class="accent-cyan">❯</span> ${escapeHtml(trimmed)}`, 'term-cmd-echo');
     }
 
     if (Object.prototype.hasOwnProperty.call(handlers, key)) {
       handlers[key](args[0]);
     } else {
-      appendLine(`<span class="accent-amber">zsh: command not found:</span> ${escapeHtml(cmd)}. Type <span class="accent-cyan">help</span>.`);
+      appendLine(`<span class="accent-amber">command not found:</span> ${escapeHtml(cmd)}. Type <span class="accent-cyan">help</span>.`);
     }
     termOutput.scrollTop = termOutput.scrollHeight;
   }
 
-  termForm.addEventListener('submit', (e) => {
+  termForm?.addEventListener('submit', (e) => {
     e.preventDefault();
     runCommand(termInput.value);
     termInput.value = '';
   });
 
-  termInput.addEventListener('keydown', (e) => {
+  termInput?.addEventListener('keydown', (e) => {
     if (e.key === 'ArrowUp' && cmdHistory.length > 0) {
       e.preventDefault();
       historyIdx = Math.min(historyIdx + 1, cmdHistory.length - 1);
@@ -395,24 +450,41 @@
   document.querySelectorAll('.chip[data-cmd]').forEach((btn) => {
     btn.addEventListener('click', () => {
       runCommand(btn.getAttribute('data-cmd'));
-      termInput.focus({ preventScroll: true });
+      termInput?.focus({ preventScroll: true });
     });
   });
 
-  function focusShell() {
-    document.getElementById('terminal').scrollIntoView({ behavior: 'smooth', block: 'center' });
-    setTimeout(() => termInput.focus(), 250);
-  }
   document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && isShellOpen()) {
+      e.preventDefault();
+      closeShell();
+      return;
+    }
+
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      if (isShellOpen()) closeShell();
+      else openShell();
+      return;
+    }
+
     const tag = document.activeElement?.tagName;
     if (tag === 'INPUT' || tag === 'TEXTAREA' || e.metaKey || e.ctrlKey || e.altKey) return;
-    if (e.key === '/') { e.preventDefault(); focusShell(); }
-    else if (e.key === 't') { window.setPortfolioTheme(); }
-    else if (e.key === 'p') { e.preventDefault(); window.location.assign('resume/platform-ai.pdf'); }
-    else if (e.key === '1') { document.getElementById('resume')?.scrollIntoView({ behavior: 'smooth' }); }
-    else if (e.key === '2') { document.getElementById('work')?.scrollIntoView({ behavior: 'smooth' }); }
-    else if (e.key === '3') { document.getElementById('notes')?.scrollIntoView({ behavior: 'smooth' }); }
-    else if (e.key === '4') { document.getElementById('oss')?.scrollIntoView({ behavior: 'smooth' }); }
-    else if (e.key === '5') { focusShell(); }
+
+    if (e.key === '/') {
+      e.preventDefault();
+      openShell();
+    } else if (e.key === 'p') {
+      e.preventDefault();
+      window.location.assign('resume/platform-ai.pdf');
+    } else if (e.key === '1') {
+      document.getElementById('work')?.scrollIntoView({ behavior: 'smooth' });
+    } else if (e.key === '2') {
+      document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' });
+    } else if (e.key === '3') {
+      document.getElementById('notes')?.scrollIntoView({ behavior: 'smooth' });
+    } else if (e.key === '4') {
+      document.getElementById('oss')?.scrollIntoView({ behavior: 'smooth' });
+    }
   });
 })();
