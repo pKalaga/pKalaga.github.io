@@ -6,7 +6,6 @@
   color-scheme: dark;
   --font-sans: 'IBM Plex Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  --font-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
 
   --bg: #070d1c;
   --bg-subtle: #0b1630;
@@ -285,7 +284,9 @@ kbd {
   inset: 0 0 auto 0;
   height: 3px;
   z-index: 200;
-  background: var(--aurora-gradient);
+  background: linear-gradient(90deg, #38bdf8, #2dd4bf, #a78bfa, #f472b6, #38bdf8);
+  background-size: 260% 100%;
+  animation: aurora-roll-x 6.5s linear infinite;
   box-shadow: 0 0 12px rgba(56, 189, 248, 0.55);
   transform: scaleX(0);
   transform-origin: left center;
@@ -1517,7 +1518,7 @@ kbd {
 
 .resume-subtitle {
   margin: 0;
-  max-width: 44ch;
+  max-width: 52ch;
   font-size: clamp(1.1rem, 2.2vw, 1.42rem);
   font-weight: 500;
   line-height: 1.4;
@@ -1686,7 +1687,9 @@ kbd {
   display: block;
   height: 100%;
   width: 100%;
-  background: var(--aurora-gradient);
+  background: linear-gradient(90deg, #38bdf8, #2dd4bf, #a78bfa, #f472b6, #38bdf8);
+  background-size: 260% 100%;
+  animation: aurora-roll-x 5.5s linear infinite;
   transform-origin: left center;
   transform: scaleX(0);
 }
@@ -1734,15 +1737,44 @@ kbd {
 .timeline::after {
   content: "";
   position: absolute;
-  left: 5px;
+  left: 4.5px;
   top: 0.5rem;
   bottom: 0.5rem;
-  width: 2px;
-  background: linear-gradient(180deg, var(--accent), var(--accent-2), var(--accent-3));
-  box-shadow: 0 0 10px rgba(56, 189, 248, 0.35);
+  width: 2.5px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #38bdf8 0%, #2dd4bf 25%, #a78bfa 50%, #f472b6 75%, #38bdf8 100%);
+  background-size: 100% 240%;
+  animation: aurora-roll-y 4.5s linear infinite;
+  box-shadow: 0 0 14px rgba(56, 189, 248, 0.5), 0 0 28px rgba(167, 139, 250, 0.24);
   transform-origin: top center;
   transform: scaleY(var(--timeline-progress));
   will-change: transform;
+}
+
+.timeline-comet-rail {
+  position: absolute;
+  left: 5.75px;
+  top: 0.5rem;
+  bottom: 0.5rem;
+  width: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.timeline-comet {
+  position: absolute;
+  left: 0;
+  top: calc(var(--timeline-progress) * 100%);
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, #ffffff 0%, #38bdf8 55%, rgba(45, 212, 191, 0) 100%);
+  box-shadow:
+    0 0 12px 3px rgba(56, 189, 248, 0.72),
+    0 0 26px 8px rgba(167, 139, 250, 0.34);
+  opacity: clamp(0, calc(var(--timeline-progress) * 12), 1);
+  will-change: top;
 }
 
 .timeline-item {
@@ -1763,7 +1795,7 @@ kbd {
   background: var(--bg);
   border: 2px solid var(--border-strong);
   z-index: 1;
-  transition: border-color 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+  transition: border-color 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s var(--ease-out);
 }
 
 .timeline-item.is-passed::before {
@@ -1773,7 +1805,8 @@ kbd {
 .timeline-item.is-active::before {
   border-color: var(--accent-2);
   background: var(--accent);
-  box-shadow: 0 0 0 5px var(--accent-soft), 0 0 16px rgba(56, 189, 248, 0.5);
+  transform: scale(1.18);
+  animation: timeline-node-pulse 2.6s ease-in-out infinite;
 }
 
 .job-head {
@@ -1984,82 +2017,301 @@ kbd {
   color: var(--text-muted);
 }
 
-/* Resume editorial serif typography (Source Serif 4 + IBM Plex Mono) ----- */
+/* Resume Bokeh Focus & Rolling Aurora Animations ------------------------- */
 
-.page-resume .hero-name,
-.page-resume .resume-subtitle,
-.page-resume .resume-note,
-.page-resume .impact-value,
-.page-resume .resume-section-title,
-.page-resume .job-company,
-.page-resume .job-role,
-.page-resume .initiative-title,
-.page-resume .achievements,
-.page-resume .skill-group dt,
-.page-resume .edu-school,
-.page-resume .edu-card p {
-  font-family: var(--font-serif);
-  font-optical-sizing: auto;
+@keyframes aurora-roll-x {
+  0%   { background-position: 0% 50%; }
+  100% { background-position: 260% 50%; }
 }
 
-.page-resume .hero-name {
-  font-weight: 650;
-  letter-spacing: -0.028em;
+@keyframes aurora-roll-y {
+  0%   { background-position: 50% 0%; }
+  100% { background-position: 50% 240%; }
 }
 
-.page-resume .resume-subtitle {
-  max-width: 58ch;
-  font-size: clamp(1.16rem, 2.2vw, 1.48rem);
-  font-weight: 450;
-  letter-spacing: -0.01em;
+@keyframes aurora-border-roll {
+  0%   { background-position: 0% 0%, 0% 50%; }
+  50%  { background-position: 0% 0%, 100% 50%; }
+  100% { background-position: 0% 0%, 0% 50%; }
 }
 
-.page-resume .impact-value {
-  font-size: clamp(1.08rem, 1.8vw, 1.28rem);
-  font-weight: 640;
-  letter-spacing: -0.018em;
+@keyframes focus-wash-roll {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
 }
 
-.page-resume .resume-section-title {
-  font-size: clamp(1.48rem, 2.5vw, 1.84rem);
-  font-weight: 640;
-  letter-spacing: -0.02em;
+@keyframes timeline-node-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 4px var(--accent-soft), 0 0 14px rgba(56, 189, 248, 0.55);
+  }
+  50% {
+    box-shadow: 0 0 0 9px rgba(45, 212, 191, 0.14), 0 0 24px rgba(167, 139, 250, 0.65);
+  }
 }
 
-.page-resume .job-company {
-  font-size: clamp(1.32rem, 2.2vw, 1.58rem);
-  font-weight: 640;
-  letter-spacing: -0.018em;
+@keyframes bokeh-breathe {
+  0%, 100% { opacity: var(--orb-alpha, 0.34); }
+  50%      { opacity: calc(var(--orb-alpha, 0.34) * 1.38); }
 }
 
-.page-resume .job-role {
-  font-style: italic;
-  font-size: 1.04rem;
+.resume-bokeh {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  overflow: hidden;
 }
 
-.page-resume .initiative-title {
-  font-size: 1.12rem;
-  font-weight: 620;
-  letter-spacing: -0.01em;
+.bokeh-orb {
+  position: absolute;
+  border-radius: 50%;
+  will-change: transform, opacity;
+  animation: bokeh-breathe 8s ease-in-out infinite;
 }
 
-.page-resume .achievements {
-  font-size: 1.03rem;
-  line-height: 1.66;
+.bokeh-orb-1 {
+  top: 12%;
+  right: 7%;
+  width: clamp(190px, 24vw, 320px);
+  height: clamp(190px, 24vw, 320px);
+  --orb-alpha: 0.36;
+  background: radial-gradient(
+    circle at 38% 36%,
+    rgba(56, 189, 248, 0.28) 0%,
+    rgba(56, 189, 248, 0.16) 44%,
+    rgba(125, 211, 252, 0.34) 63%,
+    transparent 72%
+  );
+  filter: blur(18px);
 }
 
-.page-resume .skill-group dt {
-  font-size: 0.98rem;
-  font-weight: 620;
+.bokeh-orb-2 {
+  top: 46%;
+  left: -4%;
+  width: clamp(220px, 28vw, 360px);
+  height: clamp(220px, 28vw, 360px);
+  --orb-alpha: 0.3;
+  animation-delay: -2.4s;
+  background: radial-gradient(
+    circle at 42% 40%,
+    rgba(45, 212, 191, 0.26) 0%,
+    rgba(45, 212, 191, 0.12) 48%,
+    rgba(94, 234, 212, 0.3) 64%,
+    transparent 73%
+  );
+  filter: blur(22px);
 }
 
-.page-resume .edu-school {
-  font-size: 1.16rem;
-  font-weight: 640;
+.bokeh-orb-3 {
+  top: 72%;
+  right: 12%;
+  width: clamp(160px, 20vw, 270px);
+  height: clamp(160px, 20vw, 270px);
+  --orb-alpha: 0.34;
+  animation-delay: -4.8s;
+  background: radial-gradient(
+    circle at 36% 36%,
+    rgba(167, 139, 250, 0.3) 0%,
+    rgba(167, 139, 250, 0.14) 46%,
+    rgba(196, 181, 253, 0.32) 63%,
+    transparent 72%
+  );
+  filter: blur(16px);
 }
 
-.page-resume .edu-card p {
-  font-size: 1.01rem;
+.bokeh-orb-4 {
+  top: 28%;
+  left: 62%;
+  width: clamp(110px, 13vw, 180px);
+  height: clamp(110px, 13vw, 180px);
+  --orb-alpha: 0.28;
+  animation-delay: -1.6s;
+  background: radial-gradient(
+    circle at 40% 38%,
+    rgba(244, 114, 182, 0.26) 0%,
+    rgba(244, 114, 182, 0.1) 46%,
+    rgba(249, 168, 212, 0.3) 63%,
+    transparent 72%
+  );
+  filter: blur(14px);
+}
+
+.bokeh-orb-5 {
+  top: 86%;
+  left: 24%;
+  width: clamp(140px, 16vw, 220px);
+  height: clamp(140px, 16vw, 220px);
+  --orb-alpha: 0.26;
+  animation-delay: -6.1s;
+  background: radial-gradient(
+    circle at 40% 40%,
+    rgba(96, 165, 250, 0.26) 0%,
+    rgba(45, 212, 191, 0.12) 48%,
+    rgba(125, 211, 252, 0.28) 64%,
+    transparent 72%
+  );
+  filter: blur(19px);
+}
+
+[data-theme="light"] .bokeh-orb-1 { --orb-alpha: 0.24; }
+[data-theme="light"] .bokeh-orb-2 { --orb-alpha: 0.22; }
+[data-theme="light"] .bokeh-orb-3 { --orb-alpha: 0.22; }
+[data-theme="light"] .bokeh-orb-4 { --orb-alpha: 0.18; }
+[data-theme="light"] .bokeh-orb-5 { --orb-alpha: 0.2; }
+
+/* Continuous scroll-driven bokeh depth-of-field focus */
+.js-motion [data-bokeh] {
+  --bokeh-focus: 1;
+  --bokeh-shift: 0;
+  opacity: calc(0.32 + var(--bokeh-focus) * 0.68);
+  filter: blur(calc((1 - var(--bokeh-focus)) * 5.2px));
+  transform:
+    translate3d(0, calc(var(--bokeh-shift) * 14px), 0)
+    scale(calc(0.964 + var(--bokeh-focus) * 0.036));
+  transform-origin: left center;
+  will-change: opacity, filter, transform;
+  transition:
+    opacity 0.14s linear,
+    filter 0.14s linear,
+    transform 0.14s linear;
+}
+
+.js-motion [data-bokeh]:hover,
+.js-motion [data-bokeh]:focus-within,
+.js-motion [data-bokeh]:target,
+.js-motion :target > [data-bokeh] {
+  opacity: 1;
+  filter: blur(0px);
+  transform: none;
+}
+
+/* Rolling aurora highlights on active resume initiatives & cards */
+.page-resume .impact-strip,
+.page-resume .edu-card {
+  background:
+    var(--surface-card-grad) padding-box,
+    linear-gradient(125deg, #38bdf8, #2dd4bf, #a78bfa, #f472b6, #38bdf8) border-box;
+  background-size: 100% 100%, 260% 260%;
+  animation: aurora-border-roll 7.5s ease-in-out infinite;
+}
+
+.js-motion .page-resume .impact-strip.hero-enter {
+  animation:
+    hero-rise 0.72s var(--ease-out) var(--enter-delay, 0ms) forwards,
+    aurora-border-roll 7.5s ease-in-out infinite;
+}
+
+[data-theme="light"] .page-resume .impact-strip,
+[data-theme="light"] .page-resume .edu-card {
+  background:
+    var(--surface-card-grad) padding-box,
+    linear-gradient(125deg, #0284c7, #0d9488, #7c3aed, #db2777, #0284c7) border-box;
+  background-size: 100% 100%, 260% 260%;
+}
+
+.page-resume .initiative {
+  position: relative;
+  border-left: 0;
+  padding: 0.7rem 0.95rem 1.25rem 1.15rem;
+  margin-left: -1.15rem;
+  border-radius: var(--radius-sm);
+  transition:
+    opacity 0.14s linear,
+    filter 0.14s linear,
+    transform 0.14s linear,
+    background-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.page-resume .initiative:last-child {
+  padding-bottom: 0.85rem;
+}
+
+.page-resume .initiative::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.45rem;
+  bottom: 0.75rem;
+  width: 3px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #38bdf8, #2dd4bf, #a78bfa, #f472b6, #38bdf8);
+  background-size: 100% 260%;
+  opacity: 0;
+  transform: scaleY(0.25);
+  transform-origin: top center;
+  transition: opacity 0.28s ease, transform 0.36s var(--ease-out);
+}
+
+.page-resume .initiative:last-child::before {
+  bottom: 0.45rem;
+}
+
+.page-resume .initiative.is-focus {
+  background: linear-gradient(
+    105deg,
+    rgba(56, 189, 248, 0.12) 0%,
+    rgba(45, 212, 191, 0.08) 36%,
+    rgba(167, 139, 250, 0.09) 68%,
+    transparent 100%
+  );
+  background-size: 220% 100%;
+  animation: focus-wash-roll 6s ease-in-out infinite;
+  box-shadow: inset 0 1px 0 rgba(125, 211, 252, 0.14);
+}
+
+[data-theme="light"] .page-resume .initiative.is-focus {
+  background: linear-gradient(
+    105deg,
+    rgba(2, 132, 199, 0.09) 0%,
+    rgba(13, 148, 136, 0.06) 36%,
+    rgba(124, 58, 237, 0.07) 68%,
+    transparent 100%
+  );
+  background-size: 220% 100%;
+  animation: focus-wash-roll 6s ease-in-out infinite;
+  box-shadow: inset 0 1px 0 rgba(2, 132, 199, 0.12);
+}
+
+.page-resume .initiative.is-focus::before {
+  opacity: 1;
+  transform: scaleY(1);
+  animation: aurora-roll-y 3.6s linear infinite;
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.48);
+}
+
+.page-resume .initiative.is-focus > .initiative-head .initiative-title {
+  background: linear-gradient(100deg, #7dd3fc 0%, #2dd4bf 32%, #c4b5fd 65%, #f472b6 88%, #7dd3fc 100%);
+  background-size: 240% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: aurora-roll-x 4.6s linear infinite;
+}
+
+[data-theme="light"] .page-resume .initiative.is-focus > .initiative-head .initiative-title {
+  background: linear-gradient(100deg, #0369a1 0%, #0f766e 34%, #6d28d9 68%, #be185d 90%, #0369a1 100%);
+  background-size: 240% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: aurora-roll-x 4.6s linear infinite;
+}
+
+.page-resume .skill-chip {
+  transition: transform 0.2s var(--ease-out), border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.page-resume .skill-chip:hover {
+  transform: translateY(-2px) scale(1.04);
+  border-color: transparent;
+  background:
+    linear-gradient(var(--surface-pill-solid), var(--surface-pill-solid)) padding-box,
+    linear-gradient(120deg, #38bdf8, #2dd4bf, #a78bfa, #f472b6, #38bdf8) border-box;
+  background-size: 100% 100%, 240% 240%;
+  animation: aurora-border-roll 3.2s linear infinite;
+  box-shadow: 0 6px 16px rgba(56, 189, 248, 0.2);
 }
 
 /* Interactive Command Shell Drawer (on-demand, zero page clutter) -------- */
@@ -2404,9 +2656,20 @@ kbd {
     transition: none !important;
   }
   .js-motion [data-reveal],
+  .js-motion [data-bokeh],
   .js-motion .hero-enter {
     opacity: 1 !important;
+    filter: none !important;
     transform: none !important;
+  }
+  .resume-bokeh,
+  .timeline-comet-rail {
+    display: none !important;
+  }
+  .page-resume .initiative.is-focus > .initiative-head .initiative-title {
+    background: none !important;
+    -webkit-text-fill-color: var(--accent) !important;
+    color: var(--accent) !important;
   }
   .scroll-progress { display: none; }
   .marquee-viewport {
@@ -2453,6 +2716,8 @@ kbd {
 
   .no-print,
   .ambient,
+  .resume-bokeh,
+  .timeline-comet-rail,
   .scroll-progress,
   .scroll-cue,
   .scroll-top-btn,
@@ -2467,9 +2732,17 @@ kbd {
   }
 
   [data-reveal],
+  [data-bokeh],
   .hero-enter {
     opacity: 1 !important;
+    filter: none !important;
     transform: none !important;
+  }
+
+  .page-resume .initiative.is-focus > .initiative-head .initiative-title {
+    background: none !important;
+    -webkit-text-fill-color: #000000 !important;
+    color: #000000 !important;
   }
 
   .stack-item {

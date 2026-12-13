@@ -11,7 +11,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
   <link rel="stylesheet" href="../styles.css" />
@@ -20,6 +20,13 @@
 <body id="top" class="page-resume">
   <a class="skip-link" href="#content">Skip to resume</a>
   <div class="ambient" aria-hidden="true"></div>
+  <div class="resume-bokeh no-print" aria-hidden="true">
+    <span class="bokeh-orb bokeh-orb-1"></span>
+    <span class="bokeh-orb bokeh-orb-2"></span>
+    <span class="bokeh-orb bokeh-orb-3"></span>
+    <span class="bokeh-orb bokeh-orb-4"></span>
+    <span class="bokeh-orb bokeh-orb-5"></span>
+  </div>
   <div class="scroll-progress" aria-hidden="true"></div>
 
   <header class="topbar no-print" role="banner">
@@ -90,7 +97,7 @@
         </a>
         <a class="impact-item" href="#list-item-attachments">
           <span class="impact-value">Shared services</span>
-          <span class="impact-label">Batched storage reads &amp; least-privilege Forms</span>
+          <span class="impact-label">Batched attachment APIs &amp; least-privilege Forms</span>
         </a>
         <a class="impact-item" href="#ai-product-engineering">
           <span class="impact-value">Enterprise MCP</span>
@@ -105,7 +112,6 @@
         <p class="rail-heading">On this page</p>
         <a href="#experience" class="is-current">Experience</a>
         <a href="#microsoft-india" class="rail-sub">Microsoft India</a>
-        <a href="#blue-yonder-formerly-jda-software" class="rail-sub">Blue Yonder</a>
         <a href="#celigo" class="rail-sub">Celigo</a>
         <a href="#oracle-india" class="rail-sub">Oracle India</a>
         <span class="rail-divider" aria-hidden="true"></span>
@@ -127,16 +133,19 @@
           <h2 id="experience" class="resume-section-title" data-reveal>Experience</h2>
 
           <div class="timeline">
+            <div class="timeline-comet-rail no-print" aria-hidden="true">
+              <span class="timeline-comet"></span>
+            </div>
             <!-- Microsoft India -->
             <article class="timeline-item" id="microsoft-india" aria-labelledby="microsoft-india-title">
-              <header class="job-head" data-reveal>
+              <header class="job-head" data-bokeh>
                 <h3 id="microsoft-india-title" class="job-company">Microsoft India</h3>
                 <span class="job-dates">Feb 2018 – Present · Hyderabad, India</span>
                 <p class="job-role">Senior Software Engineer — SharePoint &amp; Microsoft Lists</p>
               </header>
 
               <div class="initiative-stack">
-                <section class="initiative" id="engineering-practices" aria-labelledby="engineering-practices-title" data-reveal>
+                <section class="initiative" id="engineering-practices" aria-labelledby="engineering-practices-title" data-bokeh>
                   <header class="initiative-head">
                     <h4 id="engineering-practices-title" class="initiative-title">Platform APIs, Quotas &amp; Observability</h4>
                   </header>
@@ -147,17 +156,17 @@
                   </ul>
                 </section>
 
-                <section class="initiative" id="list-item-attachments" aria-labelledby="list-item-attachments-title" data-reveal>
+                <section class="initiative" id="list-item-attachments" aria-labelledby="list-item-attachments-title" data-bokeh>
                   <header class="initiative-head">
-                    <h4 id="list-item-attachments-title" class="initiative-title">Shared Storage Services</h4>
+                    <h4 id="list-item-attachments-title" class="initiative-title">List Attachments Service</h4>
                   </header>
-                  <p class="tool-line">Batched REST reads · Shared data services</p>
+                  <p class="tool-line">Shared data service · Batched REST API</p>
                   <ul class="achievements">
-                    <li>Built a shared batched attachment service serving existing upload workflows, multi-item reads, and agent file Q&amp;A with user-approved writes.</li>
+                    <li>Built a shared attachment service with batched REST reads for multi-item fetches—reused by existing upload flows, new Lists features, and agent file Q&amp;A with user-approved writes.</li>
                   </ul>
                 </section>
 
-                <section class="initiative" id="forms-for-lists" aria-labelledby="forms-for-lists-title" data-reveal>
+                <section class="initiative" id="forms-for-lists" aria-labelledby="forms-for-lists-title" data-bokeh>
                   <header class="initiative-head">
                     <h4 id="forms-for-lists-title" class="initiative-title">Forms for Lists</h4>
                     <span class="initiative-period">2023 – 2024</span>
@@ -168,7 +177,7 @@
                   </ul>
                 </section>
 
-                <section class="initiative" id="ai-product-engineering" aria-labelledby="ai-product-engineering-title" data-reveal>
+                <section class="initiative" id="ai-product-engineering" aria-labelledby="ai-product-engineering-title" data-bokeh>
                   <header class="initiative-head">
                     <h4 id="ai-product-engineering-title" class="initiative-title">SharePoint MCP &amp; Enterprise AI</h4>
                   </header>
@@ -178,7 +187,7 @@
                   </ul>
                 </section>
 
-                <section class="initiative" id="ai-developer-productivity" aria-labelledby="ai-developer-productivity-title" data-reveal>
+                <section class="initiative" id="ai-developer-productivity" aria-labelledby="ai-developer-productivity-title" data-bokeh>
                   <header class="initiative-head">
                     <h4 id="ai-developer-productivity-title" class="initiative-title">Agent Guardrails &amp; Parity</h4>
                   </header>
@@ -188,7 +197,7 @@
                   </ul>
                 </section>
 
-                <section class="initiative" id="mentoring" aria-labelledby="mentoring-title" data-reveal>
+                <section class="initiative" id="mentoring" aria-labelledby="mentoring-title" data-bokeh>
                   <header class="initiative-head">
                     <h4 id="mentoring-title" class="initiative-title">Mentoring</h4>
                   </header>
@@ -199,47 +208,38 @@
               </div>
             </article>
 
-            <!-- Blue Yonder -->
-            <article class="timeline-item" id="blue-yonder-formerly-jda-software" aria-labelledby="blue-yonder-formerly-jda-software-title" data-reveal>
-              <header class="job-head">
-                <h3 id="blue-yonder-formerly-jda-software-title" class="job-company">Blue Yonder (formerly JDA Software)</h3>
-                <span class="job-dates">Nov 2017 – Feb 2018 · Hyderabad, India</span>
-                <p class="job-role">Software Engineer — Retail.me</p>
-              </header>
-              <p class="tool-line job-tools-top">Google Cloud · BigQuery · Python · SQL</p>
-              <ul class="achievements">
-                <li>Profiled BigQuery queries and added service alerts for retail inventory planning workloads.</li>
-              </ul>
-            </article>
-
             <!-- Celigo -->
-            <article class="timeline-item" id="celigo" aria-labelledby="celigo-title" data-reveal>
-              <header class="job-head">
-                <h3 id="celigo-title" class="job-company">Celigo</h3>
-                <span class="job-dates">Jan 2015 – Oct 2017 · Hyderabad, India</span>
-                <p class="job-role">Software Development Engineer — Integrator.io</p>
-              </header>
-              <p class="tool-line job-tools-top">Node.js · Kafka · RabbitMQ · Redis · MongoDB</p>
-              <ul class="achievements">
-                <li>Designed a decoupled sync engine processing <strong>millions of records daily</strong> across independent ingestion, transform, and delivery workers.</li>
-                <li>Built idempotency, ordering, backpressure, circuit breakers, and dead-letter queues for Salesforce, NetSuite, and Zendesk connectors.</li>
-              </ul>
+            <article class="timeline-item" id="celigo" aria-labelledby="celigo-title">
+              <div class="job-focus-block" data-bokeh>
+                <header class="job-head">
+                  <h3 id="celigo-title" class="job-company">Celigo</h3>
+                  <span class="job-dates">Jan 2015 – Oct 2017 · Hyderabad, India</span>
+                  <p class="job-role">Software Development Engineer — Integrator.io</p>
+                </header>
+                <p class="tool-line job-tools-top">Node.js · Kafka · RabbitMQ · Redis · MongoDB</p>
+                <ul class="achievements">
+                  <li>Designed a decoupled sync engine processing <strong>millions of records daily</strong> across independent ingestion, transform, and delivery workers.</li>
+                  <li>Built idempotency, ordering, backpressure, circuit breakers, and dead-letter queues for Salesforce, NetSuite, and Zendesk connectors.</li>
+                </ul>
+              </div>
             </article>
 
             <!-- Oracle India -->
-            <article class="timeline-item" id="oracle-india" aria-labelledby="oracle-india-title" data-reveal>
-              <header class="job-head">
-                <h3 id="oracle-india-title" class="job-company">Oracle India</h3>
-                <span class="job-dates">Jun 2012 – Dec 2014 · Hyderabad, India</span>
-                <p class="job-role">Member of Technical Staff — Unified Inventory Management</p>
-              </header>
-              <p class="tool-line job-tools-top">Java · Oracle WebLogic · SQL</p>
-              <ul class="achievements">
-                <li>Built transactional relational inventory services, versioned APIs, and third-party network-equipment plugins.</li>
-              </ul>
+            <article class="timeline-item" id="oracle-india" aria-labelledby="oracle-india-title">
+              <div class="job-focus-block" data-bokeh>
+                <header class="job-head">
+                  <h3 id="oracle-india-title" class="job-company">Oracle India</h3>
+                  <span class="job-dates">Jun 2012 – Dec 2014 · Hyderabad, India</span>
+                  <p class="job-role">Member of Technical Staff — Unified Inventory Management</p>
+                </header>
+                <p class="tool-line job-tools-top">Java · Oracle WebLogic · SQL</p>
+                <ul class="achievements">
+                  <li>Built transactional relational inventory services, versioned APIs, and third-party network-equipment plugins.</li>
+                </ul>
+              </div>
 
               <div class="initiative-stack">
-                <section class="initiative" id="software-engineering-internship" aria-labelledby="software-engineering-internship-title">
+                <section class="initiative" id="software-engineering-internship" aria-labelledby="software-engineering-internship-title" data-bokeh>
                   <header class="initiative-head">
                     <h4 id="software-engineering-internship-title" class="initiative-title">Software Engineering Internship</h4>
                     <span class="initiative-period">Jul – Dec 2011</span>
@@ -258,7 +258,7 @@
         <section class="resume-section" aria-labelledby="skills">
           <h2 id="skills" class="resume-section-title" data-reveal>Technical Skills</h2>
           <dl class="skills-matrix">
-            <div class="skill-group" data-reveal>
+            <div class="skill-group" data-bokeh>
               <dt>Platform and cloud</dt>
               <dd>
                 <span class="skill-chip">Distributed systems</span>
@@ -274,7 +274,7 @@
                 <span class="skill-chip">Redis</span>
               </dd>
             </div>
-            <div class="skill-group" data-reveal>
+            <div class="skill-group" data-bokeh>
               <dt>Languages and frameworks</dt>
               <dd>
                 <span class="skill-chip">Go</span>
@@ -289,7 +289,7 @@
                 <span class="skill-chip">React</span>
               </dd>
             </div>
-            <div class="skill-group" data-reveal>
+            <div class="skill-group" data-bokeh>
               <dt>Applied AI and developer tooling</dt>
               <dd>
                 <span class="skill-chip">MCP</span>
@@ -307,7 +307,7 @@
         <!-- Education -->
         <section class="resume-section" aria-labelledby="education">
           <h2 id="education" class="resume-section-title" data-reveal>Education</h2>
-          <div class="edu-card" data-reveal="scale">
+          <div class="edu-card" data-bokeh>
             <div class="edu-head">
               <h3 class="edu-school">Birla Institute of Technology and Science, Pilani</h3>
               <span class="job-dates">2008 – 2012 · Goa, India</span>

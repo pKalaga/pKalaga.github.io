@@ -13,6 +13,8 @@
   const timeline = document.querySelector('.timeline');
   const timelineItems = Array.from(document.querySelectorAll('.timeline-item'));
   const initiatives = Array.from(document.querySelectorAll('.initiative'));
+  const bokehNodes = Array.from(document.querySelectorAll('[data-bokeh]'));
+  const bokehOrbs = Array.from(document.querySelectorAll('.bokeh-orb'));
   const railProgressFill = document.querySelector('.rail-progress-fill');
   const railPercentEl = document.querySelector('[data-rail-percent]');
   const scrollTopBtn = document.querySelector('.scroll-top-btn');
@@ -149,18 +151,92 @@
       });
 
       if (initiatives.length) {
-        const initFocusLine = window.innerHeight * 0.38;
+        const initFocusLine = window.innerHeight * 0.44;
         let activeInit = null;
+        let closestDist = Infinity;
         for (const el of initiatives) {
           const r = el.getBoundingClientRect();
-          if (r.top <= initFocusLine && r.bottom >= 104) {
-            activeInit = el;
+          if (r.top <= window.innerHeight * 0.68 && r.bottom >= 96) {
+            const center = (r.top + r.bottom) * 0.5;
+            const dist = Math.abs(center - initFocusLine);
+            if (dist < closestDist) {
+              closestDist = dist;
+              activeInit = el;
+            }
           }
         }
         initiatives.forEach((el) => {
           el.classList.toggle('is-focus', el === activeInit);
         });
       }
+    }
+
+    // Continuous bokeh depth-of-field focus & rolling parallax orbs (/resume/)
+    if (bokehNodes.length) {
+      if (reducedMotion) {
+        bokehNodes.forEach((el) => {
+          el.style.setProperty('--bokeh-focus', '1');
+          el.style.setProperty('--bokeh-shift', '0');
+          el.classList.add('is-sharp');
+        });
+      } else {
+        const vh = window.innerHeight || 800;
+        const bandTop = vh * 0.16;
+        const bandBottom = vh * 0.74;
+        const falloff = Math.max(170, vh * 0.34);
+        const docBottomDist = Math.max(0, document.documentElement.scrollHeight - (scrollY + vh));
+        const topBoost = Math.max(0, Math.min(1, 1 - scrollY / 160));
+        const bottomBoost = Math.max(0, Math.min(1, 1 - docBottomDist / 240));
+
+        bokehNodes.forEach((el) => {
+          const r = el.getBoundingClientRect();
+          const center = r.top + Math.min(r.height * 0.5, vh * 0.28);
+          let focus = 1;
+          let shift = 0;
+
+          if (center < bandTop) {
+            const dist = (bandTop - center) / falloff;
+            focus = Math.max(0, 1 - dist);
+            shift = -Math.min(1, dist);
+          } else if (center > bandBottom) {
+            const dist = (center - bandBottom) / falloff;
+            focus = Math.max(0, 1 - dist);
+            shift = Math.min(1, dist);
+          }
+
+          // Smooth continuous edge ramps so first/last sections glide sharp effortlessly
+          if (topBoost > 0 && r.top >= -20 && r.top < vh * 0.86) {
+            focus = Math.max(focus, topBoost);
+            shift *= 1 - topBoost;
+          }
+          if (bottomBoost > 0 && r.bottom <= vh + 40 && r.top > vh * 0.1) {
+            focus = Math.max(focus, bottomBoost);
+            shift *= 1 - bottomBoost;
+          }
+
+          // Smoothstep easing for photographic rack-focus snap
+          const eased = focus * focus * (3 - 2 * focus);
+          el.style.setProperty('--bokeh-focus', eased.toFixed(4));
+          el.style.setProperty('--bokeh-shift', shift.toFixed(4));
+          el.classList.toggle('is-sharp', eased >= 0.82);
+        });
+      }
+    }
+
+    if (bokehOrbs.length && !reducedMotion) {
+      const speeds = [0.22, -0.16, 0.3, -0.24, 0.18];
+      const sways = [42, -56, 36, -48, 52];
+      const angle = ratio * Math.PI * 2.4;
+      bokehOrbs.forEach((orb, idx) => {
+        const y = -scrollY * speeds[idx % speeds.length] * 0.55;
+        const x = Math.sin(angle + idx * 1.35) * sways[idx % sways.length];
+        const s = 0.94 + Math.cos(angle * 0.8 + idx) * 0.1;
+        orb.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) scale(${s.toFixed(3)})`;
+      });
+    }
+
+    if (timeline && !reducedMotion) {
+      timeline.style.setProperty('--aurora-scroll', `${(ratio * 180).toFixed(1)}%`);
     }
 
     if (railProgressFill) {
