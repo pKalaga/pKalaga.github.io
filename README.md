@@ -4,10 +4,10 @@ Personal engineering resume, portfolio, and learnings notebook for **Prashanth K
 
 ## Features
 
-- **Living Printable Resume** (`#resume`) with a dedicated `@media print` stylesheet (`Print / Save PDF` button or press `p`)
+- **Interactive resume** (`/resume/`) with section links, a print layout, and PDFs for the Platform & AI and AI Agents editions.
 - **Zero-Build Markdown Notes** (`notes/posts/*.md` + `notes/index.json`) rendered directly in the browser
 - **Interactive Terminal** (`#terminal`) with Tab autocomplete, history, and quick-command chips (`whoami`, `resume`, `notes`, `read <slug>`, `projects`, `oss`, `stack`, `print`, `theme`)
-- **Tokyo Night Dark & Light Modes** (press `t` to toggle)
+- **Shared dark and light themes** across the portfolio and resume (press `t` on the homepage or use the theme button).
 
 ## Publishing a New Learning Note
 
@@ -17,8 +17,8 @@ Personal engineering resume, portfolio, and learnings notebook for **Prashanth K
 git add . && git commit -m "note: My Engineering Topic" && git push
 ```
 
-GitHub Pages deploys automatically within ~30 seconds.
+GitHub Pages deploys from `main`.
 
 ## Updating Resume Experience
 
-Edit the `<div class="timeline">` section inside `index.html` to add prior roles, dates, or highlights, then push to `main`.
+Update `resume/index.html` and the two public PDFs in `resume/` from the [profile resume files](https://github.com/pKalaga/pKalaga/tree/main/resume). Keep the site header and theme links in the HTML. Change the selected work cards in `index.html` only when a highlight changes.

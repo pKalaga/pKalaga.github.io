@@ -1,15 +1,4 @@
 (() => {
-  const root = document.documentElement;
-  const themeToggle = document.getElementById('theme-toggle');
-  const themeIcon = document.getElementById('theme-icon');
-  const themeLabel = document.getElementById('theme-label');
-  const focusShellBtn = document.getElementById('focus-shell-btn');
-  const printButtons = [
-    document.getElementById('print-btn'),
-    document.getElementById('hero-print-btn'),
-    document.getElementById('section-print-btn'),
-  ].filter(Boolean);
-
   const termForm = document.getElementById('term-form');
   const termInput = document.getElementById('term-input');
   const termOutput = document.getElementById('term-output');
@@ -22,29 +11,6 @@
   const closeNoteBtn = document.getElementById('close-note-btn');
 
   let notesIndex = [];
-
-  // -------------------------------------------------------------------------
-  // Theme Management
-  // -------------------------------------------------------------------------
-  function applyTheme(theme) {
-    root.setAttribute('data-theme', theme);
-    localStorage.setItem('pkalaga-theme', theme);
-    const isDark = theme === 'dark';
-    themeIcon.textContent = isDark ? '☀' : '☾';
-    themeLabel.textContent = isDark ? 'light' : 'dark';
-    const metaTheme = document.querySelector('meta[name="theme-color"]');
-    if (metaTheme) metaTheme.setAttribute('content', isDark ? '#1a1b26' : '#f4f6fb');
-  }
-
-  function toggleTheme() {
-    const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-    applyTheme(next);
-    return next;
-  }
-
-  applyTheme(localStorage.getItem('pkalaga-theme') || 'dark');
-  themeToggle.addEventListener('click', toggleTheme);
-  printButtons.forEach((btn) => btn.addEventListener('click', () => window.print()));
 
   // -------------------------------------------------------------------------
   // Lightweight Safe Markdown Renderer (zero dependencies)
@@ -201,7 +167,7 @@
           <article class="note-item${isActive}" data-slug="${escapeHtml(note.slug)}" tabindex="0" role="button">
             <div class="note-item-top">
               <span class="note-date">${escapeHtml(note.date)} · ${escapeHtml(note.readingTime || '3 min read')}</span>
-              <span class="accent-cyan">cat notes/posts/${escapeHtml(note.slug)}.md →</span>
+              <span class="accent-cyan">Read note →</span>
             </div>
             <h3 class="note-title">${escapeHtml(note.title)}</h3>
             <p class="note-summary">${escapeHtml(note.summary)}</p>
@@ -291,8 +257,8 @@
     help() {
       appendLine('<span class="accent-amber">Available commands:</span>');
       appendLine('  <span class="accent-cyan">whoami</span>       — profile summary');
-      appendLine('  <span class="accent-cyan">resume</span>       — jump to full printable resume');
-      appendLine('  <span class="accent-cyan">print</span>        — open print / save PDF dialog for resume');
+      appendLine('  <span class="accent-cyan">resume</span>       — link to the interactive resume');
+      appendLine('  <span class="accent-cyan">print</span>        — link to the printable resume PDF');
       appendLine('  <span class="accent-cyan">notes</span>        — list published engineering learnings');
       appendLine('  <span class="accent-cyan">read &lt;slug&gt;</span>  — open a markdown engineering note');
       appendLine('  <span class="accent-cyan">projects</span>     — featured engineering work');
@@ -304,17 +270,14 @@
     },
     whoami() {
       appendLine('<span class="accent-blue">Prashanth Kalaga</span> — Senior Software Engineer @ Microsoft');
-      appendLine('Experience : 14+ years in software engineering');
-      appendLine('Location   : India');
-      appendLine('Focus      : Architecture, Full-Stack Systems, UI Platforms &amp; CI/CD Tooling');
+      appendLine('Location   : Hyderabad, India');
+      appendLine('Focus      : Platform engineering and applied AI');
     },
     resume() {
-      appendLine('Jumping to <span class="accent-cyan">#resume</span>… (tip: run <span class="accent-green">print</span> to export as PDF)');
-      document.getElementById('resume')?.scrollIntoView({ behavior: 'smooth' });
+      appendLine('<a href="resume/">Open the interactive resume</a>');
     },
     print() {
-      appendLine('Opening print / Save as PDF dialog…');
-      setTimeout(() => window.print(), 150);
+      appendLine('<a href="resume/platform-ai.pdf">Open the Platform &amp; AI resume PDF</a>');
     },
     notes() {
       if (!notesIndex.length) {
@@ -354,10 +317,10 @@
       appendLine('<span class="accent-green">MERGED</span>  microsoft/fluentui       <a href="https://github.com/microsoft/fluentui/pull/10866" target="_blank" rel="noopener noreferrer">#10866 ↗</a>  Dropdown ARIA keyboard-nav fix');
     },
     stack() {
-      appendLine('<span class="accent-amber">LANGUAGES</span>    : TypeScript, JavaScript, Go, HTML5/CSS3, Bash');
-      appendLine('<span class="accent-amber">FRONTEND</span>     : React, Fluent UI, Component API Design, ARIA Accessibility');
-      appendLine('<span class="accent-amber">SYSTEMS/CICD</span> : Node.js, REST APIs, Azure DevOps, Bitrise CI, Entra ID OAuth');
-      appendLine('<span class="accent-amber">ARCHITECTURE</span> : System Design, Low-Level Design (LLD), DevEx, Automated Testing');
+      appendLine('<span class="accent-amber">APPLIED AI</span> : MCP, agent tool calling, hybrid retrieval, evaluation');
+      appendLine('<span class="accent-amber">WEB</span>        : TypeScript, React, C#, .NET, Node.js');
+      appendLine('<span class="accent-amber">SYSTEMS</span>    : REST APIs, Kafka, RabbitMQ, MongoDB, Redis');
+      appendLine('<span class="accent-amber">TOOLING</span>    : Python, Go, Azure DevOps, Bitrise');
     },
     links() {
       appendLine('GitHub : <a href="https://github.com/pKalaga" target="_blank" rel="noopener noreferrer">https://github.com/pKalaga ↗</a>');
@@ -366,10 +329,10 @@
     },
     theme(arg) {
       if (arg === 'dark' || arg === 'light') {
-        applyTheme(arg);
+        window.setPortfolioTheme(arg);
         appendLine(`Theme set to <span class="accent-cyan">${arg}</span>.`);
       } else {
-        appendLine(`Switched theme to <span class="accent-cyan">${toggleTheme()}</span>.`);
+        appendLine(`Switched theme to <span class="accent-cyan">${window.setPortfolioTheme()}</span>.`);
       }
     },
     clear() {
@@ -440,36 +403,16 @@
     document.getElementById('terminal').scrollIntoView({ behavior: 'smooth', block: 'center' });
     setTimeout(() => termInput.focus(), 250);
   }
-  focusShellBtn.addEventListener('click', focusShell);
-
   document.addEventListener('keydown', (e) => {
     const tag = document.activeElement?.tagName;
     if (tag === 'INPUT' || tag === 'TEXTAREA' || e.metaKey || e.ctrlKey || e.altKey) return;
     if (e.key === '/') { e.preventDefault(); focusShell(); }
-    else if (e.key === 't') { toggleTheme(); }
-    else if (e.key === 'p') { e.preventDefault(); window.print(); }
+    else if (e.key === 't') { window.setPortfolioTheme(); }
+    else if (e.key === 'p') { e.preventDefault(); window.location.assign('resume/platform-ai.pdf'); }
     else if (e.key === '1') { document.getElementById('resume')?.scrollIntoView({ behavior: 'smooth' }); }
     else if (e.key === '2') { document.getElementById('work')?.scrollIntoView({ behavior: 'smooth' }); }
     else if (e.key === '3') { document.getElementById('notes')?.scrollIntoView({ behavior: 'smooth' }); }
     else if (e.key === '4') { document.getElementById('oss')?.scrollIntoView({ behavior: 'smooth' }); }
     else if (e.key === '5') { focusShell(); }
   });
-
-  const sections = ['resume', 'work', 'notes', 'oss', 'terminal'].map((id) => document.getElementById(id)).filter(Boolean);
-  const tabs = new Map(Array.from(document.querySelectorAll('.tmux-tab')).map((el) => [el.getAttribute('href')?.slice(1), el]));
-
-  if ('IntersectionObserver' in window) {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            tabs.forEach((t) => t.classList.remove('active'));
-            tabs.get(entry.target.id)?.classList.add('active');
-          }
-        });
-      },
-      { rootMargin: '-28% 0px -58% 0px' }
-    );
-    sections.forEach((sec) => observer.observe(sec));
-  }
 })();

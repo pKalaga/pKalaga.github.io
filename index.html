@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Prashanth Kalaga — Senior Software Engineer | Resume &amp; Engineering Notes</title>
-  <meta name="description" content="Prashanth Kalaga — Senior Software Engineer at Microsoft (14+ years). Interactive resume, architecture &amp; full-stack engineering showcase, and technical learnings." />
+  <title>Prashanth Kalaga | Platform Engineering &amp; Applied AI</title>
+  <meta name="description" content="Prashanth Kalaga, Senior Software Engineer at Microsoft. Platform engineering, applied AI, open-source work, and engineering notes." />
   <meta name="author" content="Prashanth Kalaga" />
   <meta name="theme-color" content="#1a1b26" />
   <link rel="canonical" href="https://pkalaga.github.io/" />
@@ -12,17 +12,15 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://pkalaga.github.io/" />
   <meta property="og:title" content="Prashanth Kalaga — Senior Software Engineer | Resume &amp; Notes" />
-  <meta property="og:description" content="14+ years building full-stack systems, UI platforms, and CI/CD developer tooling. Resume, open-source work, and engineering learnings." />
+  <meta property="og:description" content="Platform engineering and applied AI. Explore my work, interactive resume, and engineering notes." />
   <meta property="og:image" content="https://pkalaga.github.io/og-card.svg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Prashanth Kalaga — Senior Software Engineer" />
-  <meta name="twitter:description" content="Resume, Architecture, Full-Stack Systems &amp; Engineering Notes · 14+ yrs experience." />
+  <meta name="twitter:description" content="Platform engineering and applied AI. Explore my work, interactive resume, and engineering notes." />
 
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
+  <script src="theme.js"></script>
 
   <script type="application/ld+json">
   {
@@ -30,11 +28,11 @@
     "@type": "Person",
     "name": "Prashanth Kalaga",
     "url": "https://pkalaga.github.io/",
-    "sameAs": ["https://github.com/pKalaga"],
+    "sameAs": ["https://github.com/pKalaga", "https://www.linkedin.com/in/prashanth-kalaga-8b046636/"],
     "jobTitle": "Senior Software Engineer",
     "worksFor": { "@type": "Organization", "name": "Microsoft" },
     "address": { "@type": "PostalAddress", "addressCountry": "IN" },
-    "knowsAbout": ["Software Architecture", "Full-Stack Systems", "TypeScript", "React", "Go", "Developer Tooling", "CI/CD", "Accessibility"]
+    "knowsAbout": ["Platform Engineering", "Applied AI", "Model Context Protocol", "Web Performance", "Distributed Systems", "Developer Tooling"]
   }
   </script>
 </head>
@@ -44,186 +42,98 @@
   <!-- tmux-inspired sticky status navigation -->
   <header class="topbar no-print" role="banner">
     <div class="topbar-inner">
-      <a class="session-badge" href="#top" aria-label="Prashanth Kalaga home">
+      <a class="session-badge" href="./" aria-current="page">
         <span class="status-dot" aria-hidden="true"></span>
-        <span class="session-tag">[0]</span>
-        <span class="session-name">pkalaga@github.io</span>
+        Prashanth Kalaga
       </a>
 
-      <nav class="tmux-tabs" aria-label="Primary navigation">
-        <a href="#resume" class="tmux-tab"><span class="tab-idx">1:</span>resume</a>
-        <a href="#work" class="tmux-tab"><span class="tab-idx">2:</span>work</a>
-        <a href="#notes" class="tmux-tab"><span class="tab-idx">3:</span>notes</a>
-        <a href="#oss" class="tmux-tab"><span class="tab-idx">4:</span>oss</a>
-        <a href="#terminal" class="tmux-tab"><span class="tab-idx">5:</span>shell</a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="#work">Work</a>
+        <a href="#notes">Notes</a>
+        <a href="resume/">Resume</a>
       </nav>
 
       <div class="topbar-actions">
-        <button id="print-btn" class="icon-btn" type="button" title="Print or Save Resume as PDF (p)">
-          <span class="kbd">⎙</span>
-          <span class="btn-label">PDF</span>
-        </button>
-        <button id="focus-shell-btn" class="icon-btn" type="button" title="Focus interactive terminal (/)">
-          <span class="kbd">/</span>
-          <span class="btn-label">cmd</span>
-        </button>
-        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle color theme" title="Toggle theme (t)">
-          <span id="theme-icon" aria-hidden="true">☀</span>
-          <span class="btn-label" id="theme-label">light</span>
-        </button>
+        <button class="icon-btn" type="button" data-theme-toggle aria-pressed="true" hidden>Dark theme</button>
       </div>
     </div>
   </header>
 
-  <main id="main" class="container">
+  <main id="main" class="container" tabindex="-1">
     <!-- Hero -->
     <section id="top" class="hero">
-      <div class="prompt-line no-print" aria-hidden="true">
-        <span class="p-user">pkalaga</span><span class="p-sep">@</span><span class="p-host">india</span><span class="p-sep">:</span><span class="p-dir">~</span><span class="p-sym">$</span>
-        <span class="p-cmd">whoami --resume</span>
+      <div class="prompt-line eyebrow no-print">
+        <span class="p-sym" aria-hidden="true">❯</span><span>Platform engineering &amp; applied AI</span>
       </div>
 
       <div class="hero-grid">
         <div class="hero-main">
           <h1 class="hero-name">Prashanth Kalaga</h1>
           <p class="hero-role">
-            Senior Software Engineer <span class="dim">·</span> <span class="accent-blue">Microsoft</span> <span class="dim">·</span> 14+ Years Experience <span class="dim">·</span> India
+            Senior Software Engineer at Microsoft · Hyderabad, India
           </p>
           <p class="hero-summary">
-            Software engineer specializing in <strong>software architecture</strong>, <strong>full-stack systems</strong>, composable <strong>UI platforms</strong>, and tested <strong>CI/CD developer tooling</strong>. This site serves as my living engineering resume and public notebook for architecture and systems learnings.
+            I build tools that let AI agents work with enterprise data without bypassing user permissions. I also work on the systems those tools depend on: web performance, API design, and reliable data processing.
           </p>
 
           <div class="hero-cta no-print">
-            <a class="btn btn-primary" href="#resume">$ cat resume.md</a>
-            <a class="btn btn-secondary" href="#notes">$ ls ~/notes</a>
-            <button type="button" class="btn btn-ghost" id="hero-print-btn">⎙ Print / Save PDF</button>
-            <a class="btn btn-ghost" href="https://github.com/pKalaga" target="_blank" rel="noopener noreferrer">github.com/pKalaga ↗</a>
+            <a class="btn btn-primary" href="resume/">Open interactive resume</a>
+            <a class="btn btn-secondary" href="#work">See selected work</a>
           </div>
-
-          <p class="print-only print-links">
-            Web: https://pkalaga.github.io &nbsp;|&nbsp; GitHub: https://github.com/pKalaga &nbsp;|&nbsp; Location: India
-          </p>
         </div>
 
-        <aside class="spec-card no-print" aria-label="Engineer profile summary">
+        <aside id="resume" class="spec-card no-print" aria-labelledby="resume-formats">
           <div class="window-bar">
             <span class="dot dot-red"></span>
             <span class="dot dot-yellow"></span>
             <span class="dot dot-green"></span>
-            <span class="window-title">profile.toml</span>
+            <h2 id="resume-formats" class="window-title">Resume formats</h2>
           </div>
           <dl class="spec-list">
-            <div class="spec-row"><dt>role</dt><dd>"Senior Software Engineer"</dd></div>
-            <div class="spec-row"><dt>company</dt><dd>"Microsoft"</dd></div>
-            <div class="spec-row"><dt>experience</dt><dd>"14+ years"</dd></div>
-            <div class="spec-row"><dt>location</dt><dd>"India"</dd></div>
-            <div class="spec-row"><dt>focus</dt><dd>["Architecture", "Full-Stack", "DevTools"]</dd></div>
-            <div class="spec-row"><dt>stack</dt><dd>["TypeScript", "React", "Go", "Node.js"]</dd></div>
-            <div class="spec-row"><dt>github</dt><dd><a href="https://github.com/pKalaga" target="_blank" rel="noopener noreferrer">@pKalaga ↗</a></dd></div>
+            <div class="spec-row"><dt>Platform &amp; AI</dt><dd><a href="resume/">Interactive</a> · <a href="resume/platform-ai.pdf">PDF</a></dd></div>
+            <div class="spec-row"><dt>AI Agents</dt><dd><a href="resume/ai-agents.pdf">PDF</a></dd></div>
           </dl>
         </aside>
       </div>
     </section>
 
-    <!-- Living Resume Section -->
-    <section id="resume" class="section">
+    <section id="work" class="section" aria-labelledby="work-title">
       <div class="section-header">
-        <div class="prompt-line no-print">
-          <span class="p-dir">~/resume</span> <span class="p-sym">❯</span> <span class="p-cmd">cat summary.md experience.md stack.env</span>
-        </div>
-        <div class="section-title-row">
-          <h2 class="section-title">Resume</h2>
-          <button type="button" class="text-btn no-print" id="section-print-btn">⎙ Print / Export PDF</button>
-        </div>
+        <h2 id="work-title" class="section-title">Selected engineering work</h2>
+        <p class="section-subtitle">From tools agents can use to systems that move millions of records.</p>
       </div>
-
-      <div class="resume-sheet">
-        <!-- Executive Summary -->
-        <div class="resume-block">
-          <h3 class="resume-heading">Executive Summary</h3>
-          <p class="resume-text">
-            Senior Software Engineer with <strong>14+ years</strong> of industry experience designing, building, and scaling full-stack systems, enterprise UI component libraries, and developer productivity infrastructure. Strong track record in low-level design, extensible API craftsmanship, accessibility compliance, and replacing brittle workflows with typed, well-tested tooling.
-          </p>
-        </div>
-
-        <!-- Experience & Public Engineering Scope -->
-        <div class="resume-block">
-          <h3 class="resume-heading">Experience &amp; Engineering Scope</h3>
-          <div class="timeline">
-            <article class="timeline-item">
-              <div class="timeline-head">
-                <div>
-                  <h4 class="timeline-role">Senior Software Engineer — <span class="accent-blue">Microsoft</span></h4>
-                  <p class="timeline-sub">Full-Stack Systems, UI Platforms &amp; Developer Ecosystem · India</p>
-                </div>
-                <span class="timeline-meta">14+ yrs industry</span>
-              </div>
-              <ul class="bullet-list">
-                <li><strong>UI Platform &amp; Accessibility Engineering:</strong> Contributed extensible React/TypeScript APIs (<code>SwatchColorPicker</code> custom cell-content rendering) and ARIA keyboard-navigation fixes (<code>Dropdown</code>) to <a href="https://github.com/microsoft/fluentui" target="_blank" rel="noopener noreferrer">microsoft/fluentui</a>.</li>
-                <li><strong>Developer Ecosystem &amp; Tooling:</strong> Built and contributed the HTML-to-Formatter Generator utility to <a href="https://github.com/pnp/List-Formatting/pull/263" target="_blank" rel="noopener noreferrer">pnp/List-Formatting</a>, translating HTML/CSS templates into SharePoint JSON formatting schemas.</li>
-                <li><strong>Production-Informed Documentation &amp; Security Guidance:</strong> Authored <a href="https://github.com/SharePoint/sp-dev-docs" target="_blank" rel="noopener noreferrer">SharePoint/sp-dev-docs</a> updates addressing HTML Field Security guidelines and formatter prerequisites driven by real customer incidents.</li>
-                <li><strong>CI/CD &amp; Security Tooling (Go):</strong> Architected and implemented a Go rewrite of a Bitrise-to-Azure DevOps status integration with Microsoft Entra ID OAuth service principal auth, PR status gates, retries, secret masking, and 24 unit tests.</li>
-              </ul>
-            </article>
-            <!-- To expand your career history, duplicate an <article class="timeline-item"> block above with your prior roles, dates, and impact bullets. -->
-          </div>
-        </div>
-
-        <!-- Core Engineering Pillars -->
-        <div class="resume-block">
-          <h3 class="resume-heading">Core Strengths</h3>
-          <div class="pillars-grid compact">
-            <div class="pillar-card">
-              <span class="pillar-num">01</span>
-              <h4>Architecture &amp; Low-Level Design</h4>
-              <p>Clear service &amp; module boundaries, pragmatic trade-offs, and maintainable end-to-end full-stack delivery.</p>
-            </div>
-            <div class="pillar-card">
-              <span class="pillar-num">02</span>
-              <h4>Composable UI &amp; Accessibility</h4>
-              <p>Additive React/TypeScript component contracts that preserve native keyboard navigation and ARIA semantics.</p>
-            </div>
-            <div class="pillar-card">
-              <span class="pillar-num">03</span>
-              <h4>Secure CI/CD &amp; DevEx Tooling</h4>
-              <p>Typed, tested automation using least-privilege OAuth credentials, exponential backoff retries, and secret masking.</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Technical Stack -->
-        <div class="resume-block">
-          <h3 class="resume-heading">Technical Stack</h3>
-          <div class="stack-panel flat">
-            <div class="stack-group">
-              <span class="stack-key">LANGUAGES</span>
-              <div class="stack-tags"><span>TypeScript</span><span>JavaScript</span><span>Go</span><span>HTML5 / CSS3</span><span>Bash</span></div>
-            </div>
-            <div class="stack-group">
-              <span class="stack-key">FRONTEND &amp; UI</span>
-              <div class="stack-tags"><span>React</span><span>Fluent UI</span><span>Component API Design</span><span>ARIA Accessibility</span></div>
-            </div>
-            <div class="stack-group">
-              <span class="stack-key">SYSTEMS &amp; CI/CD</span>
-              <div class="stack-tags"><span>Node.js</span><span>REST APIs</span><span>Azure DevOps</span><span>Bitrise CI</span><span>Microsoft Entra ID OAuth</span></div>
-            </div>
-            <div class="stack-group">
-              <span class="stack-key">CRAFT</span>
-              <div class="stack-tags"><span>System Design</span><span>Low-Level Design (LLD)</span><span>Developer Experience</span><span>Automated Testing</span></div>
-            </div>
-          </div>
-        </div>
+      <div class="work-grid highlights">
+        <article class="card">
+          <span class="eyebrow">Microsoft · Applied AI</span>
+          <h3 class="card-title">SharePoint Copilot and MCP</h3>
+          <p class="card-lead">Shipped Model Context Protocol (MCP) tools and built list Q&amp;A that uses only records the user can access. Added an approval step before agents change attachments.</p>
+          <a class="text-link" href="resume/#ai-product-engineering">AI product engineering in the resume</a>
+        </article>
+        <article class="card">
+          <span class="eyebrow">Microsoft · Platform engineering</span>
+          <h3 class="card-title">Forms and performance in Microsoft Lists</h3>
+          <p class="card-lead">Led the design and launch of Forms for Lists so people could submit and edit responses without broader list access. Helped speed up Lists by loading optional code without blocking startup.</p>
+          <a class="text-link" href="resume/#forms-for-lists">Forms for Lists in the resume</a>
+        </article>
+        <article class="card">
+          <span class="eyebrow">Celigo · Distributed systems</span>
+          <h3 class="card-title">Data synchronization at scale</h3>
+          <p class="card-lead">Designed a sync engine processing millions of records daily. Separated ingestion, transformation, and delivery so they could run independently.</p>
+          <a class="text-link" href="resume/#celigo">Celigo experience in the resume</a>
+        </article>
+        <article class="card">
+          <span class="eyebrow">Microsoft · Developer tooling</span>
+          <h3 class="card-title">Faster feedback for coding agents</h3>
+          <p class="card-lead">Moved lint checks and review earlier so coding agents can address issues before opening a pull request. Built tooling to evaluate agent responses and tool execution.</p>
+          <a class="text-link" href="resume/#ai-developer-productivity">Developer productivity in the resume</a>
+        </article>
       </div>
     </section>
 
-    <!-- Featured Engineering Work -->
-    <section id="work" class="section">
+    <section id="projects" class="section" aria-labelledby="projects-title">
       <div class="section-header">
-        <div class="prompt-line no-print">
-          <span class="p-dir">~/work</span> <span class="p-sym">❯</span> <span class="p-cmd">ls -la --featured</span>
-        </div>
-        <h2 class="section-title">Featured Engineering Work</h2>
-        <p class="section-subtitle">Public repositories and architecture deep dives demonstrating production engineering craft.</p>
+        <h2 id="projects-title" class="section-title">Open-source projects</h2>
+        <p class="section-subtitle">Public code for CI tooling, SharePoint formatting, and accessible UI.</p>
       </div>
 
       <div class="work-grid">
@@ -249,11 +159,11 @@
 
           <div class="case-grid">
             <div class="case-block">
-              <h4 class="case-label">// problem</h4>
+              <h4 class="case-label">Problem</h4>
               <p>Legacy Bash script embedded PATs in request URLs, risked credential leakage in CI logs, lacked retry resilience, and targeted older Azure DevOps API v5.1 without PR gate support.</p>
             </div>
             <div class="case-block">
-              <h4 class="case-label">// engineering decisions</h4>
+              <h4 class="case-label">What changed</h4>
               <ul>
                 <li>Rewrote in Go using Bitrise <code>stepconf</code> for strict validation and automatic secret masking.</li>
                 <li>Added <strong>Microsoft Entra ID OAuth Service Principal</strong> auth with auto-detection alongside legacy PATs on Azure DevOps API v7.1.</li>
@@ -261,8 +171,8 @@
               </ul>
             </div>
             <div class="case-block">
-              <h4 class="case-label">// verification &amp; roadmap</h4>
-              <p>Covered by 24 unit tests (auth, state mapping, retries, HTTP mocks), plus a clear roadmap for workflow auto-setup mode, modular includes, and certificate-based OAuth.</p>
+              <h4 class="case-label">Verification</h4>
+              <p>24 unit tests cover authentication, status mapping, and retries, with mock HTTP responses.</p>
             </div>
           </div>
 
@@ -324,12 +234,9 @@
     <!-- Engineering Notes & Learnings (Zero-Build Markdown Publishing) -->
     <section id="notes" class="section no-print">
       <div class="section-header">
-        <div class="prompt-line">
-          <span class="p-dir">~/notes</span> <span class="p-sym">❯</span> <span class="p-cmd">ls -lt posts/*.md</span>
-        </div>
-        <h2 class="section-title">Engineering Notes &amp; Learnings</h2>
+        <h2 class="section-title">Engineering notes</h2>
         <p class="section-subtitle">
-          Notes on software architecture, systems, UI platforms, and developer tooling—written in plain Markdown under <code>notes/posts/</code>.
+          What changed, why I chose that approach, and how I checked it.
         </p>
       </div>
 
@@ -355,11 +262,8 @@
     <!-- Open-Source Contributions Log -->
     <section id="oss" class="section">
       <div class="section-header">
-        <div class="prompt-line no-print">
-          <span class="p-dir">~/oss</span> <span class="p-sym">❯</span> <span class="p-cmd">git log --author="pKalaga" --merged --oneline</span>
-        </div>
-        <h2 class="section-title">Open-Source Contribution Log</h2>
-        <p class="section-subtitle">Verified pull requests merged into Microsoft and community repositories.</p>
+        <h2 class="section-title">Contribution log</h2>
+        <p class="section-subtitle">Merged pull requests in Microsoft and community repositories.</p>
       </div>
 
       <div class="log-panel">
@@ -380,7 +284,7 @@
             <span class="log-date">2023-02</span>
             <span class="log-repo">SharePoint/sp-dev-docs</span>
             <a class="log-pr" href="https://github.com/SharePoint/sp-dev-docs/pull/8747" target="_blank" rel="noopener noreferrer">#8747 ↗</a>
-            <span class="log-msg">Highlight view-column prerequisites for formatters addressing recurring customer ICMs</span>
+            <span class="log-msg">Clarify which view columns are needed for list formatting</span>
           </li>
           <li class="log-entry">
             <span class="log-date">2020-11</span>
@@ -401,11 +305,8 @@
     <!-- Interactive Terminal -->
     <section id="terminal" class="section no-print">
       <div class="section-header">
-        <div class="prompt-line">
-          <span class="p-dir">~/shell</span> <span class="p-sym">❯</span> <span class="p-cmd">./explore --interactive</span>
-        </div>
-        <h2 class="section-title">Interactive Terminal</h2>
-        <p class="section-subtitle">Explore via CLI commands or click a chip. Press <kbd>Tab</kbd> to autocomplete and <kbd>↑</kbd>/<kbd>↓</kbd> for history.</p>
+        <h2 class="section-title">Interactive terminal</h2>
+        <p class="section-subtitle">Explore the site with commands or buttons. Use <kbd>Tab</kbd> to complete a command and <kbd>↑</kbd>/<kbd>↓</kbd> for history.</p>
       </div>
 
       <div class="terminal-window" id="terminal-window">
@@ -430,7 +331,7 @@
         </div>
 
         <div id="term-output" class="term-output" role="log" aria-live="polite">
-          <div class="term-line dim">Welcome to pkalaga.github.io — living resume &amp; engineering notebook.</div>
+          <div class="term-line dim">Explore my work, resume, and engineering notes.</div>
           <div class="term-line dim">Type <span class="accent-cyan">help</span>, <span class="accent-cyan">resume</span>, or <span class="accent-cyan">notes</span> (or click any chip above).</div>
         </div>
 
@@ -451,11 +352,15 @@
         <span class="dim">·</span>
         <a href="https://github.com/pKalaga" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
         <span class="dim">·</span>
-        <a href="https://github.com/pKalaga/pKalaga.github.io" target="_blank" rel="noopener noreferrer">Source &amp; Notes Repo ↗</a>
+        <a href="https://www.linkedin.com/in/prashanth-kalaga-8b046636/">LinkedIn</a>
+        <span class="dim">·</span>
+        <a href="https://github.com/pKalaga/pKalaga.github.io" target="_blank" rel="noopener noreferrer">Site source ↗</a>
+        <span class="dim">·</span>
+        <a href="#terminal">Terminal</a>
       </div>
       <div class="footer-right">
         <span><kbd>/</kbd> shell</span>
-        <span><kbd>p</kbd> pdf</span>
+        <span><kbd>p</kbd> resume PDF</span>
         <span><kbd>t</kbd> theme</span>
         <span><kbd>1</kbd>–<kbd>5</kbd> jump</span>
       </div>

@@ -6,10 +6,10 @@
   <circle cx="152" cy="92" r="9" fill="#9ece6a"/>
   <text x="190" y="98" font-family="monospace" font-size="20" fill="#9aa5ce">pkalaga@github.io — resume &amp; engineering notes</text>
   <line x1="48" y1="132" x2="1152" y2="132" stroke="#292e42" stroke-width="2"/>
-  <text x="96" y="218" font-family="monospace" font-size="26" fill="#9ece6a">❯ whoami --resume</text>
+  <text x="96" y="218" font-family="monospace" font-size="26" fill="#9ece6a">❯ whoami</text>
   <text x="96" y="308" font-family="monospace" font-size="68" font-weight="700" fill="#e2e8ff">Prashanth Kalaga</text>
-  <text x="96" y="374" font-family="monospace" font-size="30" fill="#7aa2f7">Senior Software Engineer · Microsoft · 14+ yrs</text>
-  <text x="96" y="444" font-family="sans-serif" font-size="27" fill="#c0caf5">Architecture · Full-Stack Systems · UI Platforms · CI/CD · Learnings</text>
+  <text x="96" y="374" font-family="monospace" font-size="30" fill="#7aa2f7">Senior Software Engineer at Microsoft</text>
+  <text x="96" y="444" font-family="sans-serif" font-size="27" fill="#c0caf5">Platform engineering · Applied AI · Distributed systems</text>
   <text x="96" y="530" font-family="monospace" font-size="24" fill="#bb9af7">https://pkalaga.github.io</text>
   <text x="860" y="530" font-family="monospace" font-size="24" fill="#7dcfff">github.com/pKalaga</text>
 </svg>
