@@ -1,29 +1,39 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
   <defs>
-    <radialGradient id="g1" cx="18%" cy="15%" r="60%">
-      <stop offset="0%" stop-color="#6cb4ff" stop-opacity="0.22"/>
-      <stop offset="100%" stop-color="#0b0c10" stop-opacity="0"/>
+    <pattern id="bp" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="rgba(56,189,248,0.11)" stroke-width="1"/>
+    </pattern>
+    <radialGradient id="g1" cx="16%" cy="14%" r="58%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#070d1c" stop-opacity="0"/>
     </radialGradient>
-    <radialGradient id="g2" cx="85%" cy="22%" r="52%">
-      <stop offset="0%" stop-color="#5eead4" stop-opacity="0.14"/>
-      <stop offset="100%" stop-color="#0b0c10" stop-opacity="0"/>
+    <radialGradient id="g2" cx="56%" cy="8%" r="50%">
+      <stop offset="0%" stop-color="#2dd4bf" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#070d1c" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="g3" cx="88%" cy="24%" r="52%">
+      <stop offset="0%" stop-color="#a78bfa" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#070d1c" stop-opacity="0"/>
     </radialGradient>
     <linearGradient id="bar" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#6cb4ff"/>
-      <stop offset="100%" stop-color="#5eead4"/>
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="52%" stop-color="#2dd4bf"/>
+      <stop offset="100%" stop-color="#a78bfa"/>
     </linearGradient>
   </defs>
-  <rect width="1200" height="630" fill="#0b0c10"/>
+  <rect width="1200" height="630" fill="#070d1c"/>
+  <rect width="1200" height="630" fill="url(#bp)"/>
   <rect width="1200" height="630" fill="url(#g1)"/>
   <rect width="1200" height="630" fill="url(#g2)"/>
-  <rect x="0" y="0" width="1200" height="4" fill="url(#bar)"/>
-  <rect x="76" y="84" width="44" height="44" rx="11" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.18)" stroke-width="1.5"/>
-  <text x="98" y="113" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="16" font-weight="700" fill="#f4f6fa">PK</text>
-  <text x="140" y="112" font-family="ui-monospace, Menlo, monospace" font-size="18" letter-spacing="2" fill="#8d96aa">SENIOR SOFTWARE ENGINEER · MICROSOFT · HYDERABAD</text>
-  <text x="76" y="256" font-family="system-ui, -apple-system, sans-serif" font-size="84" font-weight="700" letter-spacing="-3" fill="#f4f6fa">Prashanth Kalaga</text>
-  <text x="76" y="330" font-family="system-ui, -apple-system, sans-serif" font-size="34" font-weight="500" fill="#c2c8d6">Platform, Cloud &amp; Distributed Systems</text>
-  <text x="76" y="394" font-family="system-ui, -apple-system, sans-serif" font-size="24" fill="#8d96aa">Multi-Tenant Cloud APIs · Distributed Systems · Reliability · Enterprise MCP</text>
-  <line x1="76" y1="490" x2="1124" y2="490" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
-  <text x="76" y="544" font-family="ui-monospace, Menlo, monospace" font-size="22" fill="#6cb4ff">https://pkalaga.github.io</text>
-  <text x="860" y="544" font-family="ui-monospace, Menlo, monospace" font-size="22" fill="#8d96aa">github.com/pKalaga</text>
+  <rect width="1200" height="630" fill="url(#g3)"/>
+  <rect x="0" y="0" width="1200" height="5" fill="url(#bar)"/>
+  <rect x="76" y="84" width="44" height="44" rx="11" fill="rgba(56,189,248,0.12)" stroke="rgba(56,189,248,0.45)" stroke-width="1.5"/>
+  <text x="98" y="113" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="16" font-weight="700" fill="#f5f9ff">PK</text>
+  <text x="140" y="112" font-family="ui-monospace, Menlo, monospace" font-size="18" letter-spacing="2" fill="#93add6">SENIOR SOFTWARE ENGINEER · MICROSOFT · HYDERABAD</text>
+  <text x="76" y="256" font-family="system-ui, -apple-system, sans-serif" font-size="84" font-weight="700" letter-spacing="-3" fill="#f5f9ff">Prashanth Kalaga</text>
+  <text x="76" y="330" font-family="system-ui, -apple-system, sans-serif" font-size="32" font-weight="500" fill="#d0def4">Building distributed systems, cloud platforms, and web apps.</text>
+  <text x="76" y="394" font-family="system-ui, -apple-system, sans-serif" font-size="24" fill="#93add6">Multi-Tenant Cloud APIs · Data Pipelines · Web Apps · Permission-Safe AI Tools</text>
+  <line x1="76" y1="490" x2="1124" y2="490" stroke="url(#bar)" stroke-opacity="0.45" stroke-width="1.5"/>
+  <text x="76" y="544" font-family="ui-monospace, Menlo, monospace" font-size="22" fill="#38bdf8">https://pkalaga.github.io</text>
+  <text x="860" y="544" font-family="ui-monospace, Menlo, monospace" font-size="22" fill="#93add6">github.com/pKalaga</text>
 </svg>

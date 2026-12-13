@@ -323,7 +323,7 @@
     whoami() {
       appendLine('<span class="accent-blue">Prashanth Kalaga</span> — Senior Software Engineer @ Microsoft');
       appendLine('Location   : Hyderabad, India');
-      appendLine('Focus      : Platform, cloud &amp; distributed systems engineering');
+      appendLine('Focus      : Distributed systems, cloud platforms, and web apps');
     },
     resume() {
       appendLine('<a href="resume/">Open the interactive resume →</a>');

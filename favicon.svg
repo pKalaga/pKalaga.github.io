@@ -1,12 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <defs>
     <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#6cb4ff"/>
-      <stop offset="100%" stop-color="#5eead4"/>
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="52%" stop-color="#2dd4bf"/>
+      <stop offset="100%" stop-color="#a78bfa"/>
     </linearGradient>
   </defs>
-  <rect width="64" height="64" rx="16" fill="#0b0c10"/>
-  <rect x="2" y="2" width="60" height="60" rx="14" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="2"/>
-  <text x="32" y="40" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="24" font-weight="700" letter-spacing="-1" fill="#f4f6fa">PK</text>
-  <rect x="18" y="47" width="28" height="3" rx="1.5" fill="url(#accent)"/>
+  <rect width="64" height="64" rx="16" fill="#070d1c"/>
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="none" stroke="rgba(56,189,248,0.4)" stroke-width="2"/>
+  <text x="32" y="40" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="24" font-weight="700" letter-spacing="-1" fill="#f5f9ff">PK</text>
+  <rect x="16" y="47" width="32" height="3.5" rx="1.75" fill="url(#accent)"/>
 </svg>

@@ -32,7 +32,7 @@
     }
     document
       .querySelector('meta[name="theme-color"]')
-      ?.setAttribute('content', dark ? '#0b0c10' : '#fafaf9');
+      ?.setAttribute('content', dark ? '#070d1c' : '#f3f7ff');
   }
 
   function setTheme(value) {
