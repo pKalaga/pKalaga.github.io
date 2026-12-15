@@ -143,6 +143,10 @@
       timeline.style.setProperty('--timeline-progress', progress.toFixed(4));
 
       timelineItems.forEach((item) => {
+        if (item.classList.contains('is-filtered-out')) {
+          item.classList.remove('is-active', 'is-passed');
+          return;
+        }
         const itemRect = item.getBoundingClientRect();
         const active = itemRect.top <= focusLine && itemRect.bottom >= 96;
         const passed = itemRect.top <= focusLine;
@@ -155,7 +159,9 @@
         let activeInit = null;
         let closestDist = Infinity;
         for (const el of initiatives) {
+          if (el.classList.contains('is-filtered-out')) continue;
           const r = el.getBoundingClientRect();
+          if (r.height === 0) continue;
           if (r.top <= window.innerHeight * 0.68 && r.bottom >= 96) {
             const center = (r.top + r.bottom) * 0.5;
             const dist = Math.abs(center - initFocusLine);
@@ -181,9 +187,9 @@
         });
       } else {
         const vh = window.innerHeight || 800;
-        const bandTop = vh * 0.16;
-        const bandBottom = vh * 0.74;
-        const falloff = Math.max(170, vh * 0.34);
+        const bandTop = vh * 0.12;
+        const bandBottom = vh * 0.84;
+        const falloff = Math.max(190, vh * 0.36);
         const docBottomDist = Math.max(0, document.documentElement.scrollHeight - (scrollY + vh));
         const topBoost = Math.max(0, Math.min(1, 1 - scrollY / 160));
         const bottomBoost = Math.max(0, Math.min(1, 1 - docBottomDist / 240));
@@ -275,10 +281,12 @@
 
   function updateScrollSpy() {
     if (!spyTargets.length) return;
+    const visibleTargets = spyTargets.filter(({ target }) => !target.classList.contains('is-filtered-out'));
+    if (!visibleTargets.length) return;
     const anchorY = 148;
-    let current = spyTargets[0];
+    let current = visibleTargets[0];
 
-    for (const pair of spyTargets) {
+    for (const pair of visibleTargets) {
       if (pair.target.getBoundingClientRect().top <= anchorY) {
         current = pair;
       }
@@ -286,7 +294,7 @@
 
     // Highlight last section when scrolled to bottom
     if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24) {
-      current = spyTargets[spyTargets.length - 1];
+      current = visibleTargets[visibleTargets.length - 1];
     }
 
     spyTargets.forEach(({ link }) => {
@@ -306,12 +314,346 @@
     });
   }
 
+  // -------------------------------------------------------------------------
+  // 4. Interactive Resume Experience (View Switcher, Pattern Cards, Filters)
+  // -------------------------------------------------------------------------
+  const experienceViews = document.querySelector('[data-exp-view]');
+  const viewTabs = Array.from(document.querySelectorAll('.view-tab[data-view-mode]'));
+  const tlEntries = Array.from(document.querySelectorAll('.tl-entry[data-domains]'));
+  const tlCompanies = Array.from(document.querySelectorAll('.tl-company[data-company]'));
+  const filterPills = Array.from(document.querySelectorAll('.filter-pill[data-filter]'));
+  const domainCards = Array.from(document.querySelectorAll('.domain-card[data-domain-card]'));
+  const filterStatusEl = document.querySelector('[data-filter-status]');
+  const expandAllBtn = document.querySelector('[data-expand-all]');
+  const tlDetails = Array.from(document.querySelectorAll('.tl-details'));
+
+  if (tlEntries.length) {
+    const VALID_VIEWS = new Set(viewTabs.map((tab) => tab.dataset.viewMode).filter(Boolean));
+    const DOMAIN_LABELS = {
+      all: 'All patterns',
+      platform: 'Multi-Tenant APIs',
+      lists: 'Extensible UI & Flows',
+      ai: 'AI & Agents',
+      data: 'Data Pipelines',
+    };
+
+    const domainCounts = {};
+    let activeDomain = 'all';
+    let activeView = (experienceViews && experienceViews.dataset.expView) || 'timeline';
+
+    // Sync exact counts dynamically from DOM so counts never drift
+    const countEls = Array.from(document.querySelectorAll('[data-count-for]'));
+    countEls.forEach((el) => {
+      const key = el.getAttribute('data-count-for');
+      const count = key === 'all'
+        ? tlEntries.length
+        : tlEntries.filter((entry) => (entry.dataset.domains || '').split(/\s+/).includes(key)).length;
+      domainCounts[key] = count;
+      el.textContent = String(count);
+    });
+
+    function formatCountLabel(key) {
+      const n = domainCounts[key] ?? 0;
+      return `${n} ${n === 1 ? 'milestone' : 'milestones'}`;
+    }
+
+    document.querySelectorAll('[data-count-label]').forEach((el) => {
+      const key = el.getAttribute('data-count-label');
+      if (key) el.textContent = formatCountLabel(key);
+    });
+
+    function setExperienceView(nextView, { updateUrl = false } = {}) {
+      if (!experienceViews || !VALID_VIEWS.has(nextView)) return;
+      activeView = nextView;
+      experienceViews.dataset.expView = nextView;
+
+      viewTabs.forEach((tab) => {
+        const isSelected = tab.dataset.viewMode === nextView;
+        tab.classList.toggle('is-active', isSelected);
+        tab.setAttribute('aria-selected', String(isSelected));
+        tab.tabIndex = isSelected ? 0 : -1;
+      });
+
+      if (updateUrl && window.history && window.history.replaceState) {
+        const url = new URL(window.location.href);
+        if (nextView === 'timeline') {
+          url.searchParams.delete('view');
+        } else {
+          url.searchParams.set('view', nextView);
+        }
+        window.history.replaceState(null, '', `${url.pathname}${url.search}${url.hash}`);
+      }
+
+      requestScrollTick();
+    }
+
+    viewTabs.forEach((tab, idx) => {
+      tab.addEventListener('click', () => {
+        const requested = tab.dataset.viewMode;
+        if (requested && requested !== activeView) {
+          setExperienceView(requested, { updateUrl: true });
+        }
+      });
+
+      tab.addEventListener('keydown', (e) => {
+        if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) return;
+        e.preventDefault();
+        let targetIdx = idx;
+        if (e.key === 'ArrowRight') targetIdx = (idx + 1) % viewTabs.length;
+        if (e.key === 'ArrowLeft') targetIdx = (idx - 1 + viewTabs.length) % viewTabs.length;
+        if (e.key === 'Home') targetIdx = 0;
+        if (e.key === 'End') targetIdx = viewTabs.length - 1;
+        const targetTab = viewTabs[targetIdx];
+        if (targetTab) {
+          targetTab.focus();
+          setExperienceView(targetTab.dataset.viewMode, { updateUrl: true });
+        }
+      });
+    });
+
+    // Honor optional ?view=cards query param or #domains hash on initial load
+    const initialViewParam = new URLSearchParams(window.location.search).get('view');
+    if (initialViewParam && VALID_VIEWS.has(initialViewParam)) {
+      setExperienceView(initialViewParam);
+    } else if (window.location.hash === '#domains' && VALID_VIEWS.has('cards')) {
+      setExperienceView('cards');
+    } else {
+      setExperienceView(activeView);
+    }
+
+    function syncExpandButton() {
+      if (!expandAllBtn) return;
+      const visibleDetails = tlDetails.filter((d) => {
+        const entry = d.closest('.tl-entry');
+        return !entry || !entry.classList.contains('is-filtered-out');
+      });
+      const allOpen = visibleDetails.length > 0 && visibleDetails.every((d) => d.open);
+      expandAllBtn.setAttribute('aria-expanded', String(allOpen));
+      expandAllBtn.textContent = allOpen ? 'Collapse all' : 'Expand all';
+    }
+
+    function applyDomainFilter(nextDomain) {
+      const domain = nextDomain || 'all';
+      activeDomain = domain;
+      if (timeline) {
+        timeline.classList.toggle('is-filtered', domain !== 'all');
+      }
+      let visibleCount = 0;
+
+      tlEntries.forEach((entry) => {
+        const domains = (entry.dataset.domains || '').split(/\s+/).filter(Boolean);
+        const match = domain === 'all' || domains.includes(domain);
+        entry.classList.toggle('is-filtered-out', !match);
+        if (match) visibleCount += 1;
+      });
+
+      tlCompanies.forEach((company) => {
+        const visibleInCompany = company.querySelectorAll('.tl-entry:not(.is-filtered-out)').length;
+        company.classList.toggle('is-filtered-out', visibleInCompany === 0);
+        company.classList.toggle('has-single-entry', visibleInCompany === 1);
+      });
+
+      filterPills.forEach((pill) => {
+        const isSelected = pill.dataset.filter === domain;
+        pill.classList.toggle('is-active', isSelected);
+        pill.setAttribute('aria-pressed', String(isSelected));
+      });
+
+      domainCards.forEach((card) => {
+        const key = card.dataset.domainCard;
+        const isSelected = key === domain;
+        const isDimmed = domain !== 'all' && !isSelected;
+        card.classList.toggle('is-active', isSelected);
+        card.classList.toggle('is-dimmed', isDimmed);
+        card.setAttribute('aria-pressed', String(isSelected));
+        const statusBadge = card.querySelector('[data-domain-status]');
+        if (statusBadge) {
+          statusBadge.textContent = isSelected ? 'Active · Clear' : formatCountLabel(key);
+        }
+      });
+
+      if (filterStatusEl) {
+        const total = tlEntries.length;
+        filterStatusEl.textContent = domain === 'all'
+          ? `${total} of ${total}`
+          : `${visibleCount} of ${total} · ${DOMAIN_LABELS[domain] || domain}`;
+      }
+
+      syncExpandButton();
+      requestScrollTick();
+    }
+
+    filterPills.forEach((pill) => {
+      pill.addEventListener('click', () => {
+        const requested = pill.dataset.filter || 'all';
+        const next = requested !== 'all' && requested === activeDomain ? 'all' : requested;
+        applyDomainFilter(next);
+      });
+    });
+
+    domainCards.forEach((card) => {
+      const toggleCard = () => {
+        const requested = card.dataset.domainCard || 'all';
+        const next = requested === activeDomain ? 'all' : requested;
+        applyDomainFilter(next);
+      };
+
+      card.addEventListener('click', (e) => {
+        if (e.target.closest('a')) return;
+        toggleCard();
+      });
+
+      card.addEventListener('keydown', (e) => {
+        if (e.target !== card) return;
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          toggleCard();
+        }
+      });
+    });
+
+    if (expandAllBtn) {
+      expandAllBtn.addEventListener('click', () => {
+        const visibleDetails = tlDetails.filter((d) => {
+          const entry = d.closest('.tl-entry');
+          return !entry || !entry.classList.contains('is-filtered-out');
+        });
+        const shouldOpen = !visibleDetails.every((d) => d.open);
+        visibleDetails.forEach((d) => {
+          d.open = shouldOpen;
+        });
+        syncExpandButton();
+        requestScrollTick();
+      });
+    }
+
+    tlDetails.forEach((d) => {
+      d.addEventListener('toggle', () => {
+        syncExpandButton();
+        requestScrollTick();
+      });
+    });
+
+    function pulseTarget(target) {
+      const entry = target.classList.contains('tl-entry')
+        ? target
+        : target.querySelector('.tl-entry:not(.is-filtered-out)');
+      if (!entry) return;
+      entry.classList.remove('is-jumped');
+      void entry.offsetWidth;
+      entry.classList.add('is-jumped');
+      window.setTimeout(() => entry.classList.remove('is-jumped'), 1350);
+    }
+
+    function jumpToMilestone(id) {
+      const target = document.getElementById(id);
+      if (!target) return;
+      if (id === 'domains' && VALID_VIEWS.has('cards')) {
+        setExperienceView('cards', { updateUrl: true });
+      }
+      const hidden = target.classList.contains('is-filtered-out') || Boolean(target.closest('.is-filtered-out'));
+      if (hidden) {
+        applyDomainFilter('all');
+      }
+      if (window.history && window.history.replaceState) {
+        const url = new URL(window.location.href);
+        window.history.replaceState(null, '', `${url.pathname}${url.search}#${encodeURIComponent(id)}`);
+      }
+      target.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' });
+      pulseTarget(target);
+      requestScrollTick();
+    }
+
+    document.querySelectorAll('[data-jump-target]').forEach((link) => {
+      link.addEventListener('click', (e) => {
+        const id = link.getAttribute('data-jump-target');
+        if (!id) return;
+        e.preventDefault();
+        jumpToMilestone(id);
+      });
+    });
+
+    // Clear active domain filter if user deep-links into a hidden milestone
+    function ensureHashVisible() {
+      const raw = window.location.hash;
+      if (!raw || raw.length < 2) return;
+      const id = decodeURIComponent(raw.slice(1));
+      if (id === 'domains' && VALID_VIEWS.has('cards')) {
+        setExperienceView('cards');
+        return;
+      }
+      const target = document.getElementById(id);
+      if (!target) return;
+      if (target.classList.contains('is-filtered-out') || target.closest('.is-filtered-out')) {
+        applyDomainFilter('all');
+      }
+      pulseTarget(target);
+    }
+    window.addEventListener('hashchange', ensureHashVisible);
+
+    // Initialize company single-entry classes cleanly for Cards view
+    applyDomainFilter('all');
+
+    // Escape clears an active filter
+    window.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape' || activeDomain === 'all') return;
+      const tag = document.activeElement && document.activeElement.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+      applyDomainFilter('all');
+    });
+
+    // Ensure print expands all details and restores state after printing
+    let closedBeforePrint = [];
+    window.addEventListener('beforeprint', () => {
+      closedBeforePrint = tlDetails.filter((d) => !d.open);
+      closedBeforePrint.forEach((d) => {
+        d.open = true;
+      });
+    });
+    window.addEventListener('afterprint', () => {
+      closedBeforePrint.forEach((d) => {
+        d.open = false;
+      });
+      closedBeforePrint = [];
+      syncExpandButton();
+    });
+
+    // Optional live GitHub star badge (graceful silent fallback)
+    document.querySelectorAll('.tl-stars[data-repo]').forEach((el) => {
+      const repo = el.dataset.repo;
+      if (!repo) return;
+      const cacheKey = `gh-stars:${repo}`;
+      const formatStars = (n) => `★ ${n >= 1000 ? `${(n / 1000).toFixed(1).replace(/\.0$/, '')}k` : n}`;
+      try {
+        const cached = window.sessionStorage && window.sessionStorage.getItem(cacheKey);
+        if (cached) {
+          el.textContent = cached;
+          return;
+        }
+      } catch (_) {}
+      window.fetch(`https://api.github.com/repos/${repo}`)
+        .then((r) => (r.ok ? r.json() : null))
+        .then((data) => {
+          if (data && typeof data.stargazers_count === 'number') {
+            const label = formatStars(data.stargazers_count);
+            el.textContent = label;
+            try {
+              if (window.sessionStorage) window.sessionStorage.setItem(cacheKey, label);
+            } catch (_) {}
+          }
+        })
+        .catch(() => {});
+    });
+
+    syncExpandButton();
+  }
+
   window.addEventListener('scroll', requestScrollTick, { passive: true });
   window.addEventListener('resize', requestScrollTick, { passive: true });
   updateScrollEffects();
 
   // -------------------------------------------------------------------------
-  // 4. Subtle Pointer Spotlight on Cards
+  // 5. Subtle Pointer Spotlight on Cards
   // -------------------------------------------------------------------------
   if (finePointer && !reducedMotion) {
     document.querySelectorAll('[data-spotlight]').forEach((card) => {
