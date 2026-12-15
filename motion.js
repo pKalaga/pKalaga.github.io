@@ -7,6 +7,7 @@
 
   const progressBar = document.querySelector('.scroll-progress');
   const topbar = document.querySelector('.topbar');
+  const heroName = document.querySelector('.hero-name');
   const ambient = document.querySelector('.ambient');
   const scrollCue = document.querySelector('.scroll-cue');
   const stackItems = Array.from(document.querySelectorAll('.stack-item'));
@@ -108,6 +109,13 @@
 
     if (topbar) {
       topbar.classList.toggle('is-scrolled', scrollY > 18);
+      if (heroName) {
+        const topbarBottom = topbar.getBoundingClientRect().bottom;
+        const heroRect = heroName.getBoundingClientRect();
+        topbar.classList.toggle('is-brand-visible', heroRect.bottom <= topbarBottom + 4);
+      } else {
+        topbar.classList.add('is-brand-visible');
+      }
     }
 
     if (scrollCue) {
