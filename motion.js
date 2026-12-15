@@ -187,9 +187,9 @@
         });
       } else {
         const vh = window.innerHeight || 800;
-        const bandTop = vh * 0.12;
-        const bandBottom = vh * 0.84;
-        const falloff = Math.max(190, vh * 0.36);
+        const bandTop = vh * 0.04;
+        const bandBottom = vh * 0.96;
+        const falloff = Math.max(180, vh * 0.32);
         const docBottomDist = Math.max(0, document.documentElement.scrollHeight - (scrollY + vh));
         const topBoost = Math.max(0, Math.min(1, 1 - scrollY / 160));
         const bottomBoost = Math.max(0, Math.min(1, 1 - docBottomDist / 240));
@@ -210,8 +210,8 @@
             shift = Math.min(1, dist);
           }
 
-          // Smooth continuous edge ramps so first/last sections glide sharp effortlessly
-          if (topBoost > 0 && r.top >= -20 && r.top < vh * 0.86) {
+          // Smooth continuous edge ramps so first/last visible sections stay sharp on load and at page bottom
+          if (topBoost > 0 && r.top >= -20 && r.top < vh * 1.08) {
             focus = Math.max(focus, topBoost);
             shift *= 1 - topBoost;
           }

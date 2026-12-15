@@ -2960,11 +2960,11 @@ kbd {
 .js-motion [data-bokeh] {
   --bokeh-focus: 1;
   --bokeh-shift: 0;
-  opacity: calc(0.45 + var(--bokeh-focus) * 0.55);
-  filter: blur(calc((1 - var(--bokeh-focus)) * 3.4px));
+  opacity: calc(0.68 + var(--bokeh-focus) * 0.32);
+  filter: blur(calc((1 - var(--bokeh-focus)) * 1.6px));
   transform:
-    translate3d(0, calc(var(--bokeh-shift) * 10px), 0)
-    scale(calc(0.974 + var(--bokeh-focus) * 0.026));
+    translate3d(0, calc(var(--bokeh-shift) * 6px), 0)
+    scale(calc(0.985 + var(--bokeh-focus) * 0.015));
   transform-origin: left center;
   will-change: opacity, filter, transform;
   transition:
@@ -3621,7 +3621,6 @@ kbd {
   }
 
   .tl-card,
-  .tl-era-card,
   .tl-result,
   .card,
   .card-featured,
