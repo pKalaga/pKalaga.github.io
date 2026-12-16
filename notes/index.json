@@ -3,9 +3,9 @@
     "slug": "personalized-holiday-photo-recaps",
     "title": "How Photo Platforms Generate Personalized Holiday Recaps for a Billion Users",
     "date": "2026-12-16",
-    "readingTime": "8 min read",
+    "readingTime": "7 min read",
     "tags": ["Architecture", "Distributed Systems", "Media", "Python", "Go"],
-    "summary": "Why billion-user photo apps avoid eager server MP4 transcoding: continuous ingestion indexing, hard emotional safety gates, pHash burst dedup, MMR diversity ranking, 2.4 KB face-safe JSON recipes, playback-time invalidation, and timezone-staggered lazy export."
+    "summary": "How photo platforms deliver holiday slideshows and collages at billion-user scale without pre-rendering MP4s: year-round metadata indexing, hard safety gates, 2.4 KB declarative JSON recipes, and lazy export."
   },
   {
     "slug": "bitrise-go-oauth-rewrite",
