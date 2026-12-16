@@ -1,5 +1,13 @@
 [
   {
+    "slug": "personalized-holiday-photo-recaps",
+    "title": "How Photo Platforms Generate Personalized Holiday Recaps for a Billion Users",
+    "date": "2026-12-16",
+    "readingTime": "8 min read",
+    "tags": ["Architecture", "Distributed Systems", "Media", "Python", "Go"],
+    "summary": "Why billion-user photo apps avoid eager server MP4 transcoding: continuous ingestion indexing, hard emotional safety gates, pHash burst dedup, MMR diversity ranking, 2.4 KB face-safe JSON recipes, playback-time invalidation, and timezone-staggered lazy export."
+  },
+  {
     "slug": "bitrise-go-oauth-rewrite",
     "title": "Rewriting a Legacy Bash CI Step in Go with Entra ID OAuth & PR Gates",
     "date": "2026-04-12",
