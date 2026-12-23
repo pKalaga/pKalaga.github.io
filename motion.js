@@ -8,21 +8,6 @@
   const progressBar = document.querySelector('.scroll-progress');
   const topbar = document.querySelector('.topbar');
   const heroName = document.querySelector('.hero-name');
-  const nextPortrait = document.querySelector('[data-next-portrait]');
-  if (nextPortrait) {
-    const image = nextPortrait.parentElement.querySelector('img');
-    const portraits = [
-      [image.src, image.alt],
-      ['portraits/park.webp', 'Prashanth Kalaga outdoors'],
-      ['portraits/studio.webp', 'Prashanth Kalaga indoors'],
-    ];
-    let current = 0;
-    nextPortrait.hidden = false;
-    nextPortrait.addEventListener('click', () => {
-      current = (current + 1) % portraits.length;
-      [image.src, image.alt] = portraits[current];
-    });
-  }
   const ambient = document.querySelector('.ambient');
   const scrollCue = document.querySelector('.scroll-cue');
   const stackItems = Array.from(document.querySelectorAll('.stack-item'));

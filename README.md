@@ -4,7 +4,7 @@ Personal portfolio, interactive resume, and engineering notes for **Prashanth Ka
 
 ## Features
 
-- **Sunset** (`sunset.css`) across the portfolio, interactive resume, text resume navigation and 404 page. The homepage portrait switches between the illustration and two photos.
+- **Sunset** (`sunset.css`) across the portfolio, interactive resume, text resume navigation and 404 page.
 - **Interactive resume** (`/resume/`) with a scroll-lit career timeline, scroll-spy section rail, print layout, and the latest data and AI pipeline resume (`platform-ai.pdf`).
 - **Text-only resume** (`/resume/text/`) with the Staff-focused resume, self-hosted CMU Serif fonts, a two-page print layout, and a PDF download. Switch formats from the homepage or resume navigation; no JavaScript is required for the text view.
 - **Scroll choreography** (`motion.js`) with staggered reveals, sticky stacking work cards, continuous skills marquee, reading progress bar, circular scroll-to-top ring, and pointer-spotlight cards, honoring `prefers-reduced-motion`.

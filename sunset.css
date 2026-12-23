@@ -142,18 +142,6 @@ body:not(.text-resume) {
   object-fit: cover;
   object-position: 50% 38%;
 }
-[data-next-portrait] {
-  position: absolute;
-  right: 1rem;
-  bottom: 1rem;
-  padding: .65rem .9rem;
-  background: var(--ink);
-  color: var(--paper);
-  border: 1px solid var(--paper);
-  font: 600 .87rem var(--font-sans);
-  cursor: pointer;
-}
-[data-next-portrait]:hover { color: var(--gold); }
 .poster .jump-chips { grid-column: 1 / -1; margin: 0; padding: .85rem; background: var(--surface-solid); }
 .jump-chip, .tl-era, .tl-result, .domain-card, .card, .stack-card, .section-index, .notfound-box {
   border-radius: 0;
@@ -180,7 +168,7 @@ body:not(.text-resume) {
 
 @media (prefers-reduced-motion: no-preference) {
   .portrait img { transition: transform .8s var(--ease-out); animation: develop .7s var(--ease-out); }
-  .portrait:is(:hover, :focus-within) img { transform: scale(1.045) translateY(-.5%); }
+  .portrait:hover img { transform: scale(1.045) translateY(-.5%); }
   @keyframes develop {
     from { transform: scale(1.08); filter: saturate(.2); }
     to { transform: scale(1); filter: saturate(1); }
@@ -193,5 +181,4 @@ body:not(.text-resume) {
   .portrait { grid-area: 1 / 1; min-height: 0; aspect-ratio: 1.35; }
   .portrait img { object-position: center 24%; }
   .poster .btn { padding-inline: .65rem; }
-  [data-next-portrait] { right: .5rem; bottom: .5rem; }
 }
