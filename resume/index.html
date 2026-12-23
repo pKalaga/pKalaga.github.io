@@ -4,29 +4,22 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="color-scheme" content="light dark" />
-  <meta name="theme-color" content="#070d1c" />
-  <meta name="description" content="Prashanth Kalaga, Senior Software Engineer at Microsoft. Building distributed systems, cloud platforms, and web apps." />
-  <title>Prashanth Kalaga — Senior Software Engineer Resume</title>
+  <meta name="theme-color" content="#25172b" />
+  <meta name="description" content="Prashanth Kalaga's experience in data ingestion, distributed systems, document retrieval and AI agents." />
+  <title>Prashanth Kalaga — Data &amp; AI Pipeline Engineering Resume</title>
   <link rel="canonical" href="https://pkalaga.github.io/resume/" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-  <link rel="icon" type="image/svg+xml" href="../favicon.svg?v=20261215-3" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg?v=20261224" />
   <link rel="stylesheet" href="../styles.css?v=20261215-3" />
-  <script src="../theme.js?v=20261215-3"></script>
+  <link rel="stylesheet" href="../sunset.css" media="screen" />
+  <script src="../theme.js?v=20261224"></script>
 </head>
 <body id="top" class="page-resume">
   <a class="skip-link" href="#content">Skip to resume</a>
-  <div class="ambient" aria-hidden="true"></div>
-  <div class="resume-bokeh no-print" aria-hidden="true">
-    <span class="bokeh-orb bokeh-orb-1"></span>
-    <span class="bokeh-orb bokeh-orb-2"></span>
-    <span class="bokeh-orb bokeh-orb-3"></span>
-    <span class="bokeh-orb bokeh-orb-4"></span>
-    <span class="bokeh-orb bokeh-orb-5"></span>
-  </div>
   <div class="scroll-progress" aria-hidden="true"></div>
 
   <header class="topbar no-print" role="banner">
@@ -67,22 +60,20 @@
   </header>
 
   <main id="content" class="container" tabindex="-1">
-    <!-- Clean Editorial Hero -->
-    <header class="resume-hero">
-      <div class="resume-hero-grid">
-        <p class="eyebrow hero-enter" style="--enter-delay: 0ms;">
-          <span class="eyebrow-dot" aria-hidden="true"></span>
-          Senior Software Engineer · Microsoft · Hyderabad
-        </p>
-
-        <h1 class="hero-name hero-enter" style="--enter-delay: 65ms;">Prashanth Kalaga</h1>
+    <header class="resume-hero poster">
+      <div class="portrait no-print">
+        <img src="../portraits/sunset.webp" width="840" height="909" alt="Illustration of Prashanth Kalaga at sunset in Hyderabad" />
+      </div>
+      <div class="resume-hero-grid poster-copy">
+        <h1 class="hero-name hero-enter" style="--enter-delay: 65ms;">Prashanth <span>Kalaga</span></h1>
 
         <p class="resume-subtitle hero-enter" style="--enter-delay: 130ms;">
-          Building distributed systems, cloud platforms, and web apps.
+          Data &amp; AI pipeline engineering
         </p>
+        <p class="hero-summary">For 14+ years I’ve built systems that move and retrieve data, from enterprise sync pipelines at Celigo to AI agents that work with SharePoint files and lists.</p>
 
         <div class="resume-links-row hero-enter no-print" style="--enter-delay: 195ms;">
-          <a class="btn btn-primary" href="platform-ai.pdf?v=20261223-staff" download="Prashanth_Kalaga_Resume.pdf">Download Resume (PDF)</a>
+          <a class="btn btn-primary" href="platform-ai.pdf?v=20261224" download="Prashanth_Kalaga_Staff_Resume.pdf">Download Resume (PDF)</a>
           <nav class="btn-row" aria-label="Resume format">
             <a class="btn btn-secondary" href="./" aria-current="page">Interactive</a>
             <a class="btn btn-ghost" href="text/">Text-only</a>
@@ -92,21 +83,16 @@
             <a href="https://www.linkedin.com/in/prashanth-kalaga" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
           </div>
         </div>
-        <p class="resume-note hero-enter no-print" style="--enter-delay: 220ms;">
-          Selected career highlights below — switch views, filter by engineering pattern, or download the PDF for the full resume.
-        </p>
-
-        <!-- Quick-Jump Milestone Chips (AgentOpt-inspired) -->
-        <nav class="jump-chips hero-enter no-print" style="--enter-delay: 245ms;" aria-label="Jump to career milestones">
-          <a class="jump-chip" style="--c: var(--c-ai);" href="#ai-product-engineering" data-jump-target="ai-product-engineering"><i></i>SharePoint MCP</a>
-          <a class="jump-chip" style="--c: var(--c-lists);" href="#forms-for-lists" data-jump-target="forms-for-lists"><i></i>Forms for Lists</a>
-          <a class="jump-chip" style="--c: var(--c-platform);" href="#list-item-attachments" data-jump-target="list-item-attachments"><i></i>List Attachments</a>
-          <a class="jump-chip" style="--c: var(--c-platform);" href="#engineering-practices" data-jump-target="engineering-practices"><i></i>APIs &amp; Views</a>
-          <a class="jump-chip" style="--c: var(--c-devex);" href="#ai-developer-productivity" data-jump-target="ai-developer-productivity"><i></i>Agent Guardrails</a>
-          <a class="jump-chip" style="--c: var(--c-data);" href="#celigo" data-jump-target="celigo"><i></i>Celigo Sync Engine</a>
-          <a class="jump-chip" style="--c: var(--c-core);" href="#oracle-india" data-jump-target="oracle-india"><i></i>Oracle UIM</a>
-        </nav>
       </div>
+      <nav class="jump-chips hero-enter no-print" style="--enter-delay: 245ms;" aria-label="Jump to career milestones">
+        <a class="jump-chip" style="--c: var(--c-data);" href="#list-agent" data-jump-target="list-agent"><i></i>List Agent</a>
+        <a class="jump-chip" style="--c: var(--c-ai);" href="#ai-product-engineering" data-jump-target="ai-product-engineering"><i></i>Copilot &amp; MCP</a>
+        <a class="jump-chip" style="--c: var(--c-platform);" href="#list-item-attachments" data-jump-target="list-item-attachments"><i></i>File retrieval</a>
+        <a class="jump-chip" style="--c: var(--c-devex);" href="#ai-developer-productivity" data-jump-target="ai-developer-productivity"><i></i>AI evaluations</a>
+        <a class="jump-chip" style="--c: var(--c-data);" href="#celigo" data-jump-target="celigo"><i></i>Sync engine</a>
+        <a class="jump-chip" style="--c: var(--c-lists);" href="#forms-for-lists" data-jump-target="forms-for-lists"><i></i>Forms</a>
+        <a class="jump-chip" style="--c: var(--c-platform);" href="#engineering-practices" data-jump-target="engineering-practices"><i></i>APIs &amp; views</a>
+      </nav>
     </header>
 
     <!-- Main Two-Column Resume Body -->
@@ -115,6 +101,7 @@
         <p class="rail-heading">On this page</p>
         <a href="#experience" class="is-current">Experience</a>
         <a href="#microsoft-india" class="rail-sub">Microsoft India</a>
+        <a href="#blue-yonder" class="rail-sub">Blue Yonder</a>
         <a href="#celigo" class="rail-sub">Celigo</a>
         <a href="#oracle-india" class="rail-sub">Oracle India</a>
         <span class="rail-divider" aria-hidden="true"></span>
@@ -137,7 +124,7 @@
             <div class="experience-header-row">
               <div class="experience-header-copy">
                 <h2 id="experience" class="resume-section-title">Experience</h2>
-                <p class="experience-sub">One milestone dataset across switchable views — inspired by Microsoft Lists.</p>
+                <p class="experience-sub">Filter by focus area or open a project for the engineering details.</p>
               </div>
 
               <div class="view-switcher no-print" data-view-switcher>
@@ -171,24 +158,24 @@
           <div class="timeline-toolbar no-print" role="region" aria-label="Experience filters">
             <div class="filter-pills" role="group" aria-label="Filter experience by engineering pattern">
               <button class="filter-pill is-active" type="button" data-filter="all" aria-pressed="true">
-                All <span class="filter-count" data-count-for="all">9</span>
+                All <span class="filter-count" data-count-for="all">11</span>
+              </button>
+              <button class="filter-pill" type="button" data-filter="data" style="--c: var(--c-data);" aria-pressed="false">
+                <i></i>Data Pipelines <span class="filter-count" data-count-for="data">6</span>
+              </button>
+              <button class="filter-pill" type="button" data-filter="ai" style="--c: var(--c-ai);" aria-pressed="false">
+                <i></i>AI &amp; Agents <span class="filter-count" data-count-for="ai">4</span>
               </button>
               <button class="filter-pill" type="button" data-filter="platform" style="--c: var(--c-platform);" aria-pressed="false">
                 <i></i>Multi-Tenant APIs <span class="filter-count" data-count-for="platform">3</span>
               </button>
               <button class="filter-pill" type="button" data-filter="lists" style="--c: var(--c-lists);" aria-pressed="false">
-                <i></i>Extensible UI &amp; Flows <span class="filter-count" data-count-for="lists">4</span>
-              </button>
-              <button class="filter-pill" type="button" data-filter="ai" style="--c: var(--c-ai);" aria-pressed="false">
-                <i></i>AI &amp; Agents <span class="filter-count" data-count-for="ai">2</span>
-              </button>
-              <button class="filter-pill" type="button" data-filter="data" style="--c: var(--c-data);" aria-pressed="false">
-                <i></i>Data Pipelines <span class="filter-count" data-count-for="data">3</span>
+                <i></i>Extensible UI &amp; Flows <span class="filter-count" data-count-for="lists">5</span>
               </button>
             </div>
 
             <div class="toolbar-meta">
-              <span class="filter-status" data-filter-status aria-live="polite">9 of 9</span>
+              <span class="filter-status" data-filter-status aria-live="polite">11 of 11</span>
               <button class="toolbar-toggle" type="button" data-expand-all aria-expanded="false">Expand all</button>
             </div>
           </div>
@@ -218,7 +205,7 @@
                 <div class="domain-card" style="--pc: var(--c-lists);" data-domain-card="lists" role="button" tabindex="0" aria-pressed="false">
                   <div class="domain-card-top">
                     <span class="domain-kicker">Extensible Product UI</span>
-                    <span class="domain-count" data-domain-status data-count-label="lists">4 milestones</span>
+                    <span class="domain-count" data-domain-status data-count-label="lists">5 milestones</span>
                   </div>
                   <h3 class="domain-title">Frontend Extensibility &amp; Intake Flows</h3>
                   <ul class="domain-points">
@@ -230,7 +217,7 @@
                 <div class="domain-card" style="--pc: var(--c-ai);" data-domain-card="ai" role="button" tabindex="0" aria-pressed="false">
                   <div class="domain-card-top">
                     <span class="domain-kicker">Production AI &amp; Agents</span>
-                    <span class="domain-count" data-domain-status data-count-label="ai">2 milestones</span>
+                    <span class="domain-count" data-domain-status data-count-label="ai">4 milestones</span>
                   </div>
                   <h3 class="domain-title">Safe Agent Execution &amp; Evals</h3>
                   <ul class="domain-points">
@@ -242,11 +229,11 @@
                 <div class="domain-card" style="--pc: var(--c-data);" data-domain-card="data" role="button" tabindex="0" aria-pressed="false">
                   <div class="domain-card-top">
                     <span class="domain-kicker">Distributed Data Systems</span>
-                    <span class="domain-count" data-domain-status data-count-label="data">3 milestones</span>
+                    <span class="domain-count" data-domain-status data-count-label="data">6 milestones</span>
                   </div>
-                  <h3 class="domain-title">Fault-Tolerant Sync Pipelines</h3>
+                  <h3 class="domain-title">Ingestion, indexing &amp; sync</h3>
                   <ul class="domain-points">
-                    <li>Decoupled multi-stage sync at multi-million scale</li>
+                    <li>Spreadsheet imports, file indexing and retrieval</li>
                     <li>Backpressure, idempotency, and dead-letter recovery</li>
                   </ul>
                 </div>
@@ -273,6 +260,7 @@
                   <div class="tl-era-main">
                     <h3 id="microsoft-india-title" class="job-company">Microsoft India</h3>
                     <p class="job-role">Senior Software Engineer — SharePoint &amp; Microsoft Lists</p>
+                    <p class="job-role">Joined as Software Engineer II; promoted in 2021 and 2024.</p>
                   </div>
                 </div>
                 <div class="tl-era-meta">
@@ -281,25 +269,37 @@
                 </div>
               </header>
 
-              <!-- SharePoint MCP & Enterprise AI -->
+              <article class="tl-entry initiative" id="list-agent" style="--c: var(--c-data);" data-domains="data ai lists" aria-labelledby="list-agent-title" data-bokeh>
+                <div class="tl-when">Ingestion</div>
+                <div class="tl-pin" aria-hidden="true"><b></b></div>
+                <div class="tl-card" data-spotlight>
+                  <header class="tl-head">
+                    <h4 id="list-agent-title" class="tl-title">List Agent &amp; Excel imports</h4>
+                    <span class="tl-area">Data pipelines</span>
+                  </header>
+                  <p class="tl-insight">Shipped List Agent to gather and parse data, build list schemas and resolve naming conflicts and creation errors automatically.</p>
+                  <p class="tl-result"><span class="tl-result-label">Excel ingestion</span>Built the production pipeline that turns uploaded workbooks into populated lists. Sped up parsing and kept imported rows consistent with the new schema on large imports.</p>
+                </div>
+              </article>
+
               <article class="tl-entry initiative" id="ai-product-engineering" style="--c: var(--c-ai);" data-domains="ai lists" aria-labelledby="ai-product-engineering-title" data-bokeh>
                 <div class="tl-when">Current</div>
                 <div class="tl-pin" aria-hidden="true"><b></b></div>
                 <div class="tl-card" data-spotlight>
                   <header class="tl-head">
-                    <h4 id="ai-product-engineering-title" class="tl-title">SharePoint MCP &amp; Enterprise AI</h4>
+                    <h4 id="ai-product-engineering-title" class="tl-title">Copilot in SharePoint: agent runtime &amp; CodeMode</h4>
                     <span class="tl-area">AI &amp; Agents</span>
                     <span class="tl-org-badge">SharePoint &amp; Copilot</span>
                   </header>
-                  <p class="tl-insight">Authorized Model Context Protocol (MCP) tool layer letting enterprise AI agents work safely across lists, attachments, views, and forms within user permissions.</p>
-                  <p class="tl-result"><span class="tl-result-label">Shipped scope</span>Built native <strong>SharePoint MCP tools</strong> for attachments, declarative view formatting, and form authoring alongside source-cited Lists Q&amp;A.</p>
+                  <p class="tl-insight">Built parts of the agent runtime for Copilot in SharePoint, including CodeMode for programmatic tool calls. Translated APIs into tool contracts that language models could follow, with predictable errors when calls failed.</p>
+                  <p class="tl-result"><span class="tl-result-label">Live data</span>Built Copilot’s formatting tool to generate HTML views of live list data. Sandboxed iframes isolate the generated HTML from the host application.</p>
 
                   <details class="tl-details">
                     <summary>Stack &amp; implementation details</summary>
                     <div class="tl-details-body">
                       <p class="tool-line">Model Context Protocol (MCP) · SharePoint Copilot · Hybrid retrieval</p>
                       <ul class="achievements">
-                        <li>Shipped permission-scoped <strong>SharePoint MCP tools</strong> for attachments, view formatting, and form authoring, alongside source-cited Lists Q&amp;A.</li>
+                        <li>Exposed attachments, formatting and form authoring through SharePoint MCP tools with typed inputs and Zod schemas.</li>
                       </ul>
                     </div>
                   </details>
@@ -330,15 +330,15 @@
                     <span class="tl-area">Extensible UI &amp; Flows</span>
                     <span class="tl-org-badge">Microsoft Lists</span>
                   </header>
-                  <p class="tl-insight">Customizable input-capture layer decoupled from internal list data, driving channel-based owner triggers and notification flows across Outlook and Teams.</p>
-                  <p class="tl-result"><span class="tl-result-label">Architecture &amp; launch</span>Led end-to-end design with a <strong>least-privilege respondent role</strong> (submit and edit own responses only) plus Outlook and Teams owner notification flows.</p>
+                  <p class="tl-insight">Led Forms for Lists from design to launch. Respondents can submit and edit their own entries without seeing the rest of the list.</p>
+                  <p class="tl-result"><span class="tl-result-label">Reuse</span>Another team extended the design to support forms linked to documents.</p>
 
                   <details class="tl-details">
                     <summary>Stack &amp; implementation details</summary>
                     <div class="tl-details-body">
                       <p class="tool-line">C# · .NET Core · React · TypeScript · Outlook &amp; Teams</p>
                       <ul class="achievements">
-                        <li>Led architecture and launch with a least-privilege respondent role (submit and edit own responses only) plus Outlook and Teams owner notifications.</li>
+                        <li>Linked each response to its source form and notified form owners through Outlook and Teams.</li>
                       </ul>
                     </div>
                   </details>
@@ -356,24 +356,24 @@
               </article>
 
               <!-- List Attachments Service -->
-              <article class="tl-entry initiative" id="list-item-attachments" style="--c: var(--c-platform);" data-domains="platform lists" aria-labelledby="list-item-attachments-title" data-bokeh>
+              <article class="tl-entry initiative" id="list-item-attachments" style="--c: var(--c-platform);" data-domains="data ai platform lists" aria-labelledby="list-item-attachments-title" data-bokeh>
                 <div class="tl-when">Shared Service</div>
                 <div class="tl-pin" aria-hidden="true"><b></b></div>
                 <div class="tl-card" data-spotlight>
                   <header class="tl-head">
-                    <h4 id="list-item-attachments-title" class="tl-title">List Attachments Service</h4>
-                    <span class="tl-area">Multi-Tenant APIs</span>
+                    <h4 id="list-item-attachments-title" class="tl-title">Attachment storage, indexing &amp; retrieval</h4>
+                    <span class="tl-area">Data pipelines</span>
                     <span class="tl-org-badge">SharePoint Data</span>
                   </header>
-                  <p class="tl-insight">Build-once shared attachment data service reused across classic uploads, modern Lists features, and AI agent workflows.</p>
-                  <p class="tl-result"><span class="tl-result-label">Platform reuse</span>Added <strong>batched REST reads</strong> for multi-item fetches—powering existing uploads, new Lists experiences, and agent file Q&amp;A with user-approved writes.</p>
+                  <p class="tl-insight">Designed a shared service for streaming uploads, storage and indexing. Built a retrieval layer that reads from separate tables so Lists can show attachments alongside their parent items.</p>
+                  <p class="tl-result"><span class="tl-result-label">AI retrieval</span>Added semantic search and file-content retrieval to Copilot and MCP. Agents can summarize documents and cite the files behind an answer, using only records the user can access.</p>
 
                   <details class="tl-details">
                     <summary>Stack &amp; implementation details</summary>
                     <div class="tl-details-body">
-                      <p class="tool-line">Shared data service · Batched REST API</p>
+                      <p class="tool-line">SharePoint REST APIs · Semantic search · MCP</p>
                       <ul class="achievements">
-                        <li>Built a shared attachment service with batched REST reads for multi-item fetches—reused by existing upload flows, new Lists features, and agent file Q&amp;A with user-approved writes.</li>
+                        <li>Improved read performance with batched requests. Required user approval before saving generated files as attachments.</li>
                       </ul>
                     </div>
                   </details>
@@ -400,16 +400,15 @@
                     <span class="tl-area">Multi-Tenant APIs · Extensible UI</span>
                     <span class="tl-org-badge">Microsoft Lists</span>
                   </header>
-                  <p class="tl-insight">Multi-tenant REST and event governance paired with declarative frontend extensibility (JSON formatting) and lazy-loaded calendar and Kanban views.</p>
-                  <p class="tl-result"><span class="tl-result-label">Scale &amp; extensibility</span>Built <strong>throttling, tenant quotas, and Kusto latency triage</strong> while moving declarative UI formatting, calendar, and Kanban views into nonblocking startup bundles.</p>
+                  <p class="tl-insight">Designed versioned REST and event APIs with tenant quotas and throttling. Led reviews with partner teams to agree on API behavior and compatibility.</p>
+                  <p class="tl-result"><span class="tl-result-label">Client performance</span>Helped cut the 95th-percentile render time for Lists from 4.5 seconds to under 2 seconds by moving optional views off the startup path.</p>
 
                   <details class="tl-details">
                     <summary>Stack &amp; implementation details</summary>
                     <div class="tl-details-body">
                       <p class="tool-line">Versioned REST &amp; event APIs · Throttling &amp; tenant quotas · Kusto · Webpack</p>
                       <ul class="achievements">
-                        <li>Designed versioned REST and event APIs with throttling, tenant quotas, and partner contract reviews.</li>
-                        <li>Built Kusto telemetry for latency and failure triage; split formatting, calendar, and Kanban views into nonblocking startup bundles.</li>
+                        <li>Loaded formatting, calendar and Kanban views on demand and preloaded shared UI code without blocking startup. Used Kusto to investigate latency and failures.</li>
                       </ul>
                     </div>
                   </details>
@@ -444,19 +443,19 @@
                 <div class="tl-pin" aria-hidden="true"><b></b></div>
                 <div class="tl-card" data-spotlight>
                   <header class="tl-head">
-                    <h4 id="ai-developer-productivity-title" class="tl-title">Agent Guardrails &amp; Parity</h4>
+                    <h4 id="ai-developer-productivity-title" class="tl-title">Evaluating agent calls and retrieval</h4>
                     <span class="tl-area">AI &amp; Agents</span>
                     <span class="tl-org-badge">Developer Velocity</span>
                   </header>
-                  <p class="tl-insight">Pre-push coding-agent guardrails and automated evaluation gates catching regressions across prompts and hybrid retrieval before merge.</p>
-                  <p class="tl-result"><span class="tl-result-label">Verification</span>Moved lint, repository guidance, and review checks <strong>before push</strong> and added LLM evals plus TypeScript/C# retrieval parity tests.</p>
+                  <p class="tl-insight">Built Python and TypeScript evaluations to check tool inputs across prompt variations and failure cases. Used the results to improve tool contracts, runtime behavior and error messages.</p>
+                  <p class="tl-result"><span class="tl-result-label">Retrieval parity</span>Added tests comparing TypeScript and C# attachment retrieval so changes in one implementation wouldn’t silently alter the results.</p>
 
                   <details class="tl-details">
                     <summary>Stack &amp; implementation details</summary>
                     <div class="tl-details-body">
-                      <p class="tool-line">Pre-push harnesses · LLM evals · TypeScript/C# parity tests</p>
+                      <p class="tool-line">Python · TypeScript · C#</p>
                       <ul class="achievements">
-                        <li>Shifted lint, repo guidance, and review before push for coding agents; added LLM evals and TypeScript/C# retrieval parity tests.</li>
+                        <li>Added repository guidance, lint checks and pre-push reviews so coding agents could fix issues before opening pull requests.</li>
                       </ul>
                     </div>
                   </details>
@@ -473,6 +472,27 @@
                     <span class="tl-area">Platform Leadership</span>
                   </header>
                   <p class="tl-insight">Coached engineers across the team on system design, production reliability, and incident response.</p>
+                </div>
+              </article>
+            </div>
+
+            <div class="tl-company timeline-item" id="blue-yonder" data-company>
+              <header class="tl-era" style="--era-c: var(--c-data);">
+                <div class="tl-era-main">
+                  <h3 class="job-company">Blue Yonder (formerly JDA Software)</h3>
+                  <p class="job-role">Software Engineer — Retail.me</p>
+                </div>
+                <div class="tl-era-meta">
+                  <span class="tl-era-dates">Nov 2017 – Feb 2018</span>
+                  <span class="job-dates">Hyderabad, India</span>
+                </div>
+              </header>
+              <article class="tl-entry initiative" style="--c: var(--c-data);" data-domains="data" aria-labelledby="retail-title" data-bokeh>
+                <div class="tl-when">Analytics</div>
+                <div class="tl-pin" aria-hidden="true"><b></b></div>
+                <div class="tl-card tl-card-compact" data-spotlight>
+                  <h4 class="tl-title" id="retail-title">Retail inventory planning</h4>
+                  <p class="tl-insight">Profiled BigQuery queries and added service alerts for retail inventory planning on Google Cloud using Python and SQL.</p>
                 </div>
               </article>
             </div>
@@ -506,16 +526,16 @@
                     <span class="tl-area">Data Pipelines</span>
                     <span class="tl-org-badge">Integrator.io</span>
                   </header>
-                  <p class="tl-insight">Decoupled multi-stage sync engine separating ingestion, transformation, and delivery workers for high-volume SaaS integrations.</p>
-                  <p class="tl-result"><span class="tl-result-label">Scale &amp; resilience</span>Processed <strong>millions of records daily</strong> with idempotency, ordering, backpressure, circuit breakers, and dead-letter queues for Salesforce, NetSuite, and Zendesk.</p>
+                  <p class="tl-insight">Designed a Node.js sync engine that processed millions of records daily. Separate workers handled ingestion, transformation and delivery so each stage could run independently.</p>
+                  <p class="tl-result"><span class="tl-result-label">Recovery</span>Coordinated workers to slow ingestion under load and resume interrupted work when downstream APIs recovered.</p>
 
                   <details class="tl-details">
                     <summary>Stack &amp; implementation details</summary>
                     <div class="tl-details-body">
                       <p class="tool-line">Node.js · Kafka · RabbitMQ · Redis · MongoDB</p>
                       <ul class="achievements">
-                        <li>Designed a decoupled sync engine processing <strong>millions of records daily</strong> across independent ingestion, transform, and delivery workers.</li>
-                        <li>Built idempotency, ordering, backpressure, circuit breakers, and dead-letter queues for Salesforce, NetSuite, and Zendesk connectors.</li>
+                        <li>Handled duplicate and out-of-order events, retries, circuit breakers and dead-letter queues.</li>
+                        <li>Implemented API authentication and mapped records across Salesforce, NetSuite and Zendesk.</li>
                       </ul>
                     </div>
                   </details>
@@ -541,11 +561,11 @@
                   </span>
                   <div class="tl-era-main">
                     <h3 id="oracle-india-title" class="job-company">Oracle India</h3>
-                    <p class="job-role">Member of Technical Staff &amp; Intern — Communications UIM</p>
+                    <p class="job-role">Member of Technical Staff — Unified Inventory Management</p>
                   </div>
                 </div>
                 <div class="tl-era-meta">
-                  <span class="tl-era-dates">2011 – 2014</span>
+                  <span class="tl-era-dates">Jun 2012 – Dec 2014</span>
                   <span class="job-dates">Hyderabad, India</span>
                 </div>
               </header>
@@ -587,7 +607,7 @@
                 <div class="tl-pin" aria-hidden="true"><b></b></div>
                 <div class="tl-card tl-card-compact" data-spotlight>
                   <header class="tl-head">
-                    <h4 id="software-engineering-internship-title" class="tl-title">Software Engineering Internship</h4>
+                    <h4 id="software-engineering-internship-title" class="tl-title">Software Engineering Intern</h4>
                     <span class="tl-area">Automation</span>
                     <span class="tl-org-badge">Oracle India</span>
                   </header>
@@ -613,13 +633,13 @@
           <h2 id="skills" class="resume-section-title" data-reveal>Technical Skills</h2>
           <dl class="skills-matrix">
             <div class="skill-group" data-bokeh>
-              <dt>Platform and cloud</dt>
+              <dt>Data and platforms</dt>
               <dd>
                 <span class="skill-chip">Distributed systems</span>
                 <span class="skill-chip">Multi-tenant APIs</span>
                 <span class="skill-chip">Throttling &amp; quotas</span>
                 <span class="skill-chip">Event-driven processing</span>
-                <span class="skill-chip">Observability &amp; Kusto</span>
+                <span class="skill-chip">Azure Data Explorer (KQL)</span>
                 <span class="skill-chip">Google Cloud</span>
                 <span class="skill-chip">BigQuery</span>
                 <span class="skill-chip">Kafka</span>
@@ -631,7 +651,6 @@
             <div class="skill-group" data-bokeh>
               <dt>Languages and frameworks</dt>
               <dd>
-                <span class="skill-chip">Go</span>
                 <span class="skill-chip">C#</span>
                 <span class="skill-chip">.NET Core</span>
                 <span class="skill-chip">TypeScript</span>
@@ -650,9 +669,10 @@
                 <span class="skill-chip">Agent tool calling</span>
                 <span class="skill-chip">Hybrid retrieval</span>
                 <span class="skill-chip">LLM evals</span>
-                <span class="skill-chip">Lint &amp; pre-commit checks</span>
-                <span class="skill-chip">Pre-push review</span>
-                <span class="skill-chip">Repository agent skills</span>
+                <span class="skill-chip">Semantic search</span>
+                <span class="skill-chip">Zod</span>
+                <span class="skill-chip">Parity testing</span>
+                <span class="skill-chip">Coding-agent workflows</span>
               </dd>
             </div>
           </dl>
@@ -666,8 +686,7 @@
               <h3 class="edu-school">Birla Institute of Technology and Science, Pilani</h3>
               <span class="job-dates">2008 – 2012 · Goa, India</span>
             </div>
-            <p>M.Sc. (Technology) in Information Systems (B.E. equivalent) · CGPA: 7.96 / 10.0</p>
-            <p>Selected coursework: Distributed Systems, Computer Networking.</p>
+            <p>M.Sc. (Technology) in Information Systems</p>
           </div>
         </section>
       </div>
@@ -699,6 +718,6 @@
     </svg>
   </button>
 
-  <script src="../motion.js?v=20261215-3" defer></script>
+  <script src="../motion.js?v=20261224" defer></script>
 </body>
 </html>

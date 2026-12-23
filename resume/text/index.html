@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <meta name="description" content="Prashanth Kalaga's text-only resume: production AI agents, distributed systems, and cloud platforms at Microsoft, Celigo, and Oracle.">
+  <meta name="description" content="Prashanth Kalaga's text-only resume: data pipelines, AI agents and distributed systems at Microsoft, Celigo and Oracle.">
   <title>Prashanth Kalaga - Staff Software Engineer Resume</title>
   <link rel="canonical" href="https://pkalaga.github.io/resume/text/">
   <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
@@ -190,20 +190,21 @@
       .resume-toolbar, .skip-link { display: none; }
     }
   </style>
+  <link rel="stylesheet" href="../../sunset.css" media="screen">
 </head>
-<body>
+<body class="text-resume">
   <a class="skip-link" href="#content">Skip to resume</a>
   <nav class="resume-toolbar" aria-label="Resume format">
     <a href="../../">Portfolio</a>
     <a href="../">Interactive resume</a>
     <a href="./" aria-current="page">Text-only</a>
-    <a href="../platform-ai.pdf?v=20261223-staff" download="Prashanth_Kalaga_Staff_Resume.pdf">Download PDF</a>
+    <a href="../platform-ai.pdf?v=20261224" download="Prashanth_Kalaga_Staff_Resume.pdf">Download PDF</a>
   </nav>
   <main id="content" tabindex="-1">
     <div class="page">
       <header>
         <h1>Prashanth Kalaga</h1>
-        <p class="headline">Staff Software Engineer | Platforms &amp; Applied AI</p>
+        <p class="headline">Staff Software Engineer | Data &amp; AI Pipeline Engineering</p>
         <p class="contact">
           Hyderabad, India | Open to international relocation<br>
           <a href="mailto:prashanth.kalaga@gmail.com">prashanth.kalaga@gmail.com</a>
@@ -217,12 +218,11 @@
       <section>
         <h2>Professional Summary</h2>
         <p>
-          Software engineer with 14+ years building cloud services and integration
-          platforms at Microsoft, Celigo, and Oracle. At Microsoft, led Forms for
-          Lists from design to launch and built production AI agents, tool runtimes,
-          and shared attachment services. Work spans cross-team API design,
-          reliability, and client performance, with hands-on engineering
-          in TypeScript, C#, and Python.
+          Software engineer with 14+ years building distributed systems and data
+          pipelines. At Microsoft, shipped List Agent and built the services that
+          let Copilot find, read and cite SharePoint files within each user's
+          permissions. At Celigo, designed a sync engine that moved millions of
+          records a day between business applications.
         </p>
       </section>
 
@@ -235,37 +235,42 @@
           <p class="progression">Joined as Software Engineer II; promoted in 2021 and 2024.</p>
           <ul>
             <li>
-              Built agent-runtime and tool capabilities for Copilot in SharePoint,
-              including CodeMode for programmatic tool calling. Designed API-to-tool
-              contracts that LLMs could interpret, with predictable failure modes.
+              Shipped List Agent to gather and parse data, build list schemas and
+              resolve naming conflicts and creation errors automatically.
             </li>
             <li>
-              Shipped List Agent to production to build list schemas, gather and
-              parse data, and resolve naming conflicts and creation failures.
-              Automated the setup workflow rather than requiring users to
-              configure and troubleshoot each step.
+              Built the Excel import pipeline for Microsoft Lists. Sped up workbook
+              parsing and kept imported rows consistent with the new list schema
+              on large imports.
             </li>
             <li>
-              Built Excel-to-list creation so users could turn uploaded workbooks
-              into populated lists. Improved parsing speed and automated ingestion,
-              addressing scale and consistency across list creation and data import.
+              Designed a shared attachment service for streaming uploads, storage
+              and indexing. Built a retrieval layer that reads from separate tables
+              so Lists can display attachments alongside their parent items.
             </li>
             <li>
-              Led Forms for Lists from design to launch, giving respondents
-              submission and edit access without exposing the underlying list.
-              Built response/form associations and Outlook/Teams notifications;
-              another team later extended the design for document-linked forms.
+              Added semantic search and file-content retrieval to Copilot and
+              SharePoint Model Context Protocol (MCP) tools. Improved retrieval
+              speed while restricting summaries and cited answers to files the
+              user could access.
             </li>
             <li>
-              Designed a shared attachment service for Microsoft Lists, addressing
-              storage, indexing, and streaming uploads. Built a retrieval layer
-              across separate attachment and list tables so the frontend could
-              load attachments alongside list data.
+              Built parts of the agent runtime for Copilot in SharePoint, including
+              CodeMode for programmatic tool calls. Translated APIs into tool
+              contracts that language models could follow, with predictable errors
+              when calls failed.
             </li>
             <li>
-              Improved retrieval speed while preserving users' access permissions.
-              Extended attachments into Copilot and MCP with semantic search and
-              file-content retrieval for summarization and source-cited Q&amp;A.
+              Built Python and TypeScript evaluations for tool calls across varied
+              prompts and failure cases. Added parity tests comparing TypeScript
+              and C# attachment retrieval and used failures to refine tool contracts,
+              error messages and runtime behavior.
+            </li>
+            <li>
+              Led Forms for Lists from design to launch. Respondents can submit and
+              edit their own entries without seeing the rest of the list. Linked
+              responses to forms and notified owners through Outlook and Teams.
+              Another team extended the design to support document-linked forms.
             </li>
             <li>
               Built Copilot's formatting tool to generate HTML-driven views over
@@ -283,12 +288,6 @@
               quotas. Led contract reviews with partner teams to agree on API
               behavior and compatibility. Mentored engineers on system design,
               reliability, and incident response.
-            </li>
-            <li>
-              Improved tool reliability using Python/TypeScript evaluation harnesses
-              and TypeScript/C# retrieval parity tests. Tested prompt variations and
-              failure cases to refine tool contracts, error messages, and runtime
-              behavior.
             </li>
           </ul>
         </article>
@@ -370,8 +369,8 @@
           Azure Data Explorer (KQL).
         </p>
         <p>
-          <strong>Applied AI and developer tooling:</strong> MCP, Zod, hybrid
-          retrieval, agent tool calling, LLM evaluations, parity testing,
+          <strong>Applied AI and developer tooling:</strong> MCP, Zod, semantic
+          search, hybrid retrieval, agent tool calling, LLM evaluations, parity testing,
           coding-agent workflows.
         </p>
       </section>

@@ -1,44 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <title>Prashanth Kalaga — Data &amp; AI Pipeline Engineering</title>
   <defs>
-    <pattern id="bp" width="48" height="48" patternUnits="userSpaceOnUse">
-      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="rgba(56,189,248,0.11)" stroke-width="1"/>
+    <pattern id="dots" width="8" height="8" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="1.6" fill="#d36a35" opacity=".23"/>
     </pattern>
-    <radialGradient id="g1" cx="16%" cy="14%" r="58%">
-      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.32"/>
-      <stop offset="100%" stop-color="#070d1c" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="g2" cx="56%" cy="8%" r="50%">
-      <stop offset="0%" stop-color="#2dd4bf" stop-opacity="0.22"/>
-      <stop offset="100%" stop-color="#070d1c" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="g3" cx="88%" cy="24%" r="52%">
-      <stop offset="0%" stop-color="#a78bfa" stop-opacity="0.24"/>
-      <stop offset="100%" stop-color="#070d1c" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="bar" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#38bdf8"/>
-      <stop offset="52%" stop-color="#2dd4bf"/>
-      <stop offset="100%" stop-color="#a78bfa"/>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#f97559"/>
+      <stop offset="1" stop-color="#ffe067"/>
     </linearGradient>
   </defs>
-  <rect width="1200" height="630" fill="#070d1c"/>
-  <rect width="1200" height="630" fill="url(#bp)"/>
-  <rect width="1200" height="630" fill="url(#g1)"/>
-  <rect width="1200" height="630" fill="url(#g2)"/>
-  <rect width="1200" height="630" fill="url(#g3)"/>
-  <rect x="0" y="0" width="1200" height="5" fill="url(#bar)"/>
-  <rect x="76" y="84" width="44" height="44" rx="11" fill="rgba(56,189,248,0.12)" stroke="rgba(56,189,248,0.45)" stroke-width="1.5"/>
-  <circle cx="98" cy="106" r="11.5" fill="none" stroke="rgba(245,249,255,0.28)" stroke-width="2"/>
-  <path d="M98 106L98 94.5M98 106L88.04 111.75M98 106L107.96 111.75" fill="none" stroke="rgba(245,249,255,0.68)" stroke-width="2.1" stroke-linecap="round"/>
-  <circle cx="98" cy="94.5" r="3.4" fill="#38bdf8"/>
-  <circle cx="88.04" cy="111.75" r="3.4" fill="#2dd4bf"/>
-  <circle cx="107.96" cy="111.75" r="3.4" fill="#a78bfa"/>
-  <circle cx="98" cy="106" r="3.7" fill="#f5f9ff"/>
-  <text x="140" y="112" font-family="ui-monospace, Menlo, monospace" font-size="18" letter-spacing="2" fill="#93add6">SENIOR SOFTWARE ENGINEER · MICROSOFT · HYDERABAD</text>
-  <text x="76" y="256" font-family="system-ui, -apple-system, sans-serif" font-size="84" font-weight="700" letter-spacing="-3" fill="#f5f9ff">Prashanth Kalaga</text>
-  <text x="76" y="330" font-family="system-ui, -apple-system, sans-serif" font-size="32" font-weight="500" fill="#d0def4">Building distributed systems, cloud platforms, and web apps.</text>
-  <text x="76" y="394" font-family="system-ui, -apple-system, sans-serif" font-size="24" fill="#93add6">Multi-Tenant Cloud APIs · Data Pipelines · Web Apps · Permission-Safe AI Tools</text>
-  <line x1="76" y1="490" x2="1124" y2="490" stroke="url(#bar)" stroke-opacity="0.45" stroke-width="1.5"/>
-  <text x="76" y="544" font-family="ui-monospace, Menlo, monospace" font-size="22" fill="#38bdf8">https://pkalaga.github.io</text>
-  <text x="860" y="544" font-family="ui-monospace, Menlo, monospace" font-size="22" fill="#93add6">github.com/pKalaga</text>
+  <rect width="1200" height="630" fill="#25172b"/>
+  <rect x="52" y="55" width="1120" height="550" fill="#f97559"/>
+  <rect x="40" y="40" width="1120" height="550" fill="#fff0ca" stroke="#110f21" stroke-width="10"/>
+  <path d="M805 45H1155V585H805Z" fill="url(#sky)"/>
+  <circle cx="975" cy="263" r="124" fill="#fff0ca"/>
+  <path d="M805 585V369H842V304H894V390H926V235H982V418H1026V335H1091V375H1155V585Z" fill="#25172b"/>
+  <path d="M805 45V585" stroke="#110f21" stroke-width="10"/>
+  <rect x="45" y="45" width="1110" height="540" fill="url(#dots)"/>
+  <g font-family="Impact, sans-serif" font-weight="900" font-size="98" fill="#110f21">
+    <text x="90" y="196">PRASHANTH</text>
+    <text x="90" y="297">KALAGA</text>
+  </g>
+  <text x="90" y="390" font-family="sans-serif" font-weight="700" font-size="37" fill="#110f21">Data &amp; AI Pipeline Engineering</text>
+  <rect x="90" y="455" width="345" height="70" fill="#7ee6cf" stroke="#110f21" stroke-width="5"/>
+  <text x="115" y="500" font-family="monospace" font-size="28" fill="#110f21">pkalaga.github.io</text>
 </svg>

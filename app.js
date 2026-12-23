@@ -323,13 +323,13 @@
     whoami() {
       appendLine('<span class="accent-blue">Prashanth Kalaga</span> — Senior Software Engineer @ Microsoft');
       appendLine('Location   : Hyderabad, India');
-      appendLine('Focus      : Distributed systems, cloud platforms, and web apps');
+      appendLine('Focus      : Data pipelines, document retrieval and AI agents');
     },
     resume() {
       appendLine('<a href="resume/">Open the interactive resume →</a>');
     },
     print() {
-      appendLine('<a href="resume/platform-ai.pdf" download="Prashanth_Kalaga_Resume.pdf">Download latest resume (PDF)</a>');
+      appendLine('<a href="resume/platform-ai.pdf?v=20261224" download="Prashanth_Kalaga_Staff_Resume.pdf">Download latest resume (PDF)</a>');
     },
     notes() {
       if (!notesIndex.length) {
@@ -476,7 +476,7 @@
       openShell();
     } else if (e.key === 'p') {
       e.preventDefault();
-      window.location.assign('resume/platform-ai.pdf');
+      window.location.assign('resume/platform-ai.pdf?v=20261224');
     } else if (e.key === '1') {
       document.getElementById('work')?.scrollIntoView({ behavior: 'smooth' });
     } else if (e.key === '2') {
