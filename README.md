@@ -4,7 +4,8 @@ Personal portfolio, interactive resume, and engineering notes for **Prashanth Ka
 
 ## Features
 
-- **Interactive resume** (`/resume/`) with a scroll-lit career timeline, scroll-spy section rail, print layout, and PDF downloads (`Prashanth_Kalaga_Resume_V2.pdf` and `ai-agents.pdf`).
+- **Interactive resume** (`/resume/`) with a scroll-lit career timeline, scroll-spy section rail, print layout, and PDF downloads (`platform-ai.pdf` and `ai-agents.pdf`).
+- **Text-only resume** (`/resume/text/`) with the Staff-focused resume, self-hosted CMU Serif fonts, a two-page print layout, and a PDF download. Switch formats from the homepage or resume navigation; no JavaScript is required for the text view.
 - **Scroll choreography** (`motion.js`) with staggered reveals, sticky stacking work cards, continuous skills marquee, reading progress bar, circular scroll-to-top ring, and pointer-spotlight cards, honoring `prefers-reduced-motion`.
 - **Zero-build Markdown notes** (`notes/posts/*.md` and `notes/index.json`) rendered directly in the browser.
 - **On-demand command shell** (press `/` or `Cmd+K`, or click `Terminal` in the footer) with Tab autocomplete, history, and quick-command chips (`whoami`, `resume`, `notes`, `read <slug>`, `projects`, `oss`, `stack`, `print`, `theme`).
@@ -23,3 +24,5 @@ GitHub Pages deploys from `main`.
 ## Updating Resume Experience
 
 Update `resume/index.html` and the two public PDFs in `resume/` from the [profile resume files](https://github.com/pKalaga/pKalaga/tree/main/resume). Keep the shared header, `theme.js`, and `motion.js` links intact. Change the selected work cards in `index.html` only when a highlight changes.
+
+Keep `resume/text/index.html` and `resume/platform-ai.pdf` in sync when updating the text-only resume. The CMU fonts and their SIL Open Font License are in `resume/text/fonts/`; keep the format navigation out of the print layout.

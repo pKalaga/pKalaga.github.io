@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="Prashanth Kalaga's text-only resume: production AI agents, distributed systems, and cloud platforms at Microsoft, Celigo, and Oracle.">
+  <title>Prashanth Kalaga - Staff Software Engineer Resume</title>
+  <link rel="canonical" href="https://pkalaga.github.io/resume/text/">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <style>
+    @font-face {
+      font-family: "CMU Serif";
+      src: url("fonts/cmunrm.ttf") format("truetype");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "CMU Serif";
+      src: url("fonts/cmunbx.ttf") format("truetype");
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "CMU Serif";
+      src: url("fonts/cmunti.ttf") format("truetype");
+      font-weight: 400;
+      font-style: italic;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "CMU Serif";
+      src: url("fonts/cmunbi.ttf") format("truetype");
+      font-weight: 700;
+      font-style: italic;
+      font-display: swap;
+    }
+    @page {
+      size: A4;
+      margin: 15mm 17mm;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: #202020;
+      background: #fff;
+      font-family: "CMU Serif", serif;
+      font-size: 11pt;
+      line-height: 1.28;
+      font-synthesis: none;
+      font-variant-ligatures: none;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    h1, h2, h3, p { margin: 0; }
+    h1 {
+      font-size: 25pt;
+      line-height: 1.1;
+      font-weight: 700;
+    }
+    .headline {
+      margin-top: 5pt;
+      font-size: 12pt;
+    }
+    .contact {
+      margin-top: 5pt;
+      font-size: 10pt;
+      line-height: 1.4;
+    }
+    a { color: inherit; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    a:focus-visible {
+      outline: 2px solid #185abc;
+      outline-offset: 4px;
+    }
+    .skip-link {
+      position: absolute;
+      top: 8px;
+      left: -10000px;
+      padding: 8px 12px;
+      background: #fff;
+      color: #202020;
+      font-family: system-ui, sans-serif;
+    }
+    .skip-link:focus { left: 8px; }
+    .resume-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid #d6d6d6;
+      font-family: system-ui, sans-serif;
+      font-size: 13px;
+      line-height: 1.4;
+    }
+    .resume-toolbar a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 9px 12px;
+      border: 1px solid #b8b8b8;
+      border-radius: 6px;
+      text-decoration: none;
+    }
+    .resume-toolbar a:not([aria-current]):hover { background: #f0f0f0; }
+    .resume-toolbar a[aria-current="page"] {
+      color: #fff;
+      background: #202020;
+      border-color: #202020;
+    }
+    header {
+      padding-bottom: 10pt;
+      border-bottom: 0.6pt solid #767676;
+    }
+    section { margin-top: 11pt; }
+    h2 {
+      margin-bottom: 6pt;
+      font-size: 11pt;
+      line-height: 1.2;
+      font-weight: 700;
+      letter-spacing: 0.65pt;
+      text-transform: uppercase;
+      break-after: avoid;
+    }
+    h3 {
+      font-size: 11.6pt;
+      line-height: 1.25;
+      font-weight: 700;
+      break-after: avoid;
+    }
+    .role {
+      margin-top: 2pt;
+      font-weight: 700;
+      break-after: avoid;
+    }
+    .dates {
+      margin-top: 1pt;
+      font-size: 10.4pt;
+      font-style: italic;
+      break-after: avoid;
+    }
+    .progression {
+      margin-top: 4pt;
+      font-size: 10.3pt;
+    }
+    ul {
+      margin: 5pt 0 0;
+      padding-left: 13pt;
+    }
+    li {
+      padding-left: 1pt;
+      margin-bottom: 4.5pt;
+      break-inside: avoid;
+      orphans: 2;
+      widows: 2;
+    }
+    li:last-child { margin-bottom: 0; }
+    .job { margin-top: 11pt; }
+    .job:first-of-type { margin-top: 0; }
+    .page + .page { break-before: page; }
+    .page-two-title {
+      margin-bottom: 11pt;
+      padding-bottom: 6pt;
+      border-bottom: 0.6pt solid #a0a0a0;
+      font-size: 10.4pt;
+    }
+    .skills p { margin-top: 4pt; }
+    .education p { margin-top: 2pt; }
+    @media screen {
+      body {
+        max-width: 210mm;
+        margin: 24px auto;
+        padding: 20px clamp(20px, 5vw, 17mm);
+        font-size: 16px;
+        line-height: 1.45;
+        overflow-wrap: break-word;
+      }
+      .page + .page {
+        margin-top: 30px;
+        padding-top: 25px;
+        border-top: 1px solid #ccc;
+      }
+    }
+    @media print {
+      .resume-toolbar, .skip-link { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to resume</a>
+  <nav class="resume-toolbar" aria-label="Resume format">
+    <a href="../../">Portfolio</a>
+    <a href="../">Interactive resume</a>
+    <a href="./" aria-current="page">Text-only</a>
+    <a href="../platform-ai.pdf?v=20261223-staff" download="Prashanth_Kalaga_Staff_Resume.pdf">Download PDF</a>
+  </nav>
+  <main id="content" tabindex="-1">
+    <div class="page">
+      <header>
+        <h1>Prashanth Kalaga</h1>
+        <p class="headline">Staff Software Engineer | Platforms &amp; Applied AI</p>
+        <p class="contact">
+          Hyderabad, India | Open to international relocation<br>
+          <a href="mailto:prashanth.kalaga@gmail.com">prashanth.kalaga@gmail.com</a>
+          | +91-8977129242 |
+          <a href="https://www.linkedin.com/in/prashanth-kalaga">LinkedIn</a> |
+          <a href="https://github.com/pKalaga">github.com/pKalaga</a> |
+          <a href="https://pkalaga.github.io/">pkalaga.github.io</a>
+        </p>
+      </header>
+
+      <section>
+        <h2>Professional Summary</h2>
+        <p>
+          Software engineer with 14+ years building cloud services and integration
+          platforms at Microsoft, Celigo, and Oracle. At Microsoft, led Forms for
+          Lists from design to launch and built production AI agents, tool runtimes,
+          and shared attachment services. Work spans cross-team API design,
+          reliability, and client performance, with hands-on engineering
+          in TypeScript, C#, and Python.
+        </p>
+      </section>
+
+      <section>
+        <h2>Professional Experience</h2>
+        <article class="job">
+          <h3>Microsoft India | Hyderabad, India</h3>
+          <p class="role">Senior Software Engineer - SharePoint &amp; Microsoft Lists</p>
+          <p class="dates">Feb 2018 - Present</p>
+          <p class="progression">Joined as Software Engineer II; promoted in 2021 and 2024.</p>
+          <ul>
+            <li>
+              Built agent-runtime and tool capabilities for Copilot in SharePoint,
+              including CodeMode for programmatic tool calling. Designed API-to-tool
+              contracts that LLMs could interpret, with predictable failure modes.
+            </li>
+            <li>
+              Shipped List Agent to production to build list schemas, gather and
+              parse data, and resolve naming conflicts and creation failures.
+              Automated the setup workflow rather than requiring users to
+              configure and troubleshoot each step.
+            </li>
+            <li>
+              Built Excel-to-list creation so users could turn uploaded workbooks
+              into populated lists. Improved parsing speed and automated ingestion,
+              addressing scale and consistency across list creation and data import.
+            </li>
+            <li>
+              Led Forms for Lists from design to launch, giving respondents
+              submission and edit access without exposing the underlying list.
+              Built response/form associations and Outlook/Teams notifications;
+              another team later extended the design for document-linked forms.
+            </li>
+            <li>
+              Designed a shared attachment service for Microsoft Lists, addressing
+              storage, indexing, and streaming uploads. Built a retrieval layer
+              across separate attachment and list tables so the frontend could
+              load attachments alongside list data.
+            </li>
+            <li>
+              Improved retrieval speed while preserving users' access permissions.
+              Extended attachments into Copilot and MCP with semantic search and
+              file-content retrieval for summarization and source-cited Q&amp;A.
+            </li>
+            <li>
+              Built Copilot's formatting tool to generate HTML-driven views over
+              live list data. Used sandboxed iframes to support richer presentation
+              while isolating generated HTML from the host application.
+            </li>
+            <li>
+              Helped the team cut <strong>P95 Lists render time from 4.5 seconds
+              to under 2 seconds</strong>. Moved formatting, calendar, and Kanban
+              views into lazy-loaded bundles and preloaded shared UI code without
+              blocking startup.
+            </li>
+            <li>
+              Designed versioned REST and event APIs with throttling and tenant
+              quotas. Led contract reviews with partner teams to agree on API
+              behavior and compatibility. Mentored engineers on system design,
+              reliability, and incident response.
+            </li>
+            <li>
+              Improved tool reliability using Python/TypeScript evaluation harnesses
+              and TypeScript/C# retrieval parity tests. Tested prompt variations and
+              failure cases to refine tool contracts, error messages, and runtime
+              behavior.
+            </li>
+          </ul>
+        </article>
+      </section>
+    </div>
+
+    <div class="page">
+      <p class="page-two-title"><strong>Prashanth Kalaga</strong> | Professional Experience, continued</p>
+
+      <article class="job">
+        <h3>Blue Yonder (formerly JDA Software) | Hyderabad, India</h3>
+        <p class="role">Software Engineer - Retail.me</p>
+        <p class="dates">Nov 2017 - Feb 2018</p>
+        <ul>
+          <li>
+            Profiled BigQuery queries and added service alerts for retail
+            inventory-planning workloads on Google Cloud, using Python and SQL.
+          </li>
+        </ul>
+      </article>
+
+      <article class="job">
+        <h3>Celigo | Hyderabad, India</h3>
+        <p class="role">Software Development Engineer - Integrator.io</p>
+        <p class="dates">Jan 2015 - Oct 2017</p>
+        <ul>
+          <li>
+            Designed a Node.js sync engine processing <strong>millions of records
+            daily</strong>. Separated ingestion, transformation, and delivery so
+            the stages could run independently.
+          </li>
+          <li>
+            Implemented idempotent and ordered event processing, retries, circuit
+            breakers, and dead-letter queues to recover from downstream API
+            failures. Coordinated concurrent workers to slow ingestion under load
+            and resume interrupted work.
+          </li>
+          <li>
+            Built Salesforce, NetSuite, and Zendesk integrations, handling API
+            authentication and mapping records across different data models.
+            Worked with Kafka, RabbitMQ, Redis, and MongoDB.
+          </li>
+        </ul>
+      </article>
+
+      <article class="job">
+        <h3>Oracle India | Hyderabad, India</h3>
+        <p class="role">Member of Technical Staff - Unified Inventory Management</p>
+        <p class="dates">Jun 2012 - Dec 2014</p>
+        <ul>
+          <li>
+            Built Java inventory services with relational data models and
+            transactional consistency on Oracle WebLogic.
+          </li>
+          <li>
+            Designed versioned APIs and reusable plugins for integrating
+            third-party network equipment.
+          </li>
+        </ul>
+        <p class="role" style="margin-top: 7pt;">Software Engineering Intern</p>
+        <p class="dates">Jul 2011 - Dec 2011</p>
+        <ul>
+          <li>
+            Automated deployments and added integration tests, cutting a
+            multi-hour manual deployment process to minutes.
+          </li>
+        </ul>
+      </article>
+
+      <section class="skills">
+        <h2>Technical Skills</h2>
+        <p>
+          <strong>Languages and frameworks:</strong> TypeScript, JavaScript,
+          C#, .NET Core, Python, Java, SQL, React, Node.js.
+        </p>
+        <p>
+          <strong>Platforms and data:</strong> Distributed systems, REST and event
+          APIs, Kafka, RabbitMQ, Redis, MongoDB, Google Cloud, BigQuery,
+          Azure Data Explorer (KQL).
+        </p>
+        <p>
+          <strong>Applied AI and developer tooling:</strong> MCP, Zod, hybrid
+          retrieval, agent tool calling, LLM evaluations, parity testing,
+          coding-agent workflows.
+        </p>
+      </section>
+
+      <section class="education">
+        <h2>Education</h2>
+        <p><strong>Birla Institute of Technology and Science, Pilani</strong> | Goa, India</p>
+        <p>M.Sc. (Technology) in Information Systems | 2008 - 2012</p>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
