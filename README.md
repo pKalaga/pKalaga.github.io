@@ -10,7 +10,7 @@ Personal portfolio, interactive resume, and engineering notes for **Prashanth Ka
 - **Selected work** links directly to resume milestones. Project links, expandable contributions and engineering notes follow.
 - **Zero-build Markdown notes** (`notes/posts/*.md` and `notes/index.json`) rendered directly in the browser.
 - **On-demand command shell** (press `/` or `Cmd+K`, or click `Terminal` in the footer) with Tab autocomplete, history, and quick-command chips (`whoami`, `resume`, `notes`, `read <slug>`, `projects`, `oss`, `stack`, `print`, `theme`).
-- **Theme switcher** (`theme.js`) remembers Sunset dark (default), Sunset light or Minimalism across `/` and `/resume/`. Use the header menu, press `t` to cycle, or run `theme minimal` in the portfolio shell.
+- **Theme switcher** (`theme.js`) remembers Light, Dark (default) or Minimal across `/` and `/resume/`. Use the header menu, press `t` to cycle, or run `theme minimal` in the portfolio shell.
 
 ## Publishing a New Learning Note
 

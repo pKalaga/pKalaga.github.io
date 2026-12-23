@@ -2,9 +2,9 @@
   const root = document.documentElement;
   const storageKey = 'pkalaga-theme';
   const choices = {
-    dark: { label: 'Sunset dark', color: '#25172b' },
-    light: { label: 'Sunset light', color: '#fff0d8' },
-    minimal: { label: 'Minimalism', color: '#ffffff' },
+    light: { label: 'Light', color: '#fff0d8' },
+    dark: { label: 'Dark', color: '#25172b' },
+    minimal: { label: 'Minimal', color: '#ffffff' },
   };
   const themes = Object.keys(choices);
   let theme = 'dark';
