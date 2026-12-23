@@ -10,7 +10,6 @@
   const heroName = document.querySelector('.hero-name');
   const ambient = document.querySelector('.ambient');
   const scrollCue = document.querySelector('.scroll-cue');
-  const stackItems = Array.from(document.querySelectorAll('.stack-item'));
   const timeline = document.querySelector('.timeline');
   const timelineItems = Array.from(document.querySelectorAll('.timeline-item'));
   const initiatives = Array.from(document.querySelectorAll('.initiative'));
@@ -125,22 +124,6 @@
     if (ambient && !reducedMotion) {
       const drift = Math.min(scrollY * 0.08, 140);
       ambient.style.transform = `translate3d(0, ${(-drift).toFixed(1)}px, 0)`;
-    }
-
-    if (stackItems.length) {
-      const allowStack = !reducedMotion && window.innerWidth > 720;
-      stackItems.forEach((item, idx) => {
-        const next = stackItems[idx + 1];
-        if (!allowStack || !next) {
-          item.style.setProperty('--stack-depth', '0');
-          return;
-        }
-        const rect = item.getBoundingClientRect();
-        const nextRect = next.getBoundingClientRect();
-        const overlap = rect.bottom - nextRect.top;
-        const depth = Math.max(0, Math.min(1, overlap / Math.max(140, rect.height * 0.85)));
-        item.style.setProperty('--stack-depth', depth.toFixed(4));
-      });
     }
 
     if (timeline) {

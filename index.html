@@ -23,9 +23,9 @@
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <link rel="icon" type="image/svg+xml" href="favicon.svg?v=20261224" />
-  <link rel="stylesheet" href="styles.css?v=20261215-3" />
-  <link rel="stylesheet" href="sunset.css" media="screen" />
-  <script src="theme.js?v=20261224"></script>
+  <link rel="stylesheet" href="styles.css?v=20261224-2" />
+  <link rel="stylesheet" href="sunset.css?v=20261224-2" media="screen" />
+  <script src="theme.js?v=20261224-2"></script>
 
   <script type="application/ld+json">
   {
@@ -70,15 +70,11 @@
 
       <div class="topbar-actions">
         <button class="icon-btn" type="button" data-open-shell aria-label="Open interactive command shell" title="Open command shell (/)">&gt;_</button>
-        <button class="icon-btn" type="button" data-theme-toggle aria-pressed="true" aria-label="Switch to light theme" hidden>
-          <svg class="theme-icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/>
-          </svg>
-          <svg class="theme-icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="4"/>
-            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/>
-          </svg>
-        </button>
+        <select class="icon-btn" data-theme-switcher aria-label="Theme" title="Change theme (t)" hidden>
+          <option value="dark">Sunset dark</option>
+          <option value="light">Sunset light</option>
+          <option value="minimal">Minimalism</option>
+        </select>
       </div>
     </div>
   </header>
@@ -88,315 +84,73 @@
     <section id="top" class="hero poster">
       <div class="portrait no-print">
         <img src="portraits/sunset.webp" width="840" height="909" alt="Illustration of Prashanth Kalaga at sunset in Hyderabad" />
+        <img class="studio" src="portraits/studio.webp" loading="lazy" width="769" height="960" alt="Prashanth Kalaga" />
       </div>
       <div class="poster-copy">
         <h1 class="hero-name hero-enter">Prashanth <span>Kalaga</span></h1>
-        <p class="hero-tagline hero-enter">I build data pipelines for AI agents.</p>
-        <p class="hero-summary hero-enter">At Microsoft, I work on how SharePoint and Lists import data, index files and retrieve the right sources for Copilot without crossing permission boundaries.</p>
+        <p class="hero-tagline hero-enter">I build data pipelines and AI agents at Microsoft.</p>
         <div id="resume" class="btn-row hero-actions hero-enter no-print">
-          <a class="btn btn-primary" href="#work">Explore work <span aria-hidden="true">→</span></a>
-          <a class="btn btn-secondary" href="resume/">Interactive resume</a>
-          <a class="btn btn-secondary" href="resume/text/">Text-only resume</a>
-        </div>
-        <div class="quiet-links no-print">
-          <a href="https://github.com/pKalaga" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-          <a href="https://www.linkedin.com/in/prashanth-kalaga" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+          <a class="btn btn-primary" href="resume/">View resume <span aria-hidden="true">→</span></a>
+          <a class="text-resume-link" href="resume/text/">Text-only resume</a>
         </div>
       </div>
     </section>
 
-    <!-- Verified Systems & Stack Marquee -->
-    <div class="marquee-band no-print" aria-label="Core technologies and systems" data-reveal>
-      <div class="marquee-viewport">
-        <div class="marquee-track">
-          <div class="marquee-group">
-            <span class="marquee-pill">Data ingestion</span>
-            <span class="marquee-pill">Semantic search</span>
-            <span class="marquee-pill">Event-Driven Pipelines</span>
-            <span class="marquee-pill">Kafka</span>
-            <span class="marquee-pill">RabbitMQ</span>
-            <span class="marquee-pill">Redis</span>
-            <span class="marquee-pill">MongoDB</span>
-            <span class="marquee-pill">Google Cloud &amp; BigQuery</span>
-            <span class="marquee-pill">Agent evaluation</span>
-            <span class="marquee-pill">C# &amp; .NET Core</span>
-            <span class="marquee-pill">TypeScript</span>
-            <span class="marquee-pill">Node.js</span>
-            <span class="marquee-pill">Python</span>
-            <span class="marquee-pill">Model Context Protocol (MCP)</span>
-            <span class="marquee-pill">Observability &amp; Kusto</span>
-            <span class="marquee-pill">Web Performance</span>
-          </div>
-          <div class="marquee-group" aria-hidden="true">
-            <span class="marquee-pill">Data ingestion</span>
-            <span class="marquee-pill">Semantic search</span>
-            <span class="marquee-pill">Event-Driven Pipelines</span>
-            <span class="marquee-pill">Kafka</span>
-            <span class="marquee-pill">RabbitMQ</span>
-            <span class="marquee-pill">Redis</span>
-            <span class="marquee-pill">MongoDB</span>
-            <span class="marquee-pill">Google Cloud &amp; BigQuery</span>
-            <span class="marquee-pill">Agent evaluation</span>
-            <span class="marquee-pill">C# &amp; .NET Core</span>
-            <span class="marquee-pill">TypeScript</span>
-            <span class="marquee-pill">Node.js</span>
-            <span class="marquee-pill">Python</span>
-            <span class="marquee-pill">Model Context Protocol (MCP)</span>
-            <span class="marquee-pill">Observability &amp; Kusto</span>
-            <span class="marquee-pill">Web Performance</span>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- 01 Selected Engineering Work (Sticky Stacking Showcase) -->
     <section id="work" class="section" aria-labelledby="work-title">
-      <div class="section-rule" data-reveal="line" aria-hidden="true"></div>
-      <div class="section-head" data-reveal>
-        <div>
-          <span class="section-index">01</span>
-          <h2 id="work-title" class="section-title">Data &amp; AI pipelines</h2>
-        </div>
-        <p class="section-subtitle">How data moves from spreadsheets, files and business applications into systems people can query.</p>
-      </div>
-
-      <div class="work-stack">
-        <div class="stack-item" style="--stack-index: 0;" data-reveal>
-          <article class="stack-card" data-spotlight>
-            <div class="stack-card-grid">
-              <div>
-                <div class="stack-card-eyebrow">
-                  <span class="stack-num">01</span>
-                  <span class="card-meta">Microsoft · Data ingestion</span>
-                </div>
-                <h3 class="stack-card-title">From spreadsheet to populated list</h3>
-              </div>
-              <div class="stack-card-body">
-                <p class="stack-card-lead">I built the Excel import pipeline for Microsoft Lists and shipped List Agent. The agent gathers data, builds a schema and handles naming conflicts and creation errors that previously needed manual intervention.</p>
-                <div class="stack-tags">
-                  <span class="pill">Schema generation</span>
-                  <span class="pill">Excel ingestion</span>
-                  <span class="pill">Failure recovery</span>
-                </div>
-                <div class="card-footer">
-                  <a class="arrow-link" href="resume/#list-agent">How List Agent works <span class="arrow" aria-hidden="true">→</span></a>
-                </div>
-              </div>
-            </div>
-          </article>
-        </div>
-
-        <div class="stack-item" style="--stack-index: 1;" data-reveal>
-          <article class="stack-card" data-spotlight>
-            <div class="stack-card-grid">
-              <div>
-                <div class="stack-card-eyebrow">
-                  <span class="stack-num">02</span>
-                  <span class="card-meta">Celigo · Distributed Systems</span>
-                </div>
-                <h3 class="stack-card-title">Event-driven data synchronization at scale</h3>
-              </div>
-              <div class="stack-card-body">
-                <p class="stack-card-lead">Designed a decoupled sync engine processing millions of records daily across independent ingestion, transformation, and delivery workers—with idempotency, ordering, circuit breakers, backpressure, and dead-letter queues.</p>
-                <div class="stack-tags">
-                  <span class="pill">Node.js</span>
-                  <span class="pill">Kafka &amp; RabbitMQ</span>
-                  <span class="pill">MongoDB &amp; Redis</span>
-                  <span class="pill">Idempotency &amp; Backpressure</span>
-                </div>
-                <div class="card-footer">
-                  <a class="arrow-link" href="resume/#celigo">Celigo architecture in the resume <span class="arrow" aria-hidden="true">→</span></a>
-                </div>
-              </div>
-            </div>
-          </article>
-        </div>
-
-        <div class="stack-item" style="--stack-index: 2;" data-reveal>
-          <article class="stack-card" data-spotlight>
-            <div class="stack-card-grid">
-              <div>
-                <div class="stack-card-eyebrow">
-                  <span class="stack-num">03</span>
-                  <span class="card-meta">Microsoft · Retrieval</span>
-                </div>
-                <h3 class="stack-card-title">From file uploads to answers with citations</h3>
-              </div>
-              <div class="stack-card-body">
-                <p class="stack-card-lead">I built a shared service for streaming, storing and indexing attachments. Semantic search finds relevant files, and Copilot retrieves their contents to summarize them and link answers back to the original sources.</p>
-                <div class="stack-tags">
-                  <span class="pill">Streaming uploads</span>
-                  <span class="pill">Semantic search</span>
-                  <span class="pill">Access control</span>
-                </div>
-                <div class="card-footer">
-                  <a class="arrow-link" href="resume/#list-item-attachments">Inside the attachment service <span class="arrow" aria-hidden="true">→</span></a>
-                </div>
-              </div>
-            </div>
-          </article>
-        </div>
-
-        <div class="stack-item" style="--stack-index: 3;" data-reveal>
-          <article class="stack-card" data-spotlight>
-            <div class="stack-card-grid">
-              <div>
-                <div class="stack-card-eyebrow">
-                  <span class="stack-num">04</span>
-                  <span class="card-meta">Microsoft · Applied AI Platform</span>
-                </div>
-                <h3 class="stack-card-title">Making Copilot tool calls predictable</h3>
-              </div>
-              <div class="stack-card-body">
-                <p class="stack-card-lead">I worked on CodeMode, which lets Copilot call SharePoint tools programmatically. I translated APIs into tool contracts and tested how the agent handled different prompts, invalid inputs and retrieval failures.</p>
-                <div class="stack-tags">
-                  <span class="pill">Model Context Protocol</span>
-                  <span class="pill">CodeMode</span>
-                  <span class="pill">Tool evaluations</span>
-                  <span class="pill">Cross-Language Parity</span>
-                </div>
-                <div class="card-footer">
-                  <a class="arrow-link" href="resume/#ai-product-engineering">AI platform work in the resume <span class="arrow" aria-hidden="true">→</span></a>
-                </div>
-              </div>
-            </div>
-          </article>
-        </div>
+      <h2 id="work-title" class="section-title">Selected work</h2>
+      <div class="work-list">
+        <a href="resume/#list-item-attachments">
+          <strong>Attachment search</strong>
+          <span>Built the upload and indexing pipeline that lets Copilot find and cite list attachments.</span>
+        </a>
+        <a href="resume/#list-agent">
+          <strong>Microsoft Lists</strong>
+          <span>Shipped Excel imports and List Agent, which builds schemas and resolves naming conflicts.</span>
+        </a>
+        <a href="resume/#ai-product-engineering">
+          <strong>Copilot CodeMode</strong>
+          <span>Defined how Copilot calls SharePoint tools and tested how it handles failures.</span>
+        </a>
+        <a href="resume/#celigo">
+          <strong>Celigo sync engine</strong>
+          <span>Designed an event-driven pipeline that syncs millions of records across business apps daily.</span>
+        </a>
       </div>
     </section>
 
-    <!-- 02 Open-Source Projects -->
     <section id="projects" class="section" aria-labelledby="projects-title">
-      <div class="section-rule" data-reveal="line" aria-hidden="true"></div>
-      <div class="section-head" data-reveal>
-        <div>
-          <span class="section-index">02</span>
-          <h2 id="projects-title" class="section-title">Open-source &amp; systems lab</h2>
-        </div>
-        <p class="section-subtitle">Distributed-systems primitives, deterministic engineering CLIs, and merged upstream work.</p>
-      </div>
+      <h2 id="projects-title" class="section-title">Open source</h2>
 
       <div class="card-grid">
-        <article class="card card-featured" data-reveal="scale" data-spotlight>
-          <div class="card-top">
-            <span class="card-meta">Go · Python · Distributed Systems · GitHub Actions CI</span>
-            <span class="card-meta">2026</span>
-          </div>
-
+        <article class="card" data-reveal="scale" data-spotlight>
           <h3 class="card-title">
             <a href="https://github.com/pKalaga/tinkerbox" target="_blank" rel="noopener noreferrer">
-              tinkerbox — Distributed Systems &amp; Resilience Lab ↗
+              Tinkerbox ↗
             </a>
           </h3>
-          <p class="card-lead">
-            Self-contained, runnable Go and Python implementations of core cloud and storage primitives, verified with deterministic fault-injection tests and interactive visual labs.
-          </p>
-
-          <div class="case-columns">
-            <div class="case-col">
-              <h4 class="case-label">Storage &amp; WAL</h4>
-              <p>Zero-dependency Go and Python <strong>Mini-Redis KV store</strong> with a single-writer actor loop, CRC32 binary write-ahead log (WAL), torn-tail crash recovery, hybrid TTL expiration, atomic compaction, and a RESP2 TCP server.</p>
-            </div>
-            <div class="case-col">
-              <h4 class="case-label">Resilience &amp; Rate Limiting</h4>
-              <ul>
-                <li><strong>Composable Resilience Kit</strong> (Go &amp; Python): Circuit Breaker, Bulkhead, and Idempotency Store.</li>
-                <li><strong>Token Bucket Rate Limiter</strong>: Thread-safe monotonic clock with burst control and retry-after headers.</li>
-                <li><strong>LLM CLI Proxy (<code>snip</code>)</strong>: Go log-folding proxy prioritizing errors for agent workflows.</li>
-              </ul>
-            </div>
-            <div class="case-col">
-              <h4 class="case-label">Verification</h4>
-              <p>Injectable clocks, deterministic fault-injection suites, automated CI verification across all snippet directories, and runnable browser labs for every systems primitive.</p>
-            </div>
-          </div>
-
+          <p class="card-lead">Hands-on labs for exploring crash recovery, rate limits and retries.</p>
           <div class="card-footer no-print">
-            <a href="https://github.com/pKalaga/tinkerbox" target="_blank" rel="noopener noreferrer" class="arrow-link">Repository <span class="arrow" aria-hidden="true">↗</span></a>
-            <a href="https://github.com/pKalaga/tinkerbox/tree/main/snippets/systems/mini-redis" target="_blank" rel="noopener noreferrer" class="arrow-link">Mini-Redis WAL <span class="arrow" aria-hidden="true">↗</span></a>
+            <a href="https://github.com/pKalaga/tinkerbox/tree/main/snippets/systems/mini-redis" target="_blank" rel="noopener noreferrer" class="arrow-link">Mini-Redis <span class="arrow" aria-hidden="true">↗</span></a>
             <a href="https://github.com/pKalaga/tinkerbox/tree/main/snippets/architecture/resilience-kit" target="_blank" rel="noopener noreferrer" class="arrow-link">Resilience Kit <span class="arrow" aria-hidden="true">↗</span></a>
           </div>
         </article>
 
         <article class="card" data-reveal="scale" data-spotlight>
-          <div class="card-top">
-            <span class="card-meta">Go · Python · Zero dependencies · MIT</span>
-            <span class="card-meta">2026</span>
-          </div>
           <h3 class="card-title">
             <a href="https://github.com/pKalaga/EngineeringJudgement" target="_blank" rel="noopener noreferrer">
-              EngineeringJudgement — Deterministic CLIs ↗
+              Engineering Judgement ↗
             </a>
           </h3>
-          <p class="card-lead">
-            Nine offline engineering analyzers implemented in both Go and Python 3 with byte-identical JSON output for dependency change-impact graphs, failure timelines, state specs, and regression strength.
-          </p>
+          <p class="card-lead">Offline tools for tracing dependency changes and reconstructing failures.</p>
           <div class="card-footer no-print">
-            <a href="https://github.com/pKalaga/EngineeringJudgement" target="_blank" rel="noopener noreferrer" class="arrow-link">Repository <span class="arrow" aria-hidden="true">↗</span></a>
             <a href="https://github.com/pKalaga/EngineeringJudgement/tree/main/tools" target="_blank" rel="noopener noreferrer" class="arrow-link">Go &amp; Python CLIs <span class="arrow" aria-hidden="true">↗</span></a>
           </div>
         </article>
-
-        <article class="card" data-reveal="scale" data-spotlight>
-          <div class="card-top">
-            <span class="card-meta">TypeScript · React · Merged upstream</span>
-            <span class="card-meta">2019–2023</span>
-          </div>
-          <h3 class="card-title">
-            <a href="https://github.com/microsoft/fluentui" target="_blank" rel="noopener noreferrer">
-              Microsoft Fluent UI &amp; PnP Contributions ↗
-            </a>
-          </h3>
-          <p class="card-lead">
-            Merged extensible component rendering APIs (<code>SwatchColorPicker</code>) and ARIA keyboard-focus fixes (<code>Dropdown</code>) into Microsoft Fluent UI, plus an HTML-to-JSON formatter generator contributed to Microsoft 365 PnP.
-          </p>
-          <div class="card-footer no-print">
-            <a href="https://github.com/microsoft/fluentui/pull/28064" target="_blank" rel="noopener noreferrer" class="arrow-link">Fluent UI #28064 <span class="arrow" aria-hidden="true">↗</span></a>
-            <a href="https://github.com/microsoft/fluentui/pull/10866" target="_blank" rel="noopener noreferrer" class="arrow-link">Fluent UI #10866 <span class="arrow" aria-hidden="true">↗</span></a>
-            <a href="https://github.com/pnp/List-Formatting/pull/263" target="_blank" rel="noopener noreferrer" class="arrow-link">PnP #263 <span class="arrow" aria-hidden="true">↗</span></a>
-          </div>
-        </article>
       </div>
     </section>
 
-    <!-- 03 Engineering Notes -->
-    <section id="notes" class="section no-print" aria-labelledby="notes-title">
-      <div class="section-rule" data-reveal="line" aria-hidden="true"></div>
-      <div class="section-head" data-reveal>
-        <div>
-          <span class="section-index">03</span>
-          <h2 id="notes-title" class="section-title">Engineering notes</h2>
-        </div>
-        <p class="section-subtitle">What changed, why I chose that approach, and how I checked it.</p>
-      </div>
-
-      <div data-reveal>
-        <div id="notes-list" class="notes-list" aria-label="Published engineering notes">
-          <p class="dim mono">Loading notes…</p>
-        </div>
-
-        <article id="note-reader" class="note-reader hidden" aria-live="polite">
-          <div class="reader-bar">
-            <span id="reader-filename">note.md</span>
-            <button type="button" id="close-note-btn" class="close-note-btn">Close</button>
-          </div>
-          <div id="reader-meta" class="reader-meta"></div>
-          <div id="reader-body" class="reader-body"></div>
-        </article>
-      </div>
-    </section>
-
-    <!-- 04 Contribution Log -->
-    <section id="oss" class="section" aria-labelledby="oss-title">
-      <div class="section-rule" data-reveal="line" aria-hidden="true"></div>
-      <div class="section-head" data-reveal>
-        <div>
-          <span class="section-index">04</span>
-          <h2 id="oss-title" class="section-title">Contribution log</h2>
-        </div>
-        <p class="section-subtitle">Merged pull requests in Microsoft and community repositories.</p>
-      </div>
-
+    <details id="oss">
+      <summary>Contributions to Fluent UI, SharePoint and PnP</summary>
       <ul class="ledger">
         <li class="ledger-row" data-reveal>
           <span class="ledger-date">2023-06</span>
@@ -429,6 +183,22 @@
           <span class="ledger-msg"><strong>Dropdown:</strong> Preserve ARIA keyboard-focus selection without auto-selecting on mouse click</span>
         </li>
       </ul>
+    </details>
+
+    <section id="notes" class="section no-print" aria-labelledby="notes-title">
+      <h2 id="notes-title" class="section-title">Engineering notes</h2>
+      <div id="notes-list" class="notes-list" aria-label="Published engineering notes">
+        <p class="dim mono">Loading notes…</p>
+      </div>
+
+      <article id="note-reader" class="note-reader hidden" aria-live="polite">
+        <div class="reader-bar">
+          <span id="reader-filename">note.md</span>
+          <button type="button" id="close-note-btn" class="close-note-btn">Close</button>
+        </div>
+        <div id="reader-meta" class="reader-meta"></div>
+        <div id="reader-body" class="reader-body"></div>
+      </article>
     </section>
   </main>
 
@@ -494,7 +264,7 @@
     </svg>
   </button>
 
-  <script src="motion.js?v=20261224" defer></script>
-  <script src="app.js?v=20261224" defer></script>
+  <script src="motion.js?v=20261224-2" defer></script>
+  <script src="app.js?v=20261224-2" defer></script>
 </body>
 </html>

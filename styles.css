@@ -56,7 +56,8 @@
   --container: 1040px;
 }
 
-[data-theme="light"] {
+[data-theme="light"],
+[data-theme="minimal"] {
   color-scheme: light;
 
   --bg: #f3f7ff;
@@ -515,10 +516,11 @@ kbd {
 .icon-btn[hidden] { display: none; }
 .icon-btn svg { width: 15px; height: 15px; }
 
-.icon-btn .theme-icon-sun { display: block; }
-.icon-btn .theme-icon-moon { display: none; }
-[data-theme="light"] .icon-btn .theme-icon-sun { display: none; }
-[data-theme="light"] .icon-btn .theme-icon-moon { display: block; }
+select[data-theme-switcher] {
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  color: var(--text-strong);
+}
 
 /* Layout & containers ---------------------------------------------------- */
 
@@ -529,7 +531,7 @@ kbd {
 }
 
 .section {
-  margin-top: clamp(4.75rem, 9vw, 7.5rem);
+  margin-top: clamp(2.75rem, 5vw, 4rem);
 }
 
 .eyebrow {
@@ -586,7 +588,7 @@ kbd {
 }
 
 .section-title {
-  margin: 0;
+  margin: 0 0 1.15rem;
   font-size: clamp(1.6rem, 3.1vw, 2.2rem);
   font-weight: 680;
   line-height: 1.15;
@@ -738,7 +740,8 @@ kbd {
 
 .hero-tagline {
   margin: 1.25rem 0 0;
-  max-width: 48ch;
+  max-width: 30ch;
+  text-wrap: balance;
   font-size: clamp(1.2rem, 2.5vw, 1.65rem);
   font-weight: 500;
   line-height: 1.35;
@@ -756,6 +759,38 @@ kbd {
 .hero-actions {
   margin-top: 2rem;
 }
+
+.text-resume-link {
+  color: inherit;
+  font-size: .9rem;
+  text-decoration: underline;
+  text-underline-offset: .22em;
+  padding: .5rem;
+}
+
+.text-resume-link:hover { color: inherit; text-decoration-thickness: 2px; }
+
+.work-list { border-top: 1px solid var(--border); }
+
+.work-list a {
+  display: grid;
+  grid-template-columns: 23% 1fr auto;
+  align-items: center;
+  gap: .25rem 1.5rem;
+  padding: 1.2rem .5rem;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.work-list strong { color: var(--text-strong); font-size: 1.12rem; }
+.work-list a::after { content: "→" / ""; color: var(--accent); font-size: 1.25rem; }
+.work-list a:is(:hover, :focus-visible) { background: var(--surface); }
+.work-list a:is(:hover, :focus-visible) strong { color: var(--accent); }
+
+#oss { margin-top: 1.5rem; }
+#oss summary { color: var(--accent); cursor: pointer; padding: .6rem 0; }
+#oss summary:hover { text-decoration: underline; }
 
 .scroll-cue {
   margin-top: clamp(2rem, 4vw, 2.85rem);
@@ -1318,10 +1353,15 @@ kbd {
 
 .note-row {
   display: grid;
-  grid-template-columns: 11rem minmax(0, 1fr) auto;
+  width: 100%;
+  font: inherit;
+  text-align: left;
+  background: none;
+  border: none;
+  grid-template-columns: 1fr auto;
   align-items: baseline;
   gap: 0.5rem 2rem;
-  padding: 1.45rem 0.5rem;
+  padding: 1.15rem 0.5rem;
   border-bottom: 1px solid var(--border);
   cursor: pointer;
   transition: background-color 0.18s ease, padding-left 0.22s var(--ease-out);
@@ -1340,28 +1380,12 @@ kbd {
   color: var(--text-dim);
 }
 
-.note-main { display: grid; gap: 0.4rem; }
-
 .note-title {
   margin: 0;
   font-size: 1.08rem;
   font-weight: 620;
   letter-spacing: -0.015em;
   color: var(--text-strong);
-}
-
-.note-summary {
-  margin: 0;
-  font-size: 0.92rem;
-  color: var(--text-muted);
-  max-width: 66ch;
-}
-
-.note-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-  margin-top: 0.2rem;
 }
 
 .pill {
@@ -1374,13 +1398,6 @@ kbd {
   font-family: var(--font-mono);
   font-size: 0.72rem;
   color: var(--text-muted);
-}
-
-.note-cta {
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  color: var(--accent);
-  white-space: nowrap;
 }
 
 .note-reader {
@@ -1571,7 +1588,8 @@ kbd {
   --c-core: #60a5fa;
 }
 
-[data-theme="light"] .page-resume {
+[data-theme="light"] .page-resume,
+[data-theme="minimal"] .page-resume {
   --c-platform: #0284c7;
   --c-lists: #0f766e;
   --c-ai: #7c3aed;
@@ -3353,6 +3371,11 @@ kbd {
 @media (max-width: 720px) {
   html { scroll-padding-top: 112px; }
 
+  .brand-name { display: none; }
+  .work-list a { grid-template-columns: 1fr auto; gap: .3rem .75rem; }
+  .work-list a::after { grid-area: 1 / 2; }
+  .work-list span { grid-column: 1 / -1; }
+
   .topbar-inner {
     display: flex;
     flex-wrap: wrap;
@@ -3382,6 +3405,10 @@ kbd {
   .note-row.active {
     padding-left: 0.5rem;
   }
+
+  .ledger-row { grid-template-columns: 1fr auto; }
+  .ledger-date { grid-column: 1 / -1; }
+  .ledger-repo { overflow-wrap: anywhere; }
 
   .domain-map,
   [data-exp-view="cards"] .tl-company {

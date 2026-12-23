@@ -7,10 +7,10 @@ Personal portfolio, interactive resume, and engineering notes for **Prashanth Ka
 - **Sunset** (`sunset.css`) across the portfolio, interactive resume, text resume navigation and 404 page.
 - **Interactive resume** (`/resume/`) with a scroll-lit career timeline, scroll-spy section rail, print layout, and the latest data and AI pipeline resume (`platform-ai.pdf`).
 - **Text-only resume** (`/resume/text/`) with the Staff-focused resume, self-hosted CMU Serif fonts, a two-page print layout, and a PDF download. Switch formats from the homepage or resume navigation; no JavaScript is required for the text view.
-- **Scroll choreography** (`motion.js`) with staggered reveals, sticky stacking work cards, continuous skills marquee, reading progress bar, circular scroll-to-top ring, and pointer-spotlight cards, honoring `prefers-reduced-motion`.
+- **Selected work** links directly to resume milestones. Project links, expandable contributions and engineering notes follow.
 - **Zero-build Markdown notes** (`notes/posts/*.md` and `notes/index.json`) rendered directly in the browser.
 - **On-demand command shell** (press `/` or `Cmd+K`, or click `Terminal` in the footer) with Tab autocomplete, history, and quick-command chips (`whoami`, `resume`, `notes`, `read <slug>`, `projects`, `oss`, `stack`, `print`, `theme`).
-- **Shared dark and light themes** (`theme.js`) persisted across `/` and `/resume/` (press `t` or click the theme icon).
+- **Theme switcher** (`theme.js`) remembers Sunset dark (default), Sunset light or Minimalism across `/` and `/resume/`. Use the header menu, press `t` to cycle, or run `theme minimal` in the portfolio shell.
 
 ## Publishing a New Learning Note
 

@@ -11,6 +11,13 @@
   const readerMetaEl = document.getElementById('reader-meta');
   const readerBodyEl = document.getElementById('reader-body');
   const closeNoteBtn = document.getElementById('close-note-btn');
+  const contributions = document.getElementById('oss');
+
+  function revealContributions() {
+    if (location.hash === '#oss') contributions.open = true;
+  }
+  revealContributions();
+  window.addEventListener('hashchange', revealContributions);
 
   let notesIndex = [];
   let lastFocusedEl = null;
@@ -163,31 +170,18 @@
 
     notesListEl.innerHTML = notesIndex
       .map((note) => {
-        const tags = (note.tags || []).map((t) => `<span class="pill">${escapeHtml(t)}</span>`).join('');
         const isActive = note.slug === activeSlug ? ' active' : '';
         return `
-          <article class="note-row${isActive}" data-slug="${escapeHtml(note.slug)}" tabindex="0" role="button">
-            <span class="note-date">${escapeHtml(note.date)} · ${escapeHtml(note.readingTime || '3 min read')}</span>
-            <div class="note-main">
-              <h3 class="note-title">${escapeHtml(note.title)}</h3>
-              <p class="note-summary">${escapeHtml(note.summary)}</p>
-              <div class="note-tags">${tags}</div>
-            </div>
-            <span class="note-cta">Read →</span>
-          </article>
+          <button type="button" class="note-row${isActive}" data-slug="${escapeHtml(note.slug)}" aria-controls="note-reader" aria-expanded="${!!isActive}">
+            <span class="note-title">${escapeHtml(note.title)}</span>
+            <span class="note-date">${escapeHtml(note.readingTime || '3 min read')}</span>
+          </button>
         `;
       })
       .join('');
 
     notesListEl.querySelectorAll('.note-row').forEach((el) => {
-      const trigger = () => openNote(el.getAttribute('data-slug'), true);
-      el.addEventListener('click', trigger);
-      el.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          trigger();
-        }
-      });
+      el.addEventListener('click', () => openNote(el.dataset.slug, true));
     });
   }
 
@@ -217,7 +211,8 @@
       readerBodyEl.innerHTML = renderMarkdown(md);
       history.replaceState(null, '', `#note=${slug}`);
       if (scroll) {
-        noteReaderEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        closeNoteBtn.focus({ preventScroll: true });
+        noteReaderEl.scrollIntoView({ block: 'start' });
       }
       return true;
     } catch {
@@ -227,8 +222,10 @@
   }
 
   closeNoteBtn.addEventListener('click', () => {
+    const activeSlug = notesListEl.querySelector('.active')?.dataset.slug;
     noteReaderEl.classList.add('hidden');
     renderNotesList(null);
+    notesListEl.querySelector(`[data-slug="${CSS.escape(activeSlug)}"]`)?.focus();
     history.replaceState(null, '', '#notes');
   });
 
@@ -317,7 +314,7 @@
       appendLine('  <span class="accent-cyan">oss</span>          — merged upstream open-source PRs');
       appendLine('  <span class="accent-cyan">stack</span>        — platform, cloud, distributed systems &amp; languages');
       appendLine('  <span class="accent-cyan">links</span>        — GitHub &amp; repository links');
-      appendLine('  <span class="accent-cyan">theme</span>        — toggle dark / light theme');
+      appendLine('  <span class="accent-cyan">theme</span>        — cycle themes or choose dark, light or minimal');
       appendLine('  <span class="accent-cyan">clear</span>        — clear terminal output');
     },
     whoami() {
@@ -383,12 +380,8 @@
       appendLine('Source : <a href="https://github.com/pKalaga/pKalaga.github.io" target="_blank" rel="noopener noreferrer">https://github.com/pKalaga/pKalaga.github.io ↗</a>');
     },
     theme(arg) {
-      if (arg === 'dark' || arg === 'light') {
-        window.setPortfolioTheme(arg);
-        appendLine(`Theme set to <span class="accent-cyan">${arg}</span>.`);
-      } else {
-        appendLine(`Switched theme to <span class="accent-cyan">${window.setPortfolioTheme()}</span>.`);
-      }
+      const theme = window.setPortfolioTheme(arg === 'minimalism' ? 'minimal' : arg);
+      appendLine(`Theme set to <span class="accent-cyan">${theme}</span>.`);
     },
     clear() {
       termOutput.innerHTML = '';
@@ -469,7 +462,7 @@
     }
 
     const tag = document.activeElement?.tagName;
-    if (tag === 'INPUT' || tag === 'TEXTAREA' || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || e.metaKey || e.ctrlKey || e.altKey) return;
 
     if (e.key === '/') {
       e.preventDefault();
@@ -478,13 +471,14 @@
       e.preventDefault();
       window.location.assign('resume/platform-ai.pdf?v=20261224');
     } else if (e.key === '1') {
-      document.getElementById('work')?.scrollIntoView({ behavior: 'smooth' });
+      document.getElementById('work')?.scrollIntoView();
     } else if (e.key === '2') {
-      document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' });
+      document.getElementById('projects')?.scrollIntoView();
     } else if (e.key === '3') {
-      document.getElementById('notes')?.scrollIntoView({ behavior: 'smooth' });
+      document.getElementById('notes')?.scrollIntoView();
     } else if (e.key === '4') {
-      document.getElementById('oss')?.scrollIntoView({ behavior: 'smooth' });
+      contributions.open = true;
+      contributions.scrollIntoView();
     }
   });
 })();

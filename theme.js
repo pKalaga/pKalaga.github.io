@@ -1,6 +1,8 @@
 (() => {
   const root = document.documentElement;
   const storageKey = 'pkalaga-theme';
+  const colors = { dark: '#25172b', light: '#fff0d8', minimal: '#ffffff' };
+  const themes = Object.keys(colors);
   let theme = 'dark';
 
   try {
@@ -16,27 +18,22 @@
   function restoreTheme() {
     try {
       const saved = localStorage.getItem(storageKey);
-      if (saved === 'dark' || saved === 'light') theme = saved;
+      theme = themes.includes(saved) ? saved : 'dark';
     } catch { /* Keep default theme when storage is unavailable. */ }
     render();
   }
 
   function render() {
     root.dataset.theme = theme;
-    const dark = theme === 'dark';
-    const button = document.querySelector('[data-theme-toggle]');
-    if (button) {
-      button.setAttribute('aria-pressed', String(dark));
-      button.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
-      button.setAttribute('title', dark ? 'Switch to light theme (t)' : 'Switch to dark theme (t)');
-    }
+    const switcher = document.querySelector('[data-theme-switcher]');
+    if (switcher) switcher.value = theme;
     document
       .querySelector('meta[name="theme-color"]')
-      ?.setAttribute('content', dark ? '#25172b' : '#fff0d8');
+      ?.setAttribute('content', colors[theme]);
   }
 
   function setTheme(value) {
-    theme = value === 'dark' || value === 'light' ? value : theme === 'dark' ? 'light' : 'dark';
+    theme = themes.includes(value) ? value : themes[(themes.indexOf(theme) + 1) % themes.length];
     try { localStorage.setItem(storageKey, theme); } catch { /* Keep this page's choice. */ }
     render();
     return theme;
@@ -50,11 +47,11 @@
   });
 
   document.addEventListener('DOMContentLoaded', () => {
-    const button = document.querySelector('[data-theme-toggle]');
-    if (button) {
-      button.addEventListener('click', () => setTheme());
+    const switcher = document.querySelector('[data-theme-switcher]');
+    if (switcher) {
+      switcher.addEventListener('change', () => setTheme(switcher.value));
       render();
-      button.hidden = false;
+      switcher.hidden = false;
     }
 
     document.querySelectorAll('[data-print-trigger]').forEach((el) => {
@@ -64,7 +61,7 @@
 
   document.addEventListener('keydown', (e) => {
     const tag = document.activeElement?.tagName;
-    if (tag === 'INPUT' || tag === 'TEXTAREA' || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || e.metaKey || e.ctrlKey || e.altKey) return;
     if (e.key === 't') setTheme();
   });
 })();
