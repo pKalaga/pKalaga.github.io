@@ -3,15 +3,15 @@
     "slug": "personalized-holiday-photo-recaps",
     "title": "How Photo Platforms Generate Personalized Holiday Recaps for a Billion Users",
     "date": "2026-12-16",
-    "readingTime": "7 min read",
+    "readingTime": "11 min read",
     "tags": ["Architecture", "Distributed Systems", "Media", "Python", "Go"],
     "summary": "How photo platforms deliver holiday slideshows and collages at billion-user scale without pre-rendering MP4s: year-round metadata indexing, hard safety gates, 2.4 KB declarative JSON recipes, and lazy export."
   },
   {
     "slug": "bitrise-go-oauth-rewrite",
-    "title": "Rewriting a Legacy Bash CI Step in Go with Entra ID OAuth & PR Gates",
+    "title": "Rewriting a Legacy Bash CI Step in Go with Entra ID OAuth and PR Gates",
     "date": "2026-04-12",
-    "readingTime": "4 min read",
+    "readingTime": "6 min read",
     "tags": ["Go", "CI/CD", "Azure DevOps", "Security"],
     "summary": "Lessons from modernizing a Bash Bitrise status script into a tested Go step: eliminating PAT exposure, adding Entra ID Service Principal OAuth, exponential-backoff retries, and PR status gates."
   }
