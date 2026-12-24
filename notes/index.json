@@ -1,5 +1,13 @@
 [
   {
+    "slug": "multi-tenant-quota-rate-limit-systems",
+    "title": "Building Multi-Tenant Quota and Rate-Limit Systems",
+    "date": "2026-12-24",
+    "readingTime": "15 min read",
+    "tags": ["Architecture", "Distributed Systems", "Multi-Tenancy", "Reliability"],
+    "summary": "A bulk sync stays under its rate limit but exhausts a shared connection pool. Follow one write through Redis token buckets, a monthly quota and a worker queue, then split the budget across regions."
+  },
+  {
     "slug": "personalized-holiday-photo-recaps",
     "title": "How Photo Platforms Generate Personalized Holiday Recaps for a Billion Users",
     "date": "2026-12-16",
