@@ -1,96 +1,177 @@
 # Building Multi-Tenant Quota and Rate-Limit Systems
 
-Suppose a customer starts a bulk sync of 50,000 records. Two clients each send 40 writes per second. Both stay below their individual limits, and together they stay below the tenant's limit of 100 writes per second. A few minutes later, other customers start waiting for a database connection.
+**The problem:** A customer can stay within every API limit and still slow down a shared service for everyone else. How do you let one customer run a large import quickly without making another customer wait for a single lookup?
 
-The request rate hasn't changed. But each write now holds a connection for **one second instead of 50 milliseconds**.
+## One store updates its prices. Another store's checkout stalls.
 
-Assume each write uses one connection from a pool of 100. Other tenants need 30 connections on average. To keep up with the sync, the pool needs enough connections to cover the arrival rate multiplied by the average time each write holds one.
+Imagine you're at a corner shop. The cashier scans a carton of milk. The register says "Looking up price" and stays there.
 
-```text
-                         Sync demand              Total demand
-Normal writes            80/s x 0.05 s =  4       4 + 30 =  34
-Slow writes              80/s x 1.00 s = 80      80 + 30 = 110
-```
+Across town, a supermarket chain is uploading 50,000 price changes for tomorrow's sale. The two retailers use the same checkout service. Each retailer is a **tenant**: it has its own catalog and subscription, but both retailers draw from the same pool of 100 database connections.
 
-The pool can't lend out 110 connections. A customer reading a single record can end up waiting behind the sync. Cutting the sync rate from 80 to 20 writes per second would help during the slowdown, but it would also make a healthy sync take four times as long.
+The chain submits one price change per request. Its **quota** limits how much work it can submit in a month. This import uses only 2.5% of that allowance. Its **rate limit** lets it submit 100 updates per second. It's sending 80.
 
-I'd keep the rate limit and put a second control at the database: **let this tenant's sync hold at most 20 connections at once**. At 50 ms per write, the sync needs only four on average. At one second per write, its throughput falls to about 20 writes per second without a policy change.
+Neither limit tells us **how many updates are still running**.
 
-The numbers are a capacity model, not production measurements. Let's follow one write through a shared API to see where each limit belongs, then split the traffic across two regions.
+Each update holds one database connection until it finishes. To estimate how many connections the import needs, multiply the number of updates arriving each second by the time each one takes. Suppose writes slow down from 50 milliseconds to one second, while price lookups across all stores still need 30 connections on average.
 
-## Follow a write from the gateway to the database
-
-This API accepts writes as background jobs. The gateway authenticates the caller and derives the tenant and client IDs from the verified identity. An IP address would group unrelated customers behind the same corporate proxy, and a client-supplied tenant ID alone wouldn't establish who owns the budget.
-
-```text
-Gateway       Check service capacity and estimate the cost
-    |
-Rate limiter  Debit tenant, endpoint and client buckets together
-    |
-Job store     Check for a retry, debit quota and enqueue the job
-    |
-Scheduler     Choose a tenant with work and an available permit
-    |
-Database      Hold the permit until the write releases its connection
-```
-
-A **quota** caps the work accepted over a contract period. A **rate limit** controls how quickly the API admits requests, including retries. A **concurrency limit** bounds the work occupying a resource right now. Each gives capacity back at a different time.
-
-| Scope | Example policy | When capacity returns |
+| Time per write | Connections needed to keep up with the import | Total demand |
 |---|---|---|
-| API deployment | 100,000 requests per minute | At the next minute boundary |
-| Tenant contract | 10 million work units per calendar month | At the next month boundary in UTC |
-| Tenant across all clients | 500 units/s, burst of 1,000 | As the bucket refills |
-| Tenant's write endpoint | 100 writes/s, burst of 200 | As the bucket refills |
-| Client within the tenant | 50 requests/s, burst of 100 | As the bucket refills |
-| Tenant's sync workers | 20 connections from this pool | When a write releases a connection |
+| 50 milliseconds | 80 writes/s x 0.05 s = 4 | 4 + 30 = 34 |
+| 1 second | 80 writes/s x 1 s = 80 | 80 + 30 = 110 |
 
-The endpoint and client limits sit under the tenant limit. Adding another client gives the sync a new client bucket, but it doesn't buy the customer another 500 units per second.
+The pool has 100 connections, not 110. Requests start lining up. Looking up the price of milk might still take a few milliseconds once the register gets a connection. The cashier is waiting for a turn.
 
-## Put a price on work before accepting it
+This is the **noisy neighbor problem**. One tenant consumes resources another tenant needs, even though its request rate hasn't changed. The stores and numbers in this example are illustrative.
 
-At a flat 500 requests per second, a metadata lookup and a search across 100 partitions cost the same. Instead, give clients a price they can calculate before they send a request. Here's an excerpt from the example tenant's policy:
+## Which work should wait?
 
-```json
-{
-  "policyId": "standard-write-v3",
-  "tenantId": "tenant-123",
-  "ratePerSecond": 500,
-  "burst": 1000,
-  "window": "month",
-  "quota": 10000000,
-  "operationCosts": {
-    "read": 1,
-    "databaseRead": 2,
-    "write": 5,
-    "search": 20,
-    "exportPer10000Records": 100
-  },
-  "version": 3
-}
-```
+Tomorrow's prices can arrive a few minutes later. The customer at the register is standing there now. Which of these fixes lets the import absorb the delay?
 
-At five units per write, the sync spends 400 units per second and needs 250,000 units for all 50,000 records, or 2.5% of the monthly quota. Both budgets have room. Neither tells us whether the database has a free connection.
-
-For an export, the server validates the requested size and charges 100 units for every 10,000 records, rounding up. A 100,000-record export fits a full 1,000-unit bucket. One more record raises the cost to 1,100. Waiting won't help: the bucket can never hold that much. Ask the client to split the job instead of sending it into a retry loop.
-
-A separate limit of 10 export starts per second can protect the job scheduler from a rush of small jobs.
-
-These prices are estimates. Compare them with connection time, CPU and downstream calls by operation. As Google's SRE book explains in [Handling Overload](https://sre.google/sre-book/handling-overload/), the relationship between request count and resource consumption can change. That's why the worker still needs a connection limit even with a well-calibrated price list.
-
-## Decide what a burst means
-
-Does "100 writes per second" mean at most 100 in **any** second, or 100 per second **on average** with room to catch up after an idle period? A client reconnecting after a network interruption will notice the difference.
-
-| Algorithm | What it promises | Tradeoff |
+| Possible fix | What it buys us | What it costs or misses |
 |---|---|---|
-| Fixed window | Count up to a limit in each aligned interval | 100 writes just before a boundary and 100 just after can all pass |
-| Sliding-window log | Count accepted writes in the preceding interval | Exact, but retains a timestamp per accepted write in the window |
-| Sliding-window counter | Add the current count to a fraction of the previous count based on how much of that interval is still in view | Uses two counters but can overcount or undercount clustered traffic |
-| Token bucket | Save unused capacity up to a fixed burst size | Bounds the sustained rate, not the count in every rolling second |
-| Leaky bucket queue | Release work at a controlled pace | Adds waiting time and needs a queue bound |
+| Expand the connection pool | More writes can run if the database has spare capacity. | If the database is already saturated, more concurrent queries can make it slower. |
+| Lower the chain's rate to 20 writes/s | At one second per write, the import needs about 20 connections. | Even on a healthy day, the import now takes about 42 minutes instead of 10. |
+| Put imports in a queue | A brief burst can wait for workers to catch up. | Workers can still take every connection. If arrivals outpace completions, the queue grows. |
+| Cap each tenant's simultaneous writes | A slow import occupies a bounded share of the pool. | Several tenants running imports together can still fill the pool. |
+| Reserve connections for checkout | Imports can't take the last connection set aside for a cashier. | Reserved connections can sit idle when stores are closed. |
 
-The sync API uses token buckets. Each bucket has a refill rate, a capacity and a balance. Refill it when a request arrives rather than running a timer for every idle tenant.
+I'd **reserve connections for checkout and cap the number each importer can hold at once**. Suppose we reserve 40 connections for lookups and let imports share the other 60. To leave room for three busy importers, give each tenant a concurrency limit of 20 across all its import jobs.
+
+On a healthy day, the chain needs only four connections on average, so it can keep sending 80 updates per second. When writes take a second, its 20 connections can finish about 20 updates per second. Demand still calls for 110 connections, but **only 50 are in use**: 20 for the import and 30 for lookups.
+
+That leaves 50 connections idle while the import waits. That's the cost of a fixed cap. In a real deployment, size the checkout reserve from peak demand and the latency target, not the average of 30.
+
+### Where do the other 60 updates go?
+
+Once all 20 connections are busy, 80 updates arrive each second and only 20 finish. A queue with room for 120 waiting updates buys about **two seconds**. If the slowdown lasts longer, the service has to ask the importer to slow down.
+
+Give each store a bounded queue. When it fills, finish the jobs already accepted but reject new submissions from that store before charging its monthly quota. The importer can pause and resume from the last accepted update. Other stores can keep submitting work.
+
+## What happens in production when requests back up?
+
+The first warning can be a rise in time spent waiting for a connection while the request rate looks normal. Then callers start timing out. If they retry while the original queries are still running, the service gets more work at the moment it can handle the least.
+
+Two production systems show when it makes sense to reserve capacity and when it's better to share it.
+
+### Stripe reserves capacity for critical requests
+
+Stripe [describes reserving part of its capacity](https://stripe.com/blog/rate-limiters) so that listing past charges doesn't crowd out creating a charge. That's the same choice we made for price lookups.
+
+Stripe also tells clients which behavior to change. Its [API documentation](https://docs.stripe.com/rate-limits) describes a `Stripe-Rate-Limited-Reason` header on rate-limited `429` responses. For `endpoint-rate`, space requests farther apart. For `endpoint-concurrency`, reduce the number running at once.
+
+### Amazon SQS lets a busy tenant use spare capacity
+
+[SQS fair queues](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-fair-queues.html) track which tenants have messages in progress. When one tenant occupies a disproportionate share, SQS prioritizes messages from quieter tenants. If nobody else is waiting, consumers can keep taking the busy tenant's messages. There's no fixed per-tenant consumption rate.
+
+**How quickly can you give borrowed capacity back?** A scheduler can choose a different tenant for the next free worker. It can't instantly reclaim a connection from a query already running. That's why I'd rotate among stores waiting to import prices but keep checkout capacity separate.
+
+## Where quotas, rate limits and concurrency limits belong
+
+If the connection cap protects checkout, why keep the other limits? A cap on active writes doesn't stop a store from submitting 50,000 requests at once or spending its entire monthly allowance. Follow one price change through the service:
+
+| Where | Decision | What counts |
+|---|---|---|
+| API gateway | Can the store send another request now? | **Rate limit:** requests and their estimated cost per second |
+| Job store | Can we accept another price change this month? | **Quota:** units spent on accepted jobs |
+| Worker | Can the update use a connection now? | **Concurrency limit:** connections currently in use |
+
+### At the gateway, count attempts
+
+The chain runs two import clients. Each sends 40 requests per second, below its individual limit of 50. Together they send 80, below the store's sustained limit of 100 writes per second. Starting a third client shouldn't buy the chain another 100 writes per second.
+
+Derive the tenant and client IDs from the authenticated caller. Several stores can share an IP address, and one chain can use many addresses. Check the client, write endpoint and tenant together so a request rejected at one level doesn't spend the other levels' allowances.
+
+The tenant also has a budget of 500 **work units** per second across the API. A metadata lookup costs one unit, a database read two, a price update five and a search across many partitions 20. The import uses 80 x 5 = 400 units per second. That leaves 100 units per second for other calls from the same store.
+
+Those weights are estimates. Compare them with CPU time, connection hold time and downstream calls. As Google's SRE book explains in [Handling Overload](https://sre.google/sre-book/handling-overload/), the cost of serving the same request can change. The slow writes at checkout are one example.
+
+### At the job store, count accepted work once
+
+The monthly quota in this example is 10 million units, resetting at midnight UTC on the first day of each month. The 50,000 price changes cost 250,000 units, or 2.5% of that allowance. A store can afford the whole import and still need to spread it out.
+
+Suppose the service accepts an update, but the response never reaches the importer. The importer retries. That's **two requests, one price change**. Both attempts pass through the rate limiter. Only the first accepted job should cost five units of monthly quota.
+
+Use a unique `(tenant_id, operation_id)` in the durable job store. For a new ID, check queue space and quota, deduct five units and insert the job in one serializable transaction. If another request wins the race, roll back and read its job. Return that job for a matching payload; reject reuse of the ID for a different price change.
+
+Keep the record through the client's retry window, even across a month boundary. The worker can also crash after applying the price but before recording completion, so the destination must handle a repeated write safely.
+
+### At the worker, count connections in use
+
+When an import connection becomes free, rotate among tenants with queued work and fewer than 20 active writes. Enforce that ceiling across **all** workers sharing the pool. If ten workers each enforce their own limit of 20, one store could still occupy every import connection.
+
+For jobs of similar size, giving each tenant a turn works well. For mixed sizes, **deficit round robin** gives each active queue credits per turn, subtracts the cost of dispatched jobs and carries the balance forward. A 20-unit job at the front of a queue earning five units per turn can run on the fourth turn.
+
+Release a connection only when the database operation finishes or cancellation takes effect. A caller timing out doesn't mean the query stopped.
+
+## What the importer should do when it can't proceed
+
+The importer needs to know whether to wait, reduce parallelism or change the request. Returning the same "try again" message for every failure can turn a slowdown into a wave of retries.
+
+| What happened | API response | Client action |
+|---|---|---|
+| The store is sending updates too quickly. | [429 Too Many Requests](https://www.rfc-editor.org/rfc/rfc6585.html#section-4) with the limiting scope and a retry delay | Pace new submissions. |
+| The store's queue is full. | `429` with a queue-specific reason | Reduce parallel submissions until workers catch up. |
+| The store used its monthly allowance. | Quota exhaustion and the reset time | Wait for the reset or request more quota. |
+| The service is overloaded across tenants. | [503 Service Unavailable](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/503) | Back off. Raising the store's quota won't help. |
+| The response was lost. | No confirmed outcome | Retry with the same operation ID. |
+
+Round a positive [Retry-After](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Retry-After) delay up to whole seconds. The importer should wait at least that long, add a small random delay so clients don't all retry together, and stop at its deadline. The delay is an estimate, not a reservation.
+
+### What if the limiter itself fails?
+
+A cached policy tells a gateway how much a tenant is allowed to spend. It doesn't tell the gateway how much is left.
+
+If the policy service is down, keep using the last valid version until its cache deadline. Reject malformed updates. If no valid policy remains, return `503`. If the balance store is down, pause new imports and exports with `503` rather than guessing how much capacity remains.
+
+For critical price lookups, I'd allow a small emergency budget while keeping the connection cap in place. If the fleet can spare 100 reads per second across ten gateways, allocate 10 to each, not 100 to each. Starting another gateway must not increase that budget.
+
+## What changes when the same store uses two regions?
+
+With one region, all gateways can send a tenant's rate checks to one server that owns its counters. That keeps the accounting straightforward. As traffic grows, a busy tenant can overload that server, and distant gateways pay for a network round trip on every request.
+
+To decide locally, each region needs a share of the budget. Suppose the store can spend 500 units per second and save up to 1,000 units for a burst. Copying both limits into both regions would double the allowance. Splitting them avoids that problem but creates another.
+
+| Allocation | Refill per second | Maximum saved for a burst |
+|---|---|---|
+| Region A | 300 units | 600 units |
+| Region B | 200 units | 400 units |
+| Total | 500 units | 1,000 units |
+
+Send the same 80 updates per second to region A after the database recovers. Assume the other limits have room. The import spends 400 units per second, but A replenishes only 300. Starting with 600 saved units, A runs out in **six seconds**. Now the store gets throttled at 80% of its global rate while B sits idle.
+
+For predictable traffic, a fixed split may be worth the occasional unused capacity. For shifting traffic, a coordinator can **lease** each region a share of the rate for a limited time, as in the [Doorman design](https://github.com/youtube/doorman/blob/master/doc/design.md). At renewal, it can shift more of the allowance toward A.
+
+That moves coordination off the path of each request. For example, 20,000 active tenant-region leases renewed every five seconds average 4,000 renewals per second, even if regional gateways make a million decisions per second. Stagger renewals to spread out that load.
+
+Renewal changes how quickly a region earns credit. It must not grant a fresh burst. Stop the previous owner from spending a share before transferring it, or wait for the lease to expire with a margin for clock skew. A disconnected region must stop spending when its lease expires. Cap saved credit at the new maximum when a share shrinks, and start new allocations empty unless you can safely transfer unused credit.
+
+Monthly quota works differently. If a region reserves 50 of the last 500 units, only 450 remain available elsewhere. An expired lease doesn't prove those 50 went unused. Reconcile durable usage before returning any balance, or keep one authoritative job store.
+
+## How to tell whether checkout is protected
+
+Replay the supermarket's import alongside a steady stream of price lookups from the corner shop. Slow writes from 50 milliseconds to one second. Watch the **other store's** connection wait and 99th-percentile lookup latency, not the fleet's average request rate.
+
+In the model, the import should occupy at most 20 connections and fill its queue in about two seconds once those connections are busy. Compare checkout latency with the baseline and the service's target. If lookups still slow down despite free connections, check for contention inside the database, such as locks or CPU saturation. Reserving connections can't fix either.
+
+Before enforcing new rates, run the proposed policy against a separate set of counters. Deduct each simulated request's cost so the simulation captures bursts, but don't reject real requests or spend real quota. Record the policy version, limiting scope, queue age, active connections, quota usage, limiter latency and errors. Aggregate metrics by tier, operation and region; use sampled traces for individual tenants.
+
+Warn affected clients and roll out to a small group of whole tenants across all gateways. Pause if checkout misses its latency target. Keep the previous policy ready for rollback and preserve balances when switching versions.
+
+I'd start with one rate-limit owner per tenant, a durable quota record and a cap at the pool. Add regional leases only when the cost of reaching that owner warrants it. The test that matters is whether the cashier can ring up the milk while the supermarket's sale prices are still loading.
+
+## Appendix: implementing the rate check
+
+### Choose what "100 writes per second" means
+
+| Algorithm | When to use it | Tradeoff |
+|---|---|---|
+| Fixed window | Count requests in aligned intervals. | 100 writes just before a boundary and 100 just after can all pass. |
+| Sliding-window log | Enforce a strict limit in any rolling second. | Store a timestamp per accepted write in the window. |
+| Sliding-window counter | Estimate the rolling count using the current window and a fraction of the previous one. | Two counters save space but can overcount or undercount clustered traffic. |
+| Token bucket | Allow short bursts after idle periods. | The sustained rate is bounded, not the count in every rolling second. |
+| Leaky bucket queue | Release work at a controlled pace. | Requests wait, and the queue needs a size limit. |
+
+The importer benefits from a **token bucket** because it may reconnect with a short backlog. Each write spends one token from the write bucket. Refill it when a request arrives, up to its capacity, instead of running a timer for every tenant.
 
 ```text
 available = min(capacity, balance + elapsed_seconds * refill_rate)
@@ -98,25 +179,45 @@ admit if available >= cost
 on admission: balance = available - cost
 ```
 
-A full write bucket can admit 200 writes immediately and another 25 after 250 ms. That's permission to submit work, not a promise to run 225 writes in parallel. The other buckets and the queue must also have room.
+In [Tinkerbox's Python token bucket](https://github.com/pKalaga/tinkerbox/tree/main/snippets/systems/token-bucket-rate-limiter), set `capacity=200` and `refill_rate=100`. Spend 200 tokens and advance the test clock by 0.25 seconds. `available_tokens` should read 25. The bucket allows the burst; the queue and connection pool still decide how much work can wait or run.
 
-Try the same burst in [Tinkerbox's Python token bucket](https://github.com/pKalaga/tinkerbox/tree/main/snippets/systems/token-bucket-rate-limiter). Set `capacity=200` and `refill_rate=100`, spend 200 tokens and advance the test clock by 0.25 seconds. `available_tokens` should read 25. A lock protects this balance across threads in one process. What happens when two gateways share it?
+### Distinguish an empty bucket from a job that can never fit
 
-## Debit all the rate buckets or none of them
+Suppose an export costs 100 units per 10,000 records, rounded up, with a separate limit of 10 export starts per second. In the single-region design, a 100,000-record export costs 1,000 units. An empty tenant bucket refilling at 500 units per second needs two seconds:
 
-If two gateways both read the last token before either subtracts it, both can accept the write. Making the check and debit atomic for each bucket fixes that race but leaves another problem. A gateway can debit the tenant, discover an empty client bucket and reject the request. One busy client's rejected requests can now drain the budget shared by the other clients.
+```http
+HTTP/1.1 429 Too Many Requests
+Content-Type: application/json
+Retry-After: 2
 
-For each write, check these three buckets together. Each row supplies one Redis key and three arguments: refill per second, burst capacity and cost.
+{
+  "error": {
+    "code": "rate_limit_exceeded",
+    "scope": "tenant",
+    "retryAfterSeconds": 2
+  }
+}
+```
 
-| Redis key | Refill, burst, cost |
+One extra record raises the cost to 1,100 units. Waiting won't help because the bucket holds only 1,000. Validate the size up front and ask the caller to split the job. The regional split introduces the same problem for the original export: neither 600 nor 400 is enough. Split the work or transfer enough of the existing burst budget to one owner.
+
+### Check all three buckets before spending any tokens
+
+Two gateways can both read the last token and accept a request. Making each bucket's check and debit atomic fixes that race but leaves another problem: a gateway could debit the tenant, discover an empty client bucket and reject the write. One client's rejected traffic would consume another client's allowance.
+
+For the example policy `standard-write-v3`, pass these three keys to Redis in order, with a triple of arguments per key:
+
+| Redis key | Refill per second, capacity, cost per write |
 |---|---|
 | `rate:{tenant-123}:all` | `500 1000 5` |
 | `rate:{tenant-123}:writes` | `100 200 1` |
 | `rate:{tenant-123}:client-a` | `50 100 1` |
 
-The shared `{tenant-123}` hash tag puts the keys in one Redis Cluster slot. A short [Redis Lua script](https://redis.io/docs/latest/develop/programmability/eval-intro/) can inspect all three without another request interleaving. Keep the service-wide gate separate: putting every tenant in one slot to share a global counter would undo the partitioning.
+The shared `{tenant-123}` hash tag puts the keys in one Redis Cluster slot. A [Redis Lua script](https://redis.io/docs/latest/develop/programmability/eval-intro/) checks every balance before writing any of them. Keep a deployment-wide guard, such as 100,000 requests per minute, separate so all tenants don't have to share one slot.
 
-This Redis 7+ example assumes a fixed policy, distinct keys and validated positive integer inputs with cost no greater than capacity. It uses the [server clock](https://redis.io/docs/latest/commands/time/) and stores thousandths of a token. At 50 tokens per second, each millisecond adds 50 thousandths, so frequent requests don't lose fractional credit.
+The result is `[allowed, waitMs]`. With fresh keys the first write returns `[1, 0]` and leaves 995, 199 and 99 tokens. If the tenant has credit but both child buckets are empty, the write bucket needs 10 ms and the client bucket needs 20 ms. They refill in parallel, so the script returns `[0, 20]` without debiting anything. That delay rounds up to one second in `Retry-After`.
+
+This Redis 7+ example assumes a fixed policy, distinct keys and validated positive integer inputs with cost no greater than capacity. It uses the [server clock](https://redis.io/docs/latest/commands/time/) and stores thousandths of a token so frequent requests don't lose fractional credit.
 
 ```lua
 local t = redis.call("TIME")
@@ -153,107 +254,4 @@ end
 return {1, 0}
 ```
 
-The result is `[allowed, waitMs]`. With fresh keys, the first write returns `[1, 0]` and leaves balances of 995, 199 and 99 tokens. Now suppose the write and client buckets are both empty. They need 10 ms and 20 ms respectively to refill one token. The script returns `[0, 20]` and debits nothing. The waits overlap, so the client needs the longer delay, not their sum.
-
-The script keeps the stored timestamp from moving backward and sets each key's lifetime long enough to refill an empty bucket. Expire it sooner and the next request gets a fresh burst. A forward clock jump, eviction or a failover that loses an acknowledged debit can also give capacity back early. [Redis Cluster replicates asynchronously](https://redis.io/docs/latest/operate/oss_and_stack/reference/cluster-spec/#write-safety), so this rate limiter isn't the record of what a customer owes.
-
-## Charge a retry for traffic, not for a second job
-
-Suppose the job store commits a write and the gateway loses the response. The client retries. The second HTTP request consumes capacity, but the customer still wants one record written.
-
-The retry passes through the rate limiter again. In the durable job store, a unique key on `(tenant_id, operation_id)` identifies the original submission. If the payload matches, return the existing job. If the client reused the ID for different work, reject the conflict.
-
-For a new submission, check queue space and the remaining monthly quota, debit five units and insert the queued job in one serializable transaction. If another request wins the race for the same ID, roll back and read its job. Keep the deduplication record through the retry window, even across a month boundary.
-
-This contract charges for **accepted** work. A rejected submission can spend rate tokens but never consumes monthly quota. Recording one job doesn't guarantee that a worker runs once: a worker that retries after a crash also needs an idempotent write at the destination.
-
-## Give the next free connection to the right tenant
-
-The 20-connection cap applies across all workers using that pool. Giving each of ten workers its own 20 permits would let the tenant occupy all 100 connections. Acquire a shared permit at dispatch. If a worker times out, don't release the permit until the database operation finishes or cancellation takes effect.
-
-Even with that cap, five busy tenants can fill the pool. A sixth tenant with one small update shouldn't have to wait for five bulk syncs to finish. Keep a queue per tenant and rotate among nonempty queues that have a free permit. Reserve a separate share of connections for interactive reads if they need guaranteed headroom.
-
-For mixed job sizes, use **deficit round robin**. Give each active queue a credit allowance per turn, deduct job costs and carry unused credit forward. A 20-unit job in a queue earning five units per turn can run on the fourth turn instead of losing out to cheaper work on every pass.
-
-During the slowdown, 80 writes arrive each second and about 20 finish. Once the workers are busy, **the backlog grows by 60 writes per second**. A queue with room for 120 waiting writes buys about two seconds. When it fills, reject new submissions for that tenant before charging quota. An unbounded queue would turn a short database slowdown into a long recovery.
-
-## Split a tenant's budget across regions
-
-Start with one owner per tenant. Routing every gateway to that owner keeps the balances together. The tradeoff is a network round trip for distant callers and a hot partition when one tenant generates a large share of traffic.
-
-Giving two regions a copy of the 500-unit rate and 1,000-unit burst doubles both allowances. Instead, divide **both** numbers between the regions. For a fixed allocation, the most a bucket can admit over any interval is its initial capacity plus the refill during that interval.
-
-```text
-Region A:  600 + 300 x seconds
-Region B:  400 + 200 x seconds
-Combined: 1000 + 500 x seconds
-```
-
-Now replay the sync after the database recovers. Route all 400 units per second to A and leave B idle. Assuming the other limits have room, A drains its full bucket at 100 units per second. **Six seconds later, A starts throttling a tenant that's using only 80% of its global rate.** The missing capacity is sitting unused in B.
-
-The split also changes which jobs can run. The 1,000-unit export used to fit. Now even a full bucket holds only 600 units in A or 400 in B. Retrying in the other region won't help. Either split the export into smaller jobs or let one owner acquire enough of the existing burst budget before accepting it.
-
-### Lease a rate, not a fresh bucket
-
-A coordinator can periodically grant each region a share of the rate for a limited time. The [Doorman design](https://github.com/youtube/doorman/blob/master/doc/design.md) describes this pattern. Apply it to each scope that needs a global bound, not just the parent bucket.
-
-Renewal must preserve the balance. When moving a share, stop the previous owner from spending it before the new owner starts. If an owner is unreachable, wait for its lease to expire with a margin for clock skew. Clamp balances when capacity shrinks, and start newly assigned capacity empty unless unused credit can be transferred safely. Otherwise every rebalance creates another burst.
-
-For an illustrative fleet handling a million requests per second across many deployments, 20,000 active tenant-region leases renewed every five seconds average 4,000 renewals per second. Stagger renewals to avoid a synchronized spike. The coordinator handles those renewals; regional limiters still handle a million decisions per second.
-
-The monthly quota has different rules. If the ledger reserves 50 of the last 500 units for a region, only 450 remain available elsewhere. An expired lease doesn't tell the ledger how many of those 50 units the region spent. Reconcile the durable usage record before returning unused units, or keep the quota check with one authoritative job store.
-
-## Tell clients when waiting will help
-
-Use [429 Too Many Requests](https://www.rfc-editor.org/rfc/rfc6585.html#section-4) when the caller hits its own limit. Use [503 Service Unavailable](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/503) when the shared service is overloaded or cannot safely make a decision. A client shouldn't have to guess whether it exhausted its quota or the platform lost its limiter.
-
-Back in the single-region design, the 100,000-record export fits the bucket. If the bucket is empty, it needs two seconds to accumulate 1,000 units at 500 units per second:
-
-```http
-HTTP/1.1 429 Too Many Requests
-Content-Type: application/json
-Retry-After: 2
-
-{
-  "error": {
-    "code": "rate_limit_exceeded",
-    "scope": "tenant",
-    "retryAfterSeconds": 2
-  }
-}
-```
-
-Round a positive delay up to whole seconds for [Retry-After](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Retry-After). The 20 ms wait from the Lua example becomes one second. The delay is an estimate, not a reservation. Other clients can spend the next tokens first.
-
-Clients should wait at least that long, add jitter and bound retries by a deadline. Reuse the operation ID for writes. For an exhausted monthly quota, return a distinct error and the reset time instead of encouraging a retry every few seconds. Expose the policy scope, not internal keys or partition names.
-
-## Decide what survives a limiter outage
-
-A cached policy tells a gateway the size of a bucket. It doesn't tell the gateway how many tokens are left. Treat the policy store and the balance store as separate failure cases.
-
-| Failure | Behavior in this design |
-|---|---|
-| Policy service unavailable | Use the last valid policy until its cache deadline, then return `503` if no valid policy is available. |
-| Invalid policy update | Reject the update. Keep the previous version only while it's valid. |
-| Rate store unavailable for a critical read | Fail open only within a preallocated emergency allowance. Keep the connection cap in force. |
-| Rate store unavailable for a write or export | Fail closed with `503` rather than starting expensive work without a decision. |
-| Regional lease expires during a partition | Stop spending that share. Don't assume the other region is idle. |
-| Job store times out during acceptance | Treat the outcome as unknown. Look up the same operation ID before attempting another charge. |
-
-An emergency allowance of 100 reads per second **per gateway** becomes 1,000 across ten gateways. If the fleet can spare only 100, divide those 100 among the gateways in advance. A new replica must not increase the emergency budget.
-
-## Test the tenant that didn't run the sync
-
-Start with a second set of buckets that records what the new policy would reject without changing real admissions or charging quota. Those shadow buckets must spend tokens too. A dry run that only reads a full bucket will approve every request.
-
-Replay the 50,000-record sync beside a small, steady stream of reads from another tenant. Vary one condition at a time:
-
-- **Slow the writes from 50 ms to one second.** Check that the sync holds at most 20 connections. Compare the other tenant's p99 connection wait and read latency with its baseline.
-- **Lose a response after the job commits.** Retry with the same operation ID. Expect one job and one five-unit quota debit, even though the gateway handled two attempts.
-- **Send all traffic to region A.** With the static split, look for throttling around six seconds and unused capacity in B. That combination points to allocation, not a need to raise the global limit.
-
-Record the policy version and limiting scope with each decision. Track queue age, active connections, quota consumption, limiter latency and errors alongside rejection rates. Aggregate by tier, operation and region; use sampled traces for individual tenants rather than a metric label for every tenant ID.
-
-Warn affected clients, then enforce the policy for a small group of tenants across all gateways. Rolling out by random request would give one customer two policies at once. If other tenants' read latency exceeds its target, pause the rollout and investigate. Keep the previous version available for rollback, and preserve existing balances when switching versions instead of creating full buckets.
-
-For a single region, I'd start with one owner per tenant, a durable quota record and a limit at the connection pool. Add regional leases when the cost of reaching that owner justifies the extra coordination. In the original 50,000-record sync, the result to look for is simple: when writes get slower, the sync takes longer, but the customer reading one record still gets a timely response.
+The script keeps the stored timestamp from moving backward and lets a key expire only after enough idle time to refill an empty bucket. A shorter lifetime, a forward clock jump or eviction could give the tenant a fresh burst too soon. [Redis Cluster replicates asynchronously](https://redis.io/docs/latest/operate/oss_and_stack/reference/cluster-spec/#write-safety), so failover can also lose an acknowledged debit. That's why the durable job store, not Redis, records monthly usage.

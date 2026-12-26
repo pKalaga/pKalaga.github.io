@@ -3,9 +3,9 @@
     "slug": "multi-tenant-quota-rate-limit-systems",
     "title": "Building Multi-Tenant Quota and Rate-Limit Systems",
     "date": "2026-12-24",
-    "readingTime": "15 min read",
+    "readingTime": "16 min read",
     "tags": ["Architecture", "Distributed Systems", "Multi-Tenancy", "Reliability"],
-    "summary": "A bulk sync stays under its rate limit but exhausts a shared connection pool. Follow one write through Redis token buckets, a monthly quota and a worker queue, then split the budget across regions."
+    "summary": "One store updates 50,000 prices. Why does another store's checkout stall? Compare quotas, rate limits and concurrency caps, then see how Stripe and Amazon SQS protect competing workloads."
   },
   {
     "slug": "personalized-holiday-photo-recaps",
