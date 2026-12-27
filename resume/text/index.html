@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <meta name="description" content="Prashanth Kalaga's text-only resume: data pipelines, AI agents and distributed systems at Microsoft, Celigo and Oracle.">
-  <title>Prashanth Kalaga - Staff Software Engineer Resume</title>
+  <meta name="description" content="Prashanth Kalaga's resume: distributed systems, data platforms and applied AI at Microsoft, Celigo and Oracle.">
+  <title>Prashanth Kalaga - Senior Software Engineer</title>
   <link rel="canonical" href="https://pkalaga.github.io/resume/text/">
   <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
   <style>
@@ -54,7 +54,7 @@
       -webkit-print-color-adjust: exact;
       print-color-adjust: exact;
     }
-    h1, h2, h3, p { margin: 0; }
+    h1, h2, h3, h4, p { margin: 0; }
     h1 {
       font-size: 25pt;
       line-height: 1.1;
@@ -133,20 +133,28 @@
       font-weight: 700;
       break-after: avoid;
     }
-    .role {
-      margin-top: 2pt;
-      font-weight: 700;
+    h4 {
+      margin-top: 8pt;
+      font-size: 1em;
       break-after: avoid;
+    }
+    .role, .degree {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      column-gap: 1em;
+      margin-top: 2pt;
+      break-after: avoid;
+    }
+    .role {
+      font-weight: 700;
     }
     .dates {
-      margin-top: 1pt;
+      margin-left: auto;
+      white-space: nowrap;
       font-size: 10.4pt;
       font-style: italic;
-      break-after: avoid;
-    }
-    .progression {
-      margin-top: 4pt;
-      font-size: 10.3pt;
+      font-weight: 400;
     }
     ul {
       margin: 5pt 0 0;
@@ -198,13 +206,13 @@
     <a href="../../">Portfolio</a>
     <a href="../">Interactive resume</a>
     <a href="./" aria-current="page">Text-only</a>
-    <a href="../platform-ai.pdf?v=20261224" download="Prashanth_Kalaga_Staff_Resume.pdf">Download PDF</a>
+    <a href="../Prashanth_Kalaga_Resume.pdf" download>Download PDF</a>
   </nav>
   <main id="content" tabindex="-1">
     <div class="page">
       <header>
         <h1>Prashanth Kalaga</h1>
-        <p class="headline">Staff Software Engineer | Data &amp; AI Pipeline Engineering</p>
+        <p class="headline">Senior Software Engineer | Distributed Systems, Data Platforms &amp; Applied AI</p>
         <p class="contact">
           Hyderabad, India | Open to international relocation<br>
           <a href="mailto:prashanth.kalaga@gmail.com">prashanth.kalaga@gmail.com</a>
@@ -218,11 +226,11 @@
       <section>
         <h2>Professional Summary</h2>
         <p>
-          Software engineer with 14+ years building distributed systems and data
-          pipelines. At Microsoft, shipped List Agent and built the services that
-          let Copilot find, read and cite SharePoint files within each user's
-          permissions. At Celigo, designed a sync engine that moved millions of
-          records a day between business applications.
+          14+ years building distributed systems and enterprise software. At Microsoft,
+          led Forms for Microsoft Lists from design to launch and built services that
+          let Copilot find and cite files users have permission to read. At Celigo,
+          designed an event-driven system that synchronized millions of records daily
+          across business applications.
         </p>
       </section>
 
@@ -230,64 +238,68 @@
         <h2>Professional Experience</h2>
         <article class="job">
           <h3>Microsoft India | Hyderabad, India</h3>
-          <p class="role">Senior Software Engineer - SharePoint &amp; Microsoft Lists</p>
-          <p class="dates">Feb 2018 - Present</p>
-          <p class="progression">Joined as Software Engineer II; promoted in 2021 and 2024.</p>
+          <p class="role">Senior Software Engineer - SharePoint &amp; Microsoft Lists <span class="dates">Feb 2018 - Present</span></p>
+          <h4>Backend services and data pipelines</h4>
           <ul>
             <li>
-              Shipped List Agent to gather and parse data, build list schemas and
-              resolve naming conflicts and creation errors automatically.
+              Designed a shared service to stream, store and index list attachments.
+              Batched REST reads so a single call could retrieve attachments for
+              multiple list items.
+            </li>
+            <li>
+              Designed versioned REST and event APIs with per-tenant quotas and
+              throttling. Led reviews with partner teams to agree on API behavior
+              and preserve compatibility for existing clients.
             </li>
             <li>
               Built the Excel import pipeline for Microsoft Lists. Sped up workbook
               parsing and kept imported rows consistent with the new list schema
               on large imports.
             </li>
+          </ul>
+          <h4>AI agents, search and evaluation</h4>
+          <ul>
             <li>
-              Designed a shared attachment service for streaming uploads, storage
-              and indexing. Built a retrieval layer that reads from separate tables
-              so Lists can display attachments alongside their parent items.
+              Added semantic search and file retrieval to SharePoint's Model Context
+              Protocol (MCP) tools. Copilot uses the results to answer questions
+              about attachments and cite only files the user can access.
             </li>
             <li>
-              Added semantic search and file-content retrieval to Copilot and
-              SharePoint Model Context Protocol (MCP) tools. Improved retrieval
-              speed while restricting summaries and cited answers to files the
-              user could access.
+              Contributed to Copilot's CodeMode runtime for multi-step tool calls
+              with retries and explicit stop conditions. Defined TypeScript contracts
+              and Zod schemas to validate tool inputs.
             </li>
             <li>
-              Built parts of the agent runtime for Copilot in SharePoint, including
-              CodeMode for programmatic tool calls. Translated APIs into tool
-              contracts that language models could follow, with predictable errors
-              when calls failed.
+              Built Python and TypeScript evaluations for response quality, tool
+              execution, safety and cost. Used shared test cases to detect differences
+              between the TypeScript and C# retrieval implementations.
             </li>
             <li>
-              Built Python and TypeScript evaluations for tool calls across varied
-              prompts and failure cases. Added parity tests comparing TypeScript
-              and C# attachment retrieval and used failures to refine tool contracts,
-              error messages and runtime behavior.
+              Shipped List Agent, which parses source data, creates list schemas
+              and resolves naming conflicts and list creation errors automatically.
             </li>
             <li>
-              Led Forms for Lists from design to launch. Respondents can submit and
-              edit their own entries without seeing the rest of the list. Linked
-              responses to forms and notified owners through Outlook and Teams.
-              Another team extended the design to support document-linked forms.
+              Added a review step so users could approve files before an agent saved
+              them as attachments. Isolated HTML views generated by Copilot in
+              sandboxed iframes.
+            </li>
+          </ul>
+          <h4>Product delivery and technical leadership</h4>
+          <ul>
+            <li>
+              Led delivery of Forms for Microsoft Lists across React, TypeScript and
+              C#/.NET. Respondents can edit their own entries without seeing the rest
+              of the list. Another team reused the design for document-linked forms.
             </li>
             <li>
-              Built Copilot's formatting tool to generate HTML-driven views over
-              live list data. Used sandboxed iframes to support richer presentation
-              while isolating generated HTML from the host application.
+              Helped cut <strong>P95 render time for Lists from 4.5 seconds to
+              under 2 seconds</strong> by loading optional views on demand and
+              preloading shared code without blocking startup.
             </li>
             <li>
-              Helped the team cut <strong>P95 Lists render time from 4.5 seconds
-              to under 2 seconds</strong>. Moved formatting, calendar, and Kanban
-              views into lazy-loaded bundles and preloaded shared UI code without
-              blocking startup.
-            </li>
-            <li>
-              Designed versioned REST and event APIs with throttling and tenant
-              quotas. Led contract reviews with partner teams to agree on API
-              behavior and compatibility. Mentored engineers on system design,
-              reliability, and incident response.
+              Diagnosed production failures and performance regressions with Kusto
+              queries. Mentored engineers on system design, reliability and incident
+              response.
             </li>
           </ul>
         </article>
@@ -299,56 +311,56 @@
 
       <article class="job">
         <h3>Blue Yonder (formerly JDA Software) | Hyderabad, India</h3>
-        <p class="role">Software Engineer - Retail.me</p>
-        <p class="dates">Nov 2017 - Feb 2018</p>
+        <p class="role">Software Engineer - Retail.me <span class="dates">Nov 2017 - Feb 2018</span></p>
         <ul>
           <li>
-            Profiled BigQuery queries and added service alerts for retail
-            inventory-planning workloads on Google Cloud, using Python and SQL.
+            Profiled and optimized high-cost BigQuery ingestion workloads for Retail.me,
+            a retail inventory management product.
+            Configured alerts for the inventory planning service.
           </li>
         </ul>
       </article>
 
       <article class="job">
         <h3>Celigo | Hyderabad, India</h3>
-        <p class="role">Software Development Engineer - Integrator.io</p>
-        <p class="dates">Jan 2015 - Oct 2017</p>
+        <p class="role">Software Development Engineer - Integrator.io <span class="dates">Jan 2015 - Oct 2017</span></p>
         <ul>
           <li>
-            Designed a Node.js sync engine processing <strong>millions of records
-            daily</strong>. Separated ingestion, transformation, and delivery so
-            the stages could run independently.
+            Designed a Node.js synchronization engine that processed
+            <strong>millions of records daily</strong>. Used Kafka and RabbitMQ to
+            let ingestion, transformation and delivery run independently.
           </li>
           <li>
-            Implemented idempotent and ordered event processing, retries, circuit
-            breakers, and dead-letter queues to recover from downstream API
-            failures. Coordinated concurrent workers to slow ingestion under load
-            and resume interrupted work.
+            Preserved event order and made processing idempotent so retries did
+            not duplicate changes. Used circuit breakers and dead-letter queues
+            to isolate failures in downstream APIs.
           </li>
           <li>
-            Built Salesforce, NetSuite, and Zendesk integrations, handling API
-            authentication and mapping records across different data models.
-            Worked with Kafka, RabbitMQ, Redis, and MongoDB.
+            Coordinated workers through Redis to slow ingestion under load and
+            resume interrupted work when downstream services recovered.
+          </li>
+          <li>
+            Built integrations for Salesforce, NetSuite and Zendesk using Node.js
+            and MongoDB. Implemented API authentication and mapped records between
+            different data models.
           </li>
         </ul>
       </article>
 
       <article class="job">
         <h3>Oracle India | Hyderabad, India</h3>
-        <p class="role">Member of Technical Staff - Unified Inventory Management</p>
-        <p class="dates">Jun 2012 - Dec 2014</p>
+        <p class="role">Member of Technical Staff - Unified Inventory Management <span class="dates">Jun 2012 - Dec 2014</span></p>
         <ul>
           <li>
-            Built Java inventory services with relational data models and
-            transactional consistency on Oracle WebLogic.
+            Built transactional inventory services in Java on Oracle WebLogic,
+            using SQL and relational data models to track telecom equipment.
           </li>
           <li>
             Designed versioned APIs and reusable plugins for integrating
             third-party network equipment.
           </li>
         </ul>
-        <p class="role" style="margin-top: 7pt;">Software Engineering Intern</p>
-        <p class="dates">Jul 2011 - Dec 2011</p>
+        <p class="role" style="margin-top: 7pt;">Software Engineering Intern <span class="dates">Jul 2011 - Dec 2011</span></p>
         <ul>
           <li>
             Automated deployments and added integration tests, cutting a
@@ -360,25 +372,36 @@
       <section class="skills">
         <h2>Technical Skills</h2>
         <p>
-          <strong>Languages and frameworks:</strong> TypeScript, JavaScript,
-          C#, .NET Core, Python, Java, SQL, React, Node.js.
+          <strong>Languages and libraries:</strong> Python, TypeScript, JavaScript,
+          C#, Java, SQL, .NET Core, Node.js, React.
         </p>
         <p>
-          <strong>Platforms and data:</strong> Distributed systems, REST and event
-          APIs, Kafka, RabbitMQ, Redis, MongoDB, Google Cloud, BigQuery,
+          <strong>Distributed systems and data:</strong> Multi-tenant APIs, event-driven
+          data pipelines, Kafka, RabbitMQ, Redis, MongoDB, Google Cloud, BigQuery,
           Azure Data Explorer (KQL).
         </p>
         <p>
-          <strong>Applied AI and developer tooling:</strong> MCP, Zod, semantic
-          search, hybrid retrieval, agent tool calling, LLM evaluations, parity testing,
-          coding-agent workflows.
+          <strong>Applied AI:</strong> AI agents, MCP, tool orchestration, semantic
+          search, hybrid retrieval, retrieval-augmented generation (RAG), LLM
+          evaluation, Zod, coding-agent workflows.
         </p>
+      </section>
+
+      <section>
+        <h2>Open Source Projects</h2>
+        <ul>
+          <li><a href="https://github.com/pKalaga/tinkerbox"><strong>Tinkerbox</strong></a>:
+            Hands-on labs for testing crash recovery, rate limits and retries.</li>
+          <li><a href="https://github.com/pKalaga/EngineeringJudgement"><strong>Engineering Judgement</strong></a>:
+            Go and Python command-line tools for tracing dependency changes and
+            reconstructing failures.</li>
+        </ul>
       </section>
 
       <section class="education">
         <h2>Education</h2>
         <p><strong>Birla Institute of Technology and Science, Pilani</strong> | Goa, India</p>
-        <p>M.Sc. (Technology) in Information Systems | 2008 - 2012</p>
+        <p class="degree">M.Sc. (Technology) in Information Systems <span class="dates">2008 - 2012</span></p>
       </section>
     </div>
   </main>

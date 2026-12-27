@@ -6,7 +6,7 @@
   <meta name="color-scheme" content="light dark" />
   <meta name="theme-color" content="#25172b" />
   <meta name="description" content="Prashanth Kalaga's experience in data ingestion, distributed systems, document retrieval and AI agents." />
-  <title>Prashanth Kalaga — Data &amp; AI Pipeline Engineering Resume</title>
+  <title>Prashanth Kalaga — Senior Software Engineer Resume</title>
   <link rel="canonical" href="https://pkalaga.github.io/resume/" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -14,7 +14,7 @@
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <link rel="icon" type="image/svg+xml" href="../favicon.svg?v=20261224" />
-  <link rel="stylesheet" href="../styles.css?v=20261224-3" />
+  <link rel="stylesheet" href="../styles.css?v=20261226" />
   <link rel="stylesheet" href="../sunset.css?v=20261224-2" media="screen" />
   <script src="../theme.js?v=20261224-4"></script>
 </head>
@@ -61,12 +61,12 @@
         <h1 class="hero-name hero-enter" style="--enter-delay: 65ms;">Prashanth <span>Kalaga</span></h1>
 
         <p class="resume-subtitle hero-enter" style="--enter-delay: 130ms;">
-          Data &amp; AI pipeline engineering
+          Senior Software Engineer
         </p>
-        <p class="hero-summary">For 14+ years I’ve built systems that move and retrieve data, from enterprise sync pipelines at Celigo to AI agents that work with SharePoint files and lists.</p>
+        <p class="hero-summary">I’ve spent 14+ years building distributed systems and enterprise software. At Microsoft, I led Forms for Lists and built tools that let Copilot find and cite SharePoint files. At Celigo, I designed a system that synchronized millions of records daily.</p>
 
         <div class="resume-links-row hero-enter no-print" style="--enter-delay: 195ms;">
-          <a class="btn btn-primary" href="platform-ai.pdf?v=20261224" download="Prashanth_Kalaga_Staff_Resume.pdf">Download Resume (PDF)</a>
+          <a class="btn btn-primary" href="Prashanth_Kalaga_Resume.pdf" download>Download Resume (PDF)</a>
           <nav class="btn-row" aria-label="Resume format">
             <a class="btn btn-secondary" href="./" aria-current="page">Interactive</a>
             <a class="btn btn-ghost" href="text/">Text-only</a>
@@ -253,7 +253,6 @@
                   <div class="tl-era-main">
                     <h3 id="microsoft-india-title" class="job-company">Microsoft India</h3>
                     <p class="job-role">Senior Software Engineer — SharePoint &amp; Microsoft Lists</p>
-                    <p class="job-role">Joined as Software Engineer II; promoted in 2021 and 2024.</p>
                   </div>
                 </div>
                 <div class="tl-era-meta">
@@ -293,6 +292,7 @@
                       <p class="tool-line">Model Context Protocol (MCP) · SharePoint Copilot · Hybrid retrieval</p>
                       <ul class="achievements">
                         <li>Exposed attachments, formatting and form authoring through SharePoint MCP tools with typed inputs and Zod schemas.</li>
+                        <li>Used retries and explicit stop conditions for multi-step tool calls.</li>
                       </ul>
                     </div>
                   </details>
@@ -315,13 +315,13 @@
 
               <!-- Forms for Lists -->
               <article class="tl-entry initiative" id="forms-for-lists" style="--c: var(--c-lists);" data-domains="lists" aria-labelledby="forms-for-lists-title" data-bokeh>
-                <div class="tl-when">2023 – 2024</div>
                 <div class="tl-pin" aria-hidden="true"><b></b></div>
                 <div class="tl-card" data-spotlight>
                   <header class="tl-head">
                     <h4 id="forms-for-lists-title" class="tl-title">Forms for Lists</h4>
                     <span class="tl-area">Extensible UI &amp; Flows</span>
                     <span class="tl-org-badge">Microsoft Lists</span>
+                    <span class="job-dates">2023 – 2024</span>
                   </header>
                   <p class="tl-insight">Led Forms for Lists from design to launch. Respondents can submit and edit their own entries without seeing the rest of the list.</p>
                   <p class="tl-result"><span class="tl-result-label">Reuse</span>Another team extended the design to support forms linked to documents.</p>
@@ -448,6 +448,7 @@
                     <div class="tl-details-body">
                       <p class="tool-line">Python · TypeScript · C#</p>
                       <ul class="achievements">
+                        <li>Evaluated response quality, tool execution, safety and cost across different prompts.</li>
                         <li>Added repository guidance, lint checks and pre-push reviews so coding agents could fix issues before opening pull requests.</li>
                       </ul>
                     </div>
@@ -484,8 +485,8 @@
                 <div class="tl-when">Analytics</div>
                 <div class="tl-pin" aria-hidden="true"><b></b></div>
                 <div class="tl-card tl-card-compact" data-spotlight>
-                  <h4 class="tl-title" id="retail-title">Retail inventory planning</h4>
-                  <p class="tl-insight">Profiled BigQuery queries and added service alerts for retail inventory planning on Google Cloud using Python and SQL.</p>
+                  <h4 class="tl-title" id="retail-title">Retail inventory management</h4>
+                  <p class="tl-insight">Profiled and optimized high-cost BigQuery ingestion workloads for Retail.me, a retail inventory management product. Configured alerts for the inventory planning service.</p>
                 </div>
               </article>
             </div>
@@ -511,13 +512,13 @@
               </header>
 
               <article class="tl-entry initiative" style="--c: var(--c-data);" data-domains="data" aria-labelledby="celigo-sync-title" data-bokeh>
-                <div class="tl-when">2015 – 2017</div>
                 <div class="tl-pin" aria-hidden="true"><b></b></div>
                 <div class="tl-card" data-spotlight>
                   <header class="tl-head">
                     <h4 id="celigo-sync-title" class="tl-title">Integrator.io Sync Engine</h4>
                     <span class="tl-area">Data Pipelines</span>
                     <span class="tl-org-badge">Integrator.io</span>
+                    <span class="job-dates">2015 – 2017</span>
                   </header>
                   <p class="tl-insight">Designed a Node.js sync engine that processed millions of records daily. Separate workers handled ingestion, transformation and delivery so each stage could run independently.</p>
                   <p class="tl-result"><span class="tl-result-label">Recovery</span>Coordinated workers to slow ingestion under load and resume interrupted work when downstream APIs recovered.</p>
@@ -527,6 +528,7 @@
                     <div class="tl-details-body">
                       <p class="tool-line">Node.js · Kafka · RabbitMQ · Redis · MongoDB</p>
                       <ul class="achievements">
+                        <li>Used Kafka and RabbitMQ to separate pipeline stages and Redis to coordinate workers.</li>
                         <li>Handled duplicate and out-of-order events, retries, circuit breakers and dead-letter queues.</li>
                         <li>Implemented API authentication and mapped records across Salesforce, NetSuite and Zendesk.</li>
                       </ul>
@@ -564,13 +566,13 @@
               </header>
 
               <article class="tl-entry initiative" style="--c: var(--c-core);" data-domains="data" aria-labelledby="oracle-uim-title" data-bokeh>
-                <div class="tl-when">Jun 2012 – <br />Dec 2014</div>
                 <div class="tl-pin" aria-hidden="true"><b></b></div>
                 <div class="tl-card" data-spotlight>
                   <header class="tl-head">
                     <h4 id="oracle-uim-title" class="tl-title">Unified Inventory Management</h4>
                     <span class="tl-area">Data Pipelines</span>
                     <span class="tl-org-badge">Member of Technical Staff</span>
+                    <span class="job-dates">Jun 2012 – Dec 2014</span>
                   </header>
                   <p class="tl-insight">Transactional relational inventory services and an extensible plugin model for third-party telecom network equipment.</p>
                   <p class="tl-result"><span class="tl-result-label">Delivery</span>Built <strong>transactional inventory services, versioned APIs</strong>, and third-party network-equipment plugins on Java, WebLogic, and SQL.</p>
@@ -596,13 +598,13 @@
 
               <!-- Software Engineering Internship -->
               <article class="tl-entry initiative" id="software-engineering-internship" style="--c: var(--c-core);" data-domains="data" aria-labelledby="software-engineering-internship-title" data-bokeh>
-                <div class="tl-when">Jul – Dec <br />2011</div>
                 <div class="tl-pin" aria-hidden="true"><b></b></div>
                 <div class="tl-card tl-card-compact" data-spotlight>
                   <header class="tl-head">
                     <h4 id="software-engineering-internship-title" class="tl-title">Software Engineering Intern</h4>
                     <span class="tl-area">Automation</span>
                     <span class="tl-org-badge">Oracle India</span>
+                    <span class="job-dates">Jul – Dec 2011</span>
                   </header>
                   <p class="tl-result"><span class="tl-result-label">Outcome</span>Cut <strong>multi-hour manual deployments to minutes</strong> with automated pipelines and integration tests.</p>
                   <details class="tl-details">
@@ -677,7 +679,7 @@
           <div class="edu-card" data-bokeh>
             <div class="edu-head">
               <h3 class="edu-school">Birla Institute of Technology and Science, Pilani</h3>
-              <span class="job-dates">2008 – 2012 · Goa, India</span>
+              <span class="job-dates">Goa, India · 2008 – 2012</span>
             </div>
             <p>M.Sc. (Technology) in Information Systems</p>
           </div>

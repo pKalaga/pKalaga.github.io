@@ -326,7 +326,7 @@
       appendLine('<a href="resume/">Open the interactive resume →</a>');
     },
     print() {
-      appendLine('<a href="resume/platform-ai.pdf?v=20261224" download="Prashanth_Kalaga_Staff_Resume.pdf">Download latest resume (PDF)</a>');
+      appendLine('<a href="resume/Prashanth_Kalaga_Resume.pdf" download>Download latest resume (PDF)</a>');
     },
     notes() {
       if (!notesIndex.length) {
@@ -469,7 +469,7 @@
       openShell();
     } else if (e.key === 'p') {
       e.preventDefault();
-      window.location.assign('resume/platform-ai.pdf?v=20261224');
+      window.location.assign('resume/Prashanth_Kalaga_Resume.pdf');
     } else if (e.key === '1') {
       document.getElementById('work')?.scrollIntoView();
     } else if (e.key === '2') {
