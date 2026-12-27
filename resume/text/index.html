@@ -117,27 +117,50 @@
       padding-bottom: 10pt;
       border-bottom: 0.6pt solid #767676;
     }
-    section { margin-top: 11pt; }
+    section { margin-top: 14pt; }
     h2 {
-      margin-bottom: 6pt;
-      font-size: 11pt;
+      display: flex;
+      align-items: center;
+      gap: 9pt;
+      margin-bottom: 7pt;
+      font-size: 10.5pt;
       line-height: 1.2;
       font-weight: 700;
-      letter-spacing: 0.65pt;
+      letter-spacing: 1pt;
       text-transform: uppercase;
       break-after: avoid;
     }
+    h2::after {
+      content: "";
+      flex: 1;
+      border-top: 0.6pt solid #999;
+    }
     h3 {
+      padding-left: 1.5em;
       font-size: 11.6pt;
       line-height: 1.25;
       font-weight: 700;
       break-after: avoid;
     }
+    h3 svg {
+      width: 1.1em;
+      height: 1.1em;
+      margin-left: -1.5em;
+      margin-right: 0.4em;
+      vertical-align: -0.2em;
+    }
+    h3 span, .dates {
+      color: #505050;
+      font-size: 10.5pt;
+      font-weight: 400;
+    }
     h4 {
-      margin-top: 8pt;
-      font-size: 1em;
+      margin-top: 11pt;
+      font-size: 0.98em;
+      font-weight: 700;
       break-after: avoid;
     }
+    h4 + ul { margin-top: 3pt; }
     .role, .degree {
       display: flex;
       flex-wrap: wrap;
@@ -147,14 +170,13 @@
       break-after: avoid;
     }
     .role {
-      font-weight: 700;
+      font-size: 1.08em;
+      font-style: italic;
     }
     .dates {
       margin-left: auto;
       white-space: nowrap;
-      font-size: 10.4pt;
-      font-style: italic;
-      font-weight: 400;
+      font-style: normal;
     }
     ul {
       margin: 5pt 0 0;
@@ -168,7 +190,7 @@
       widows: 2;
     }
     li:last-child { margin-bottom: 0; }
-    .job { margin-top: 11pt; }
+    .job { margin-top: 14pt; }
     .job:first-of-type { margin-top: 0; }
     .page + .page { break-before: page; }
     .page-two-title {
@@ -178,7 +200,21 @@
       font-size: 10.4pt;
     }
     .skills p { margin-top: 4pt; }
-    .education p { margin-top: 2pt; }
+    .education h3 {
+      padding-left: 0;
+    }
+    .school {
+      display: grid;
+      grid-template-columns: 2.5em minmax(0, 1fr);
+      column-gap: 0.65em;
+      align-items: center;
+      break-inside: avoid;
+    }
+    .school img {
+      grid-row: 1 / 3;
+      width: 100%;
+      height: auto;
+    }
     @media screen {
       body {
         max-width: 210mm;
@@ -237,7 +273,14 @@
       <section>
         <h2>Professional Experience</h2>
         <article class="job">
-          <h3>Microsoft India | Hyderabad, India</h3>
+          <h3>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="1" y="1" width="10.3" height="10.3"/>
+              <rect x="12.7" y="1" width="10.3" height="10.3"/>
+              <rect x="1" y="12.7" width="10.3" height="10.3"/>
+              <rect x="12.7" y="12.7" width="10.3" height="10.3"/>
+            </svg>Microsoft India <span>| Hyderabad, India</span>
+          </h3>
           <p class="role">Senior Software Engineer - SharePoint &amp; Microsoft Lists <span class="dates">Feb 2018 - Present</span></p>
           <h4>Backend services and data pipelines</h4>
           <ul>
@@ -310,7 +353,13 @@
       <p class="page-two-title"><strong>Prashanth Kalaga</strong> | Professional Experience, continued</p>
 
       <article class="job">
-        <h3>Blue Yonder (formerly JDA Software) | Hyderabad, India</h3>
+        <h3>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="4" r="3.7"/>
+            <circle cx="12" cy="20" r="3.7"/>
+            <path d="M5.5 8.6a3.7 3.7 0 1 0 0 6.8l5-2.5q1.2-.9 0-1.8zM18.5 8.6a3.7 3.7 0 1 1 0 6.8l-5-2.5q-1.2-.9 0-1.8z"/>
+          </svg>Blue Yonder <span>(formerly JDA Software) | Hyderabad, India</span>
+        </h3>
         <p class="role">Software Engineer - Retail.me <span class="dates">Nov 2017 - Feb 2018</span></p>
         <ul>
           <li>
@@ -322,7 +371,12 @@
       </article>
 
       <article class="job">
-        <h3>Celigo | Hyderabad, India</h3>
+        <h3>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect width="24" height="24" rx="4"/>
+            <path d="M18 9.5a6.5 6.5 0 1 0 0 5" fill="none" stroke="#fff" stroke-width="3.6"/>
+          </svg>Celigo <span>| Hyderabad, India</span>
+        </h3>
         <p class="role">Software Development Engineer - Integrator.io <span class="dates">Jan 2015 - Oct 2017</span></p>
         <ul>
           <li>
@@ -348,7 +402,11 @@
       </article>
 
       <article class="job">
-        <h3>Oracle India | Hyderabad, India</h3>
+        <h3>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="2.25" y="6.75" width="19.5" height="10.5" rx="5.25" fill="none" stroke="#000" stroke-width="3"/>
+          </svg>Oracle India <span>| Hyderabad, India</span>
+        </h3>
         <p class="role">Member of Technical Staff - Unified Inventory Management <span class="dates">Jun 2012 - Dec 2014</span></p>
         <ul>
           <li>
@@ -400,8 +458,11 @@
 
       <section class="education">
         <h2>Education</h2>
-        <p><strong>Birla Institute of Technology and Science, Pilani</strong> | Goa, India</p>
-        <p class="degree">M.Sc. (Technology) in Information Systems <span class="dates">2008 - 2012</span></p>
+        <div class="school">
+          <img src="bits-pilani.svg" width="40" height="40" alt="">
+          <h3>Birla Institute of Technology and Science, Pilani <span>| Goa, India</span></h3>
+          <p class="degree">M.Sc. (Technology) in Information Systems <span class="dates">2008 - 2012</span></p>
+        </div>
       </section>
     </div>
   </main>
